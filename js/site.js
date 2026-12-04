@@ -21,6 +21,7 @@
   // Short labels for link pills, from the URL / existing label
   function linkLabel(l) {
     const u = (l.url || "").toLowerCase(), t = (l.label || "");
+    if (/essay/i.test(t)) return t;
     if (/\.pdf(\?|$)/.test(u)) return "PDF";
     if (/isea-symposium-archives/.test(u)) return "ISEA Archive";
     if (/library\.kaist/.test(u)) return "KAIST Library";
@@ -141,7 +142,7 @@
             <span class="tile__line">${E(it.line)}${it.venue ? " · " + E(it.venue) : ""}</span>
             <span class="tile__note">Images coming soon</span>
           </a>`).join("");
-        root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (it) stillInto(img, it); });
+        root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (!it) return; if (it.homeFocus) img.style.objectPosition = it.homeFocus; stillInto(img, it); });
       } else {
         root.className = "textlist";
         root.innerHTML = items.map((it) => `

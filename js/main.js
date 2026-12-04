@@ -6,7 +6,7 @@
    Fields that js/site.js understands
    - works:        title, year, where (short venue tag under the thumbnail), medium ("Medium · Shown at"), embed (YouTube id),
                    image (cover/thumbnail), homeImage (home slideshow only), homeOrder (1 = first home slide),
-                   homeFocus (CSS object-position for the home crop, e.g. "center 72%"),
+                   homeFocus (CSS object-position for the crop on the home slide and grid tile, e.g. "center 64%"),
                    images [gallery], desc, details [strings or {text, paper, after}],
                    keywords [], links [{label, url}], upcoming ("YYYY-MM-DD" shows an
                    Upcoming tag through that day), gridBlur (keep the blurred tile),
@@ -106,6 +106,7 @@ const works = [
       "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
       "Curator and essay: Harim Lee · Technical collaboration: Jongsoo Kim · Space design: Jia Kim · Graphic design: y!",
     ],
+    links: [{ label: "Essay (Korean)", url: "assets/docs/wtsm-essay-harim-lee.pdf" }],
   },
   {
     title: "Memories in the Forest Path",
