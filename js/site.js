@@ -46,7 +46,7 @@
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
       const parts = (w.medium || "").split(" · ");
       items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: parts[0] || "", venue: parts.slice(1).join(" · "),
-        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
+        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
     });
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
@@ -80,6 +80,7 @@
     const imgs = slides.map((sl) => {
       const img = document.createElement("img");
       img.alt = sl.title; img.decoding = "async";
+      if (sl.it.homeFocus) img.style.objectPosition = sl.it.homeFocus; // which part of a cropped still stays in view
       frame.appendChild(img);
       stillInto(img, sl.it, () => drop(sl));
       return img;

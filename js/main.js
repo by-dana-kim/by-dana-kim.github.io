@@ -6,6 +6,7 @@
    Fields that js/site.js understands
    - works:        title, year, where (short venue tag under the thumbnail), medium ("Medium · Shown at"), embed (YouTube id),
                    image (cover/thumbnail), homeImage (home slideshow only), homeOrder (1 = first home slide),
+                   homeFocus (CSS object-position for the home crop, e.g. "center 72%"),
                    images [gallery], desc, details [strings or {text, paper, after}],
                    keywords [], links [{label, url}], upcoming ("YYYY-MM-DD" shows an
                    Upcoming tag through that day), gridBlur (keep the blurred tile),
@@ -96,6 +97,7 @@ const works = [
     year: "2026",
     where: "Onsu Gong-gan 2026",
     homeOrder: 1, // first slide on the home page
+    homeFocus: "center 64%", // keep the subtitle and the running pad in view on the home slide
     medium: "Solo exhibition · Onsu Gong-gan 1F, Seoul, 25–29 Nov 2026",
     image: "assets/works/wtsm-6.jpg",
     images: ["assets/works/wtsm-6.jpg", "assets/works/wtsm-7.jpg", "assets/works/wtsm-5.jpg", "assets/works/wtsm-4.jpg", "assets/works/wtsm-1.jpg", "assets/works/wtsm-2.jpg", "assets/works/wtsm-3.jpg", "assets/works/wtsm-poster.jpg"],
