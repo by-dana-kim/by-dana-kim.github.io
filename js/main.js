@@ -95,13 +95,14 @@ const works = [
     title: "Walking Through Superposed Memories",
     year: "2026",
     where: "Onsu Gong-gan 2026",
+    homeOrder: 1, // first slide on the home page
     medium: "Solo exhibition · Onsu Gong-gan 1F, Seoul, 25–29 Nov 2026",
     image: "assets/works/wtsm-6.jpg",
     images: ["assets/works/wtsm-6.jpg", "assets/works/wtsm-7.jpg", "assets/works/wtsm-5.jpg", "assets/works/wtsm-4.jpg", "assets/works/wtsm-1.jpg", "assets/works/wtsm-2.jpg", "assets/works/wtsm-3.jpg", "assets/works/wtsm-poster.jpg"],
     desc: "Walking Through Superposed Memories is Dana Kim's first solo exhibition, bringing together works made from years of walking the same forest path in Seoul, where her own memories of the place lie over those of the people who walked it before her. The exhibition also draws on interviews with people who shared memories of places dear to them. Photographs and prints, single-channel videos and real-time interactive projections show the path not as a line toward a vanishing point but as a landscape in which many times and many people's memories are latent at once. Visitors move through four rooms along a suggested route, A to D, and in the interactive works their own steps become part of what the path remembers.\n\nIn her exhibition essay, \"Farther Than the Eye Can See,\" Harim Lee reads walking not as a line from one point to another but as a surface the body touches again and again, made of the steps of others who passed before. Kim's work lets visitors meet the outward form of the path and the remembered images of the people who make it up, in turn. In Lee's words, \"we can walk farther than we can see.\"",
     details: [
       "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
-      "Curator and essay: Harim Lee · Technical collaboration: Jongsu Kim · Space design: Jia Kim · Graphic design: y!",
+      "Curator and essay: Harim Lee · Technical collaboration: Jongsoo Kim · Space design: Jia Kim · Graphic design: y!",
       "Memories on the Forest Path, 2025–2026, digital print on canvas, 90.9 × 60.6 cm",
       "Memories on the Forest Path (Viewpoints), 2025–2026, digital prints, Diasec, 12 × 17 cm each (12)",
       "Superposition, 2025–2026, digital print, Diasec, 27 × 42 cm",
@@ -142,7 +143,7 @@ const works = [
     where: "VISAP 2026",
     upcoming: "2026-11-13",
     medium: "Single-channel video projection, c. 10 min loop · VISAP 2026, MIT Met Warehouse, Cambridge, MA",
-    homeOrder: 1, // first slide on the home page
+    homeOrder: 2, // second slide on the home page
     embed: "0wppz8lk81c",
     image: "assets/works/the-superposed-memory-1.jpg",
     images: ["assets/works/the-superposed-memory-1.jpg", "assets/works/the-superposed-memory-2.jpg"],
