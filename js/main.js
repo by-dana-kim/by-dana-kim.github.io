@@ -97,7 +97,8 @@ const works = [
     year: "2026",
     where: "Onsu Gong-gan 2026",
     homeOrder: 1, // first slide on the home page
-    homeFocus: "center 64%", // keep the subtitle and the running pad in view on the home slide
+    homeFocus: "center 64%", // keep the subtitle and the running pad in view on the grid tile
+    homeImage: "assets/works/wtsm-home.jpg", // walking on the running pad, toned to match the other stills
     medium: "Solo exhibition · Onsu Gong-gan 1F, Seoul, 25–29 Nov 2026",
     image: "assets/works/wtsm-6.jpg",
     images: ["assets/works/wtsm-6.jpg", "assets/works/wtsm-7.jpg", "assets/works/wtsm-5.jpg", "assets/works/wtsm-4.jpg", "assets/works/wtsm-1.jpg", "assets/works/wtsm-2.jpg", "assets/works/wtsm-3.jpg", "assets/works/wtsm-leaflet.jpg", "assets/works/wtsm-poster.jpg"],
