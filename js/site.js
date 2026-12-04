@@ -180,7 +180,7 @@
           <div class="viewer__stage">
             ${slides.map((s, n) => s.kind === "video"
               ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id) : ""}</div>`
-              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}"><img src="${E(s.src)}" alt="${E(it.title)}" loading="${n === 0 ? "eager" : "lazy"}" /></div>`).join("")}
+              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}"><a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size"><img src="${E(s.src)}" alt="${E(it.title)}" loading="${n === 0 ? "eager" : "lazy"}" /></a></div>`).join("")}
             <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Previous image">←</button>
             <button class="viewer__btn viewer__btn--next" type="button" aria-label="Next image">→</button>
           </div>
