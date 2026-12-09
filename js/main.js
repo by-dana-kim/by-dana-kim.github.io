@@ -12,6 +12,8 @@
                    Upcoming tag through that day), gridBlur (keep the blurred tile),
                    hidden (true keeps the entry out of every page; works for all three lists).
                    A blank line (\n\n) inside desc starts a new paragraph.
+   - themes (works, publications, projects): labels from researchThemes and researchMedia;
+                   each one is a link that lists every entry carrying it (work.html#tag=...)
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
                    abstract (page text), link (main record) or links [{label, url}], image
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
@@ -96,6 +98,7 @@ const works = [
     title: "Walking Through Superposed Memories",
     year: "2026",
     where: "Onsu Gong-gan 2026",
+    themes: ["Place Memory", "Collective Remembering", "3D Visualization", "Human-Computer Interaction"],
     homeOrder: 1, // first slide on the home page
     homeFocus: "center 64%", // keep the subtitle and the running pad in view on the grid tile
     homeImage: "assets/works/wtsm-home.jpg", // walking on the running pad, toned to match the other stills
@@ -111,6 +114,7 @@ const works = [
   },
   {
     title: "Memories in the Forest Path",
+    themes: ["Place Memory"],
     year: "2027",
     where: "QNS Coherence Art 2027",
     upcoming: "2027-04-30",
@@ -119,6 +123,7 @@ const works = [
   },
   {
     title: "Spheres of Memory",
+    themes: ["Place Memory", "Presence and Absence", "3D Visualization", "Human-Computer Interaction"],
     year: "2026",
     where: "Arts Korea Lab Festival 2026",
     upcoming: "2026-11-08",
@@ -132,6 +137,7 @@ const works = [
   },
   {
     title: "The Superposed Memory",
+    themes: ["Place Memory", "Presence and Absence", "3D Visualization", "Immersive Storytelling"],
     year: "2026",
     where: "VISAP 2026",
     upcoming: "2026-11-13",
@@ -146,6 +152,7 @@ const works = [
   },
   {
     title: "Quantum Memory Space (VR)",
+    themes: ["Place Memory", "Collective Remembering", "3D Visualization", "Immersive Storytelling"],
     year: "2025",
     where: "Arts Korea Lab 2025",
     medium: "VR / interactive media · Arts Korea Lab, Seoul",
@@ -158,6 +165,7 @@ const works = [
   },
   {
     title: "Bench Scene",
+    themes: ["Place Memory", "3D Visualization", "Immersive Storytelling"],
     year: "2025",
     where: "Arts Korea Lab 2025",
     medium: "Single-channel video projection, 4 min · Arts Korea Lab, Seoul",
@@ -170,6 +178,7 @@ const works = [
   },
   {
     title: "Face to Face",
+    themes: ["Place Memory", "Immersive Storytelling"],
     year: "2024",
     where: "KAIST 2024",
     medium: "Projection mapping on a laser-cut architectural model · KAIST Dept. of Industrial Design (Immersive Space, ID430)",
@@ -185,6 +194,7 @@ const works = [
   },
   {
     title: "Mourning Dew",
+    themes: ["Presence and Absence", "Collective Remembering", "Immersive Storytelling"],
     year: "2024",
     where: "ISEA 2025",
     medium: "Single-channel video, 1 min 39 sec",
@@ -210,6 +220,7 @@ const works = [
   },
   {
     title: "The Time of Walking in the Forest Path",
+    themes: ["Place Memory", "Presence and Absence", "Documentary Film"],
     year: "2023",
     where: "DMZ Docs 2023",
     medium: "Documentary short, 12 min",
@@ -232,6 +243,7 @@ const publications = [
     year: "2026",
     title:
       "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation",
+    themes: ["Place Memory", "Collective Remembering", "3D Visualization"],
     authors: "Dana Kim (Advisor: Jinjoon Lee)",
     venue: "Master's thesis, Graduate School of Metaverse, KAIST",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
@@ -243,6 +255,7 @@ const publications = [
   {
     year: "2025",
     title: "Voice of NObody: AI Voice and the Performativity of Absence in Documentary Theatre",
+    themes: ["Presence and Absence", "Documentary Film", "Human-Computer Interaction"],
     authors: "Dana Kim · Jinkyung Her",
     venue: "TaPRA 2025 Annual Conference, University of Warwick, 27–29 Aug 2025",
     desc: "TaPRA 2025 (Theatre and Performance Research Association), University of Warwick, 27–29 Aug 2025",
@@ -253,6 +266,7 @@ const publications = [
   {
     year: "2025",
     title: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak",
+    themes: ["Presence and Absence", "Collective Remembering", "Immersive Storytelling"],
     authors: "Dana Kim, Youngjun Choi, Jinjoon Lee†", // † corresponding author
     venue: "Proceedings of ISEA 2025 (International Symposium on Electronic Art), Seoul, pp. 554–559",
     desc: "Kim, D., Choi, Y., & Lee, J. · Proceedings of ISEA 2025 (International Symposium on Electronic Art), 554–559",
@@ -282,6 +296,7 @@ const projects = [
     year: "2026",
     title:
       "Art×Technology Convergence Project - Follow-up Support",
+    themes: ["Place Memory", "Collective Remembering", "3D Visualization", "Human-Computer Interaction"],
     tag: "Funded Project",
     meta: "MCST · KAMS · Arts Korea Lab · 2026",
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
@@ -290,6 +305,7 @@ const projects = [
   {
     year: "2025",
     title: "Art×Technology Super Testbed",
+    themes: ["Place Memory", "3D Visualization", "Immersive Storytelling"],
     tag: "Funded Project",
     meta: "MCST · KAMS · Arts Korea Lab · Dynamic XR Lab · 2025",
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab · Dynamic XR Lab",
@@ -299,6 +315,7 @@ const projects = [
     year: "2025",
     title:
       "Quantum Memory Space: Using Moiré Patterns in 2D Materials to Enable a Metaverse of Digital Memory",
+    themes: ["Place Memory", "Collective Remembering", "3D Visualization"],
     tag: "Funded Research",
     meta: "KAIST Office of Research · Master's & Ph.D. Adventurous Research Program · Apr–Nov 2025",
     alsoProjects: true, // also a tile in the Projects grid (same page)

@@ -57,6 +57,17 @@ img { max-width: 100%; }
 .subnav a.is-current sup { color: var(--green); }
 .subnav a:hover { color: var(--ink); }
 .subnav a.is-current { color: var(--green); border-color: var(--green); }
+/* tag bar on the Work page: themes and methods as filters */
+.tagbar { margin: calc(-1 * clamp(14px, 3vh, 36px)) 0 clamp(24px, 4vh, 44px); font-size: 12.5px; color: var(--ink-2); }
+.tagbar p { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tagbar__k { min-width: 64px; color: var(--dim); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 1px; }
+.tagbar a { transition: color 0.2s; }
+.tagbar a:hover, .tagbar a.is-current { color: var(--green); }
+.tagbar a.is-current { text-decoration: underline; text-underline-offset: 4px; }
+.taglink { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); transition: color 0.2s, text-decoration-color 0.2s; }
+.taglink:hover { color: var(--green); text-decoration-color: var(--green); }
+.proj__tags { margin-top: 18px; }
+.proj__keywords + .proj__tags { margin-top: 8px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 34px 28px; max-width: 1500px; }
 .tile { display: block; }
 .tile__pic { position: relative; display: block; overflow: hidden; background: #f1f2f2; }

@@ -47,17 +47,17 @@
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
       const parts = (w.medium || "").split(" · ");
       items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: parts[0] || "", venue: parts.slice(1).join(" · "),
-        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
+        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, themes: w.themes || [], links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
     });
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
       items.push({ id: "paper-" + slug(q.title), group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
-        image: q.image, desc: q.abstract, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
+        image: q.image, themes: q.themes || [], desc: q.abstract, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
       const it = { id: "project-" + slug(p.title), group: "grants", year: p.year, title: p.title, line: p.tag || "Project", venue: p.meta || "", where: p.where || p.year,
-        image: p.image, images: p.images || [], details: p.details, keywords: p.keywords, credit: p.credit, desc: p.desc, demo: p.demo, links: [...(p.demo ? [{ label: "Demo", url: p.demo }] : []), ...(p.links || [])] };
+        image: p.image, images: p.images || [], details: p.details, keywords: p.keywords, themes: p.themes || [], credit: p.credit, desc: p.desc, demo: p.demo, links: [...(p.demo ? [{ label: "Demo", url: p.demo }] : []), ...(p.links || [])] };
       items.push(it);
       if (p.alsoProjects) items.push({ ...it, group: "projects" }); // same page, listed in the Projects grid as well
     });
@@ -65,6 +65,11 @@
       .sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.order - b.order);
   }
   const GROUPS = { projects: "Projects", research: "Research", grants: "Grants" };
+  // research themes and methods (js/main.js) double as tags; each links to the list of entries that carry it
+  const THEMES = typeof researchThemes !== "undefined" ? researchThemes : [];
+  const METHODS = typeof researchMedia !== "undefined" ? researchMedia : [];
+  const tagHref = (label) => `work.html#tag=${slug(label)}`;
+  const tagLinks = (labels) => labels.map((t) => `<a class="taglink" href="${tagHref(t)}">${E(t)}</a>`).join(" · ");
 
   /* home: slideshow. One still per work that has one, newest first.
      Auto-advances every 4.2 s; arrows, swipe and ←/→ keys step through and pause the timer for a while. */
@@ -120,15 +125,18 @@
     const tabs = [...document.querySelectorAll(".subnav a")];
     const all = catalog();
     tabs.forEach((a) => { const n = all.filter((i) => i.group === a.dataset.group).length; a.innerHTML = `${E(a.textContent.trim())} <sup>${n}</sup>`; });
-    const render = (group) => {
-      tabs.forEach((a) => a.classList.toggle("is-current", a.dataset.group === group));
-      const items = all.filter((i) => i.group === group);
-      if (group === "projects") {
-        root.className = "grid";
-        const up = (it) => it.upcoming ? '<span class="tag">Upcoming</span>' : "";
-        // a soft, blurred field for upcoming works that have no image yet; hue varies per title
-        const hue = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
-        root.innerHTML = items.map((it) => (it.image || it.embed) && !it.gridBlur ? `
+    // tag bar under the sub-tabs: themes and methods, each opens the matching entries across all three lists
+    const bar = document.createElement("div");
+    bar.className = "tagbar";
+    const barRow = (label, list) => list.length ? `<p><span class="tagbar__k">${label}</span>${list.map((t) => `<a href="#tag=${slug(t)}" data-tag="${slug(t)}">${E(t)}</a>`).join("")}</p>` : "";
+    bar.innerHTML = barRow("Themes", THEMES) + barRow("Methods", METHODS);
+    root.parentNode.insertBefore(bar, root);
+    const up = (it) => it.upcoming ? '<span class="tag">Upcoming</span>' : "";
+    // a soft, blurred field for upcoming works that have no image yet; hue varies per title
+    const hue = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
+    const tiles = (items, note) => {
+      root.className = "grid";
+      root.innerHTML = items.map((it) => (it.image || it.embed) && !it.gridBlur ? `
           <a class="tile" href="project.html?id=${it.id}">
             <span class="tile__pic"><img alt="" loading="lazy" data-id="${it.id}" />${up(it)}</span>
             <span class="tile__cap">${E(it.title)}</span><span class="tile__where">${E(it.where)}</span>
@@ -140,9 +148,16 @@
           <a class="tile tile--text" href="project.html?id=${it.id}">
             <span class="tile__cap">${E(it.title)}<span>${E(it.year)}</span></span>
             <span class="tile__line">${E(it.line)}${it.venue ? " · " + E(it.venue) : ""}</span>
-            <span class="tile__note">Images coming soon</span>
+            ${note ? '<span class="tile__note">Images coming soon</span>' : ""}
           </a>`).join("");
-        root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (!it) return; if (it.homeFocus) img.style.objectPosition = it.homeFocus; stillInto(img, it); });
+      root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (!it) return; if (it.homeFocus) img.style.objectPosition = it.homeFocus; stillInto(img, it); });
+    };
+    const render = (group) => {
+      tabs.forEach((a) => a.classList.toggle("is-current", a.dataset.group === group));
+      bar.querySelectorAll("a").forEach((a) => a.classList.remove("is-current"));
+      const items = all.filter((i) => i.group === group);
+      if (group === "projects") {
+        tiles(items, true);
       } else {
         root.className = "textlist";
         root.innerHTML = items.map((it) => `
@@ -156,7 +171,19 @@
           </div>`).join("");
       }
     };
-    const fromHash = () => { const g = (location.hash || "").slice(1); render(GROUPS[g] ? g : "projects"); };
+    const renderTag = (key) => {
+      const label = [...THEMES, ...METHODS].find((t) => slug(t) === key);
+      if (!label) return render("projects");
+      tabs.forEach((a) => a.classList.remove("is-current"));
+      bar.querySelectorAll("a").forEach((a) => a.classList.toggle("is-current", a.dataset.tag === key));
+      const seen = new Set();
+      tiles(all.filter((i) => i.themes.includes(label) && !seen.has(i.id) && seen.add(i.id)), false);
+    };
+    const fromHash = () => {
+      const h = (location.hash || "").slice(1);
+      if (h.startsWith("tag=")) return renderTag(h.slice(4));
+      render(GROUPS[h] ? h : "projects");
+    };
     window.addEventListener("hashchange", fromHash);
     fromHash();
   }
@@ -213,6 +240,8 @@
       ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
           : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
       ${it.keywords && it.keywords.length ? `<p class="proj__keywords"><span>Keywords</span>${it.keywords.map(E).join(" · ")}</p>` : ""}
+      ${it.themes.some((t) => THEMES.includes(t)) ? `<p class="proj__keywords proj__tags"><span>Themes</span>${tagLinks(it.themes.filter((t) => THEMES.includes(t)))}</p>` : ""}
+      ${it.themes.some((t) => METHODS.includes(t)) ? `<p class="proj__keywords proj__tags"><span>Methods</span>${tagLinks(it.themes.filter((t) => METHODS.includes(t)))}</p>` : ""}
       <nav class="proj__nav" aria-label="More">
         <span>${prev ? `<a href="project.html?id=${prev.id}">← ${E(prev.title)}</a>` : ""}</span>
         <a href="work.html#${it.group}">All ${GROUPS[it.group].toLowerCase()}</a>
@@ -252,8 +281,8 @@
   /* about: research-area line */
   function initAbout() {
     const t = document.getElementById("areaThemes"), m = document.getElementById("areaMedia");
-    if (t && typeof researchThemes !== "undefined") t.textContent = researchThemes.join(" · ");
-    if (m && typeof researchMedia !== "undefined") m.textContent = researchMedia.join(" · ");
+    if (t) t.innerHTML = tagLinks(THEMES);
+    if (m) m.innerHTML = tagLinks(METHODS);
   }
 
   /* cv: label column + year/text rows */
