@@ -58,7 +58,6 @@ const exhibitions = [
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
     venue: "IBS Science Culture Center, Daejeon",
     meta: "Memories in the Forest Path · expected Apr 2027",
-    upcoming: "2027-04-30",
   },
   {
     year: "2026",
