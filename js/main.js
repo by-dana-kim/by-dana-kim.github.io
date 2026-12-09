@@ -107,7 +107,7 @@ const works = [
     desc: "Walking Through Superposed Memories is Dana Kim's first solo exhibition, bringing together works made from years of walking the same forest path in Seoul, where her own memories of the place lie over those of the people who walked it before her. The exhibition also draws on interviews with people who shared memories of places dear to them. Photographs and prints, single-channel videos and real-time interactive projections show the path not as a line toward a vanishing point but as a landscape in which many times and many people's memories are latent at once. Visitors move through four rooms along a suggested route, A to D, and in the interactive works their own steps become part of what the path remembers.",
     details: [
       "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
-      "Curator and essay: Harim Lee · Technical collaboration: Jongsoo Kim · Space design: Jia Kim · Graphic design: y!",
+      "Curator and essay: Harim Lee · Technical collaboration: Jongsoo Kim · Space design: Jia Kim · Graphic design: y! · Photography: Seungrok Nam · Video: Jeonghun Kang",
     ],
     links: [{ label: "Essay (Korean)", url: "assets/docs/wtsm-essay-harim-lee.pdf" }],
   },
