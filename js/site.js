@@ -305,7 +305,9 @@
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
       [x.venue, x.meta].filter(Boolean).map(E).join(" · ")));
-    const prizes = (typeof awards !== "undefined" ? awards : []).map((a) => item(a.year, E(a.title), E(a.venue || "")));
+    // an award's `work` names the work it was given for; that title links to the work's page
+    const prizes = (typeof awards !== "undefined" ? awards : []).map((a) => item(a.year, E(a.title),
+      a.work ? E(a.venue || "").split(E(a.work)).join(`<a href="project.html?id=${slug(a.work)}">${E(a.work)}</a>`) : E(a.venue || "")));
     const areas = [];
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
     if (typeof researchMedia !== "undefined") areas.push(item("Media", E(researchMedia.join(" · "))));
