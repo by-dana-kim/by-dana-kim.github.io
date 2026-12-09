@@ -45,11 +45,13 @@ const awards = [
     year: "2024",
     title: "Official Selection, Short Film Competition, 4th Seongbuk Cheongchun Bulpae Film Festival",
     venue: "The Time of Walking in the Forest Path · Arirang Cine Center, Seoul",
+    work: "The Time of Walking in the Forest Path", // linked to its page in the CV
   },
   {
     year: "2023",
     title: "Official Selection, Korean Competition (Shorts), 15th DMZ International Documentary Film Festival",
     venue: "The Time of Walking in the Forest Path · World premiere",
+    work: "The Time of Walking in the Forest Path", // linked to its page in the CV
   },
 ];
 const exhibitions = [
@@ -109,6 +111,7 @@ const works = [
     links: [{ label: "Essay (Korean)", url: "assets/docs/wtsm-essay-harim-lee.pdf" }],
   },
   {
+    hidden: true, // off the grid until there is an image; remove this line to show it again
     title: "Memories in the Forest Path",
     year: "2027",
     where: "QNS Coherence Art 2027",
