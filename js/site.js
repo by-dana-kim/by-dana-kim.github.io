@@ -35,6 +35,8 @@
   const pills = (links) => links && links.length
     ? `<span class="pills">${links.map((l) => `<a class="pill" href="${E(l.url)}" target="_blank" rel="noopener">${E(linkLabel(l))}</a>`).join("")}</span>` : "";
   const authors = (html) => (typeof boldAuthor === "function" ? boldAuthor(html) : html);
+  // legend under an author line: * equal contribution, † corresponding author
+  const authorNote = (a) => { const n = [a.includes("*") && "* Equal contribution", a.includes("†") && "† Corresponding author"].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
   // venue line for a publication: italic venue, year, and the type unless the venue already names it
   const pubLine = (venue, year, type) => `<em>${E(venue)}</em>${String(venue).includes(String(year)) ? "" : ", " + E(year)}${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? " · " + E(type) : ""}`;
 
@@ -225,7 +227,7 @@
     }
     const meta = `<dl class="meta">
         <dt>${it.group === "projects" ? "Medium" : "Type"}</dt><dd>${E(it.line)}</dd>
-        ${it.authors ? `<dt>Authors</dt><dd>${authors(E(it.authors))}${it.authors.includes("†") ? '<span class="dagger">† Corresponding author</span>' : ""}</dd>` : ""}
+        ${it.authors ? `<dt>Authors</dt><dd>${authors(E(it.authors))}${authorNote(it.authors)}</dd>` : ""}
         ${it.venue ? `<dt>${it.group === "research" ? "Venue" : it.group === "grants" ? "Supported by" : "Shown at"}</dt><dd>${authors(E(it.credit || it.venue))}</dd>` : ""}
         ${it.links.length ? `<dt>Links</dt><dd>${pills(it.links)}</dd>` : ""}
       </dl>`;
@@ -235,7 +237,7 @@
     root.innerHTML = `
       <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
       ${media ? `<div class="proj__body">${media}${meta}</div>`
-              : `${it.authors ? `<p class="proj__authors">${authors(E(it.authors))}${it.authors.includes("†") ? '<span class="dagger">† Corresponding author</span>' : ""}</p>` : ""}<p class="proj__line">${it.authors && it.venue ? pubLine(it.venue, it.year, it.line) : `${E(it.line)}${it.venue ? " · " + authors(E(it.credit || it.venue)) : ""}`}</p>${it.links.length ? `<p class="proj__links proj__links--top">${pills(it.links)}</p>` : ""}`}
+              : `${it.authors ? `<p class="proj__authors">${authors(E(it.authors))}${authorNote(it.authors)}</p>` : ""}<p class="proj__line">${it.authors && it.venue ? pubLine(it.venue, it.year, it.line) : `${E(it.line)}${it.venue ? " · " + authors(E(it.credit || it.venue)) : ""}`}</p>${it.links.length ? `<p class="proj__links proj__links--top">${pills(it.links)}</p>` : ""}`}
       ${it.desc ? String(it.desc).split(/\n\s*\n/).map((d) => `<p class="proj__desc">${E(d)}</p>`).join("") : ""}
       ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
           : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
