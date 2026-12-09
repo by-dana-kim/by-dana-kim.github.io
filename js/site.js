@@ -65,9 +65,8 @@
       .sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.order - b.order);
   }
   const GROUPS = { projects: "Projects", research: "Research", grants: "Grants" };
-  // research themes and methods (js/main.js) double as tags; each links to the list of entries that carry it
+  // the research themes (js/main.js) double as tags; each links to the list of entries that carry it
   const THEMES = typeof researchThemes !== "undefined" ? researchThemes : [];
-  const METHODS = typeof researchMedia !== "undefined" ? researchMedia : [];
   const tagHref = (label) => `work.html#tag=${slug(label)}`;
   const tagLinks = (labels) => labels.map((t) => `<a class="taglink" href="${tagHref(t)}">${E(t)}</a>`).join(" · ");
 
@@ -125,11 +124,11 @@
     const tabs = [...document.querySelectorAll(".subnav a")];
     const all = catalog();
     tabs.forEach((a) => { const n = all.filter((i) => i.group === a.dataset.group).length; a.innerHTML = `${E(a.textContent.trim())} <sup>${n}</sup>`; });
-    // tag bar under the sub-tabs: themes and methods, each opens the matching entries across all three lists
+    // theme bar: shown only while a theme is open (work.html#tag=...), to switch themes or go back
     const bar = document.createElement("div");
     bar.className = "tagbar";
-    const barRow = (label, list) => list.length ? `<p><span class="tagbar__k">${label}</span>${list.map((t) => `<a href="#tag=${slug(t)}" data-tag="${slug(t)}">${E(t)}</a>`).join("")}</p>` : "";
-    bar.innerHTML = barRow("Themes", THEMES) + barRow("Methods", METHODS);
+    bar.hidden = true;
+    bar.innerHTML = `<p><span class="tagbar__k">Theme</span>${THEMES.map((t) => `<a href="#tag=${slug(t)}" data-tag="${slug(t)}">${E(t)}</a>`).join("")}<a class="tagbar__all" href="#projects">Show all</a></p>`;
     root.parentNode.insertBefore(bar, root);
     const up = (it) => it.upcoming ? '<span class="tag">Upcoming</span>' : "";
     // a soft, blurred field for upcoming works that have no image yet; hue varies per title
@@ -154,7 +153,7 @@
     };
     const render = (group) => {
       tabs.forEach((a) => a.classList.toggle("is-current", a.dataset.group === group));
-      bar.querySelectorAll("a").forEach((a) => a.classList.remove("is-current"));
+      bar.hidden = true;
       const items = all.filter((i) => i.group === group);
       if (group === "projects") {
         tiles(items, true);
@@ -172,9 +171,10 @@
       }
     };
     const renderTag = (key) => {
-      const label = [...THEMES, ...METHODS].find((t) => slug(t) === key);
+      const label = THEMES.find((t) => slug(t) === key);
       if (!label) return render("projects");
       tabs.forEach((a) => a.classList.remove("is-current"));
+      bar.hidden = false;
       bar.querySelectorAll("a").forEach((a) => a.classList.toggle("is-current", a.dataset.tag === key));
       const seen = new Set();
       tiles(all.filter((i) => i.themes.includes(label) && !seen.has(i.id) && seen.add(i.id)), false);
@@ -240,8 +240,7 @@
       ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
           : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
       ${it.keywords && it.keywords.length ? `<p class="proj__keywords"><span>Keywords</span>${it.keywords.map(E).join(" · ")}</p>` : ""}
-      ${it.themes.some((t) => THEMES.includes(t)) ? `<p class="proj__keywords proj__tags"><span>Themes</span>${tagLinks(it.themes.filter((t) => THEMES.includes(t)))}</p>` : ""}
-      ${it.themes.some((t) => METHODS.includes(t)) ? `<p class="proj__keywords proj__tags"><span>Methods</span>${tagLinks(it.themes.filter((t) => METHODS.includes(t)))}</p>` : ""}
+      ${it.themes.length ? `<p class="proj__keywords proj__tags"><span>Themes</span>${tagLinks(it.themes)}</p>` : ""}
       <nav class="proj__nav" aria-label="More">
         <span>${prev ? `<a href="project.html?id=${prev.id}">← ${E(prev.title)}</a>` : ""}</span>
         <a href="work.html#${it.group}">All ${GROUPS[it.group].toLowerCase()}</a>
@@ -282,7 +281,7 @@
   function initAbout() {
     const t = document.getElementById("areaThemes"), m = document.getElementById("areaMedia");
     if (t) t.innerHTML = tagLinks(THEMES);
-    if (m) m.innerHTML = tagLinks(METHODS);
+    if (m && typeof researchMedia !== "undefined") m.textContent = researchMedia.join(" · ");
   }
 
   /* cv: label column + year/text rows */

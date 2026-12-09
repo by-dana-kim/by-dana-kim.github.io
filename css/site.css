@@ -60,6 +60,8 @@ img { max-width: 100%; }
 /* tag bar on the Work page: themes and methods as filters */
 .tagbar { margin: calc(-1 * clamp(14px, 3vh, 36px)) 0 clamp(24px, 4vh, 44px); font-size: 12.5px; color: var(--ink-2); }
 .tagbar p { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tagbar[hidden] { display: none; }
+.tagbar__all { margin-left: auto; color: var(--dim); }
 .tagbar__k { min-width: 64px; color: var(--dim); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 1px; }
 .tagbar a { transition: color 0.2s; }
 .tagbar a:hover, .tagbar a.is-current { color: var(--green); }
