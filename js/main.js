@@ -29,6 +29,7 @@
 const education = [
   { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon" },
   { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
+  { year: "2015", title: "Exchange Program, Marketing", venue: "ESCE International Business School, Paris, France" },
 ];
 const experience = [
   { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
