@@ -292,6 +292,8 @@
     const root = document.getElementById("cvRoot");
     if (!root) return;
     const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${E(year)}</span><span class="cvitem__text">${text}${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
+    // competitive selections and roles stand out in green
+    const hi = (html) => html.replace(/(Official Selection[^·<]*|Finalist|Solo exhibition|Co-Principal Investigators?)/g, '<span class="cvhi">$1</span>');
     const row = (label, items) => items.length ? `<section class="cvrow"><h2 class="cvrow__label">${label}</h2><div>${items.join("")}</div></section>` : "";
     // top-level consts in ../js/main.js are not window properties, so name them directly
     const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue)));
@@ -303,11 +305,11 @@
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
-      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${E(p.research.venue)}`) }));
+      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${hi(E(p.research.venue))}`) }));
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
-      ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
+      ? item(p.year, E(p.grant.title), `${hi(E(p.grant.role))} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
       : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     // `work` names the work shown; its title links to the work's page (only for works on the site)
@@ -316,8 +318,8 @@
       .reduce((html, w) => html.split(E(w)).join(`<a href="project.html?id=${slug(w)}">${E(w)}</a>`), E(x.meta || ""));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
-      [linkWork(x), E(x.venue || "")].filter(Boolean).join(" · ")));
-    const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
+      hi([linkWork(x), E(x.venue || "")].filter(Boolean).join(" · "))));
+    const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), hi(linkWork(x))));
     const areas = [];
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
