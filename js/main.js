@@ -45,7 +45,7 @@ const experience = [
       { h: "AI Task Force, 2021" },
       "Developed and field-tested a model to reduce customer plan downgrades",
     ] },
-  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Segment Producer, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018" },
+  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Segment Producer (Contract), Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018" },
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", dates: "Dec 2016 – Feb 2017" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
