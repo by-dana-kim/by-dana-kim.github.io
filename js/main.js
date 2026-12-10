@@ -19,7 +19,7 @@
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
-   - exhibitions:  title, year, venue, meta, link, upcoming
+   - exhibitions:  title, year, meta (work or type), venue, dates, link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
@@ -46,13 +46,13 @@ const screenings = [
   {
     year: "2024",
     title: "4th Seongbuk Cheongchun Bulpae Film Festival",
-    meta: "Official Selection, Short Film Competition · The Time of Walking in the Forest Path · Arirang Cine Center, Seoul",
+    meta: "The Time of Walking in the Forest Path · Official Selection, Short Film Competition · Arirang Cine Center, Seoul",
     work: "The Time of Walking in the Forest Path",
   },
   {
     year: "2023",
     title: "15th DMZ International Documentary Film Festival",
-    meta: "Official Selection, Korean Competition (Shorts) · The Time of Walking in the Forest Path · World premiere",
+    meta: "The Time of Walking in the Forest Path · Official Selection, Korean Competition (Shorts) · World premiere",
     work: "The Time of Walking in the Forest Path",
   },
 ];
@@ -60,37 +60,42 @@ const exhibitions = [
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
+    meta: "Memories in the Forest Path · Finalist",
     venue: "IBS Science Culture Center, Daejeon",
-    meta: "Finalist · Memories in the Forest Path · expected Apr 2027",
+    dates: "Apr 2027 (expected)",
   },
   {
     year: "2026",
     title: "Walking Through Superposed Memories",
     link: "project.html?id=walking-through-superposed-memories",
+    meta: "Solo exhibition",
     venue: "Onsu Gong-gan, Seoul",
-    meta: "Solo exhibition · MCST · KAMS · Arts Korea Lab · 25–29 Nov 2026",
+    dates: "25–29 Nov 2026",
     upcoming: "2026-11-29",
   },
   {
     year: "2026",
     title: "VISAP 2026: Amplification",
+    meta: "The Superposed Memory · IEEE VIS Arts Program",
     venue: "MIT Met Warehouse, Cambridge, MA",
-    meta: "IEEE VIS Arts Program · The Superposed Memory · 9–13 Nov 2026",
+    dates: "9–13 Nov 2026",
     link: "https://visap.net/2026/artwork-8.html",
     upcoming: "2026-11-13",
   },
   {
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
+    meta: "Spheres of Memory",
     venue: "Space S-50, Seongsu, Seoul",
-    meta: "Spheres of Memory · MCST · KAMS · Arts Korea Lab · 4–8 Nov 2026",
+    dates: "4–8 Nov 2026",
     upcoming: "2026-11-08",
   },
   {
     year: "2025",
     title: "Arts Korea Lab, Peer to Peer Labday",
+    meta: "Quantum Memory Space · Super Testbed showcase",
     venue: "Seoul",
-    meta: "Super Testbed showcase · Quantum Memory Space · MCST · KAMS · Arts Korea Lab · 4–6 Dec 2025",
+    dates: "4–6 Dec 2025",
   },
 ];
 /* --- Works (Projects) --------------------------------------- */
@@ -302,7 +307,7 @@ const projects = [
       "Art×Technology Convergence Project - Follow-up Support",
     themes: ["Place Memory", "Collective Remembering"],
     tag: "Funded Project",
-    meta: "MCST · KAMS · Arts Korea Lab · 2026",
+    meta: "MCST · KAMS · Arts Korea Lab",
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
     desc: "Selected for Arts Korea Lab's Art×Technology Convergence Project follow-up support, funding the production and exhibition of a sequel to the 2025 work.",
   },
@@ -311,7 +316,7 @@ const projects = [
     title: "Art×Technology Super Testbed",
     themes: ["Place Memory"],
     tag: "Funded Project",
-    meta: "MCST · KAMS · Arts Korea Lab · Dynamic XR Lab · 2025",
+    meta: "MCST · KAMS · Arts Korea Lab · Dynamic XR Lab",
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab · Dynamic XR Lab",
     desc: "Selected for Arts Korea Lab's Art×Technology Super Testbed program; received training at the Dynamic XR Lab and produced and exhibited an art×technology convergence prototype.",
   },
@@ -329,7 +334,7 @@ const projects = [
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
     grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator", dates: "Apr–Nov 2025" },
-    research: { authors: "Dana Kim · Yang-Geun Joo (Co-Principal Investigators) · Advisor: Jinjoon Lee", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Apr–Nov 2025 · Funded Research" },
+    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Apr–Nov 2025 · Funded Research, Co-Principal Investigators" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",

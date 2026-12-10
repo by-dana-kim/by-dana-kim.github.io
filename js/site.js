@@ -311,7 +311,7 @@
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
-      [x.venue, x.meta].filter(Boolean).map(E).join(" · ")));
+      [x.meta, x.venue, x.dates].filter(Boolean).map(E).join(" · ")));
     // a screening's `work` is linked to the work's page wherever its title appears
     const linkWork = (x) => x.work ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
     const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
