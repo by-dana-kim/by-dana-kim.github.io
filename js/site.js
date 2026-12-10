@@ -232,11 +232,14 @@
         ${it.venue ? `<dt>${it.group === "research" ? "Venue" : it.group === "grants" ? "Supported by" : "Shown at"}</dt><dd>${authors(E(it.credit || it.venue))}</dd>` : ""}
         ${it.links.length ? `<dt>Links</dt><dd>${pills(it.links)}</dd>` : ""}
       </dl>`;
+    // long "Title: Subtitle" names show the subtitle on its own line under the title
+    const cut = it.title.indexOf(": ");
+    const [head, sub] = cut > 0 && it.title.length > 60 ? [it.title.slice(0, cut), it.title.slice(cut + 2)] : [it.title, ""];
     const siblings = all.filter((i) => i.group === it.group);
     const k = siblings.indexOf(it);
     const prev = siblings[k - 1], next = siblings[k + 1];
     root.innerHTML = `
-      <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
+      <header class="proj__head"><h1 class="proj__title">${E(head)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}${sub ? `<p class="proj__subtitle">${E(sub)}</p>` : ""}</header>
       ${media ? `<div class="proj__body">${media}${meta}</div>`
               : `${it.authors ? `<p class="proj__authors">${authors(E(it.authors))}${authorNote(it.authors)}</p>` : ""}<p class="proj__line">${it.authors && it.venue ? pubLine(it.venue, it.year, it.line) : `${E(it.line)}${it.venue ? " · " + authors(E(it.credit || it.venue)) : ""}`}</p>${it.links.length ? `<p class="proj__links proj__links--top">${pills(it.links)}</p>` : ""}`}
       ${it.desc ? String(it.desc).split(/\n\s*\n/).map((d) => `<p class="proj__desc">${E(d)}</p>`).join("") : ""}
