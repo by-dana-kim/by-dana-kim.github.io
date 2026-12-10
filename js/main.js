@@ -34,7 +34,7 @@ const education = [
 const experience = [
   { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
   { year: "2026", company: "2026 KAIST–MIT Quantum Information Winter School", role: "Program Assistant", meta: "KAIST, Daejeon", duration: "2 wks" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Kids Service Team", meta: "Seoul", duration: "4 yrs 8 mos",
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Media Marketing · Kids Service Team", meta: "Seoul", duration: "4 yrs 8 mos",
     desc: [
       "Planned on-screen marketing and promotions for Genie TV Kidsland, KT's IPTV service for children (monthly promo videos, TV promotions, banner programming)",
       "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
