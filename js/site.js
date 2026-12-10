@@ -294,9 +294,9 @@
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
-    // order: study → interests → papers → shows and screenings → work history → funding → teaching → skills
+    // order: study → papers → shows and screenings → work history → funding → teaching → skills → interests
     // every small line reads "what · where"; dates live only in the year column
-    root.innerHTML = row("Education", edu) + row("Research Interests", areas) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Teaching", acts) + row("Skills", tools);
+    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Teaching", acts) + row("Skills", tools) + row("Research Interests", areas);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */

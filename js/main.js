@@ -35,8 +35,8 @@ const experience = [
   { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive", meta: "Seoul" },
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
 ];
-const researchThemes = ["Place Memory", "Presence and Absence", "Collective Remembering"];
-const researchMedia = ["Immersive Storytelling", "3D Visualization", "Documentary Film", "Human-Computer Interaction"];
+const researchThemes = ["Place Memory", "Presence and Absence"];
+const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
 
 /* --- CV: screenings, exhibitions --------------------------- */
 // film festival selections; `work` links that title to its page in the CV
