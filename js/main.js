@@ -351,7 +351,7 @@ const projects = [
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
     grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator" },
-    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon", type: "Funded Research" },
+    research: { authors: "Dana Kim*, Yang-Geun Joo* (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon", type: "Funded Research" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",

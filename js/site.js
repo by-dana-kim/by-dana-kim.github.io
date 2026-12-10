@@ -330,6 +330,10 @@
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
     // order: study → papers → shows and screenings → work history → funding → service → skills → interests
     // every small line reads "what · where"; study, work and service add a month range at the end, outputs show the year only
+    // one key for the author marks used anywhere in the Research row
+    const marks = [...(typeof publications !== "undefined" ? publications : []).map((q) => q.authors || ""), ...(typeof projects !== "undefined" ? projects : []).map((p) => (p.research && p.research.authors) || "")].join(" ");
+    const markKey = [marks.includes("*") && "* Equal contribution", marks.includes("†") && "† Corresponding author"].filter(Boolean).join(" · ");
+    if (research.length && markKey) research.push(`<p class="cvnote">${markKey}</p>`);
     root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Academic Service", acts) + row("Skills", tools) + row("Research Interests", areas);
   }
 
