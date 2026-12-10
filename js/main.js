@@ -31,12 +31,22 @@
 const education = [
   { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon" },
   { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
+  { year: "2015", title: "Exchange Program, Business Administration", venue: "ESCE International Business School, Paris, France" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 months" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive, Kids Service Team (IPTV)", meta: "Seoul", duration: "4 years 8 months",
-    desc: "Responsible for marketing, programming and promotions for Kidsland, the children's service on KT's IPTV (olleh tv, now Genie TV)" },
-  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul", duration: "3 months" },
+  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
+  { year: "2026", company: "2026 KAIST–MIT Quantum Information Winter School", role: "Program Assistant", meta: "KAIST, Daejeon", duration: "2 wks" },
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Media Marketing · Kids Service Team", meta: "Seoul", duration: "4 yrs 8 mos",
+    desc: [
+      "Planned on-screen marketing and promotions for Genie TV Kidsland, KT's IPTV service for children (monthly promo videos, TV promotions, banner programming)",
+      "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
+      "AI task force: developed a model to reduce customer plan downgrades; 5% fewer downgrades than the control group in a field test",
+      "Earlier: Marketing, Gangbuk Nowon Branch (2019–20)",
+    ] },
+  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", duration: "4 mos",
+    desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
+  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", duration: "3 mos",
+    desc: ["Produced content for Crab, KBS's mobile news channel"] },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
 const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
@@ -55,6 +65,16 @@ const screenings = [
     title: "15th DMZ International Documentary Film Festival",
     meta: "The Time of Walking in the Forest Path · Official Selection, Korean Competition (Shorts), World premiere · Goyang and Paju",
     work: "The Time of Walking in the Forest Path",
+  },
+  {
+    year: "2017",
+    title: "EBS International Documentary Festival (EIDF)",
+    meta: "A Writer 1961 · Finalist, Mobile Section · EBS, Goyang",
+  },
+  {
+    year: "2015",
+    title: "6th Korean Society for Cultural Anthropology Film Festival",
+    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, with six Yonsei University students",
   },
 ];
 const exhibitions = [
@@ -290,15 +310,8 @@ const publications = [
 /* --- Activities --------------------------------------------- */
 // tools and techniques for the CV's Skills row; the row stays hidden while this is empty
 const skills = [];
-const activities = [
-  {
-    year: "2026",
-    title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School",
-    desc: "KAIST, Daejeon",
-    tag: "Academic Activity",
-    link: "https://www.youtube.com/watch?v=xVER_JpaYEw",
-  },
-];
+// moved into Experience (the winter school); kept so the CV row stays empty
+const activities = [];
 /* --- Grants (funded projects) ------------------------------- */
 const projects = [
   {
