@@ -306,7 +306,7 @@
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
-      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${[p.research.type, p.research.venue].filter(Boolean).map(E).join(" · ").replace(/^.*$/, (x) => hi(x))}`) }));
+      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${hi([p.research.type, p.research.venue].filter(Boolean).map(E).join(" · "))}`) }));
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
