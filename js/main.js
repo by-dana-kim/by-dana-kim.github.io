@@ -44,10 +44,10 @@ const experience = [
       { h: "AI Task Force, 2021" },
       "Developed and field-tested a model to reduce customer plan downgrades",
     ] },
-  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018",
-    desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
+  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Segment Producer, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018",
+    desc: ["Produced VCR segments for the 2018 local election night broadcast"] },
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", dates: "Dec 2016 – Feb 2017",
-    desc: ["Produced content for Crab, KBS's mobile news channel"] },
+    desc: ["Produced content for Klab, KBS's mobile news channel"] },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
 const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
