@@ -39,6 +39,7 @@ const experience = [
       "Planned on-screen marketing and promotions for Genie TV Kidsland, KT's IPTV service for children (monthly promo videos, TV promotions, banner programming)",
       "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
       "AI task force: developed a model to reduce customer plan downgrades; 5% fewer downgrades than the control group in a field test",
+      "Earlier: Marketing, Gangbuk Nowon Branch (2019–20)",
     ] },
   { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", duration: "4 mos",
     desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
