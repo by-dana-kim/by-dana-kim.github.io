@@ -78,10 +78,11 @@ const screenings = [
   },
 ];
 const exhibitions = [
+  // meta reads "type · shown work(s)"; the CV adds the venue at the end
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Memories in the Forest Path (Photograph) · Finalist (upcoming)",
+    meta: "Group exhibition, Finalist (upcoming) · Memories in the Forest Path (Photograph)",
     work: "Memories in the Forest Path",
     venue: "IBS Science Culture Center, Daejeon",
   },
@@ -96,7 +97,7 @@ const exhibitions = [
   {
     year: "2026",
     title: "VISAP 2026: Amplification",
-    meta: "The Superposed Memory · IEEE VIS Arts Program",
+    meta: "Group exhibition · The Superposed Memory",
     work: "The Superposed Memory",
     venue: "MIT Met Warehouse, Cambridge, MA, USA",
     link: "https://visap.net/2026/artwork-8.html",
@@ -105,7 +106,7 @@ const exhibitions = [
   {
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
-    meta: "Spheres of Memory",
+    meta: "Group exhibition · Spheres of Memory",
     work: "Spheres of Memory",
     venue: "Space S-50, Seoul",
     upcoming: "2026-11-08",
@@ -113,7 +114,7 @@ const exhibitions = [
   {
     year: "2025",
     title: "Peer to Peer Labday",
-    meta: "Quantum Memory Space (VR), Bench Scene · Super Testbed showcase",
+    meta: "Showcase · Quantum Memory Space (VR), Bench Scene",
     work: ["Quantum Memory Space (VR)", "Bench Scene"],
     venue: "Arts Korea Lab, Seoul",
   },
