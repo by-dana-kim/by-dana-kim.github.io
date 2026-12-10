@@ -190,7 +190,7 @@ img { max-width: 100%; }
 /* description lines: short dash, hanging indent; sub-headings (team, period) without the dash */
 .cvitem__desc { display: block; margin-top: 3px; padding-left: 14px; text-indent: -14px; color: var(--ink-2); }
 .cvitem__desc::before { content: "–"; display: inline-block; width: 14px; text-indent: 0; color: var(--dim); }
-.cvitem__desc--h { margin-top: 8px; padding-left: 0; text-indent: 0; color: var(--ink); font-weight: 500; }
+.cvitem__desc--h { margin-top: 8px; padding-left: 0; text-indent: 0; color: var(--ink); font-weight: 400; }
 .cvitem__desc--h::before { content: none; }
 .cvitem__text a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
 .cvitem__text a:hover { color: var(--green); text-decoration-color: var(--green); }
