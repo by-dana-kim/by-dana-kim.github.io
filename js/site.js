@@ -32,8 +32,9 @@
     if (/read|paper/i.test(t)) return "Paper";
     return t || "Link";
   }
+  // outside links open in a new tab; links to pages on this site stay in the same tab
   const pills = (links) => links && links.length
-    ? `<span class="pills">${links.map((l) => `<a class="pill" href="${E(l.url)}" target="_blank" rel="noopener">${E(linkLabel(l))}</a>`).join("")}</span>` : "";
+    ? `<span class="pills">${links.map((l) => `<a class="pill" href="${E(l.url)}"${/^https?:/i.test(l.url || "") ? ' target="_blank" rel="noopener"' : ""}>${E(linkLabel(l))}</a>`).join("")}</span>` : "";
   const authors = (html) => (typeof boldAuthor === "function" ? boldAuthor(html) : html);
   // legend under an author line: * equal contribution, † corresponding author
   const authorNote = (a) => { const n = [a.includes("*") && "* Equal contribution", a.includes("†") && "† Corresponding author"].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
