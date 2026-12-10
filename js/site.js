@@ -312,7 +312,8 @@
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     // `work` names the work shown; its title links to the work's page (only for works on the site)
     const onSite = new Set(catalog().filter((i) => i.group === "projects").map((i) => i.id));
-    const linkWork = (x) => x.work && onSite.has(slug(x.work)) ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
+    const linkWork = (x) => [].concat(x.work || []).filter((w) => onSite.has(slug(w)))
+      .reduce((html, w) => html.split(E(w)).join(`<a href="project.html?id=${slug(w)}">${E(w)}</a>`), E(x.meta || ""));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
       [linkWork(x), E(x.venue || "")].filter(Boolean).join(" · ")));

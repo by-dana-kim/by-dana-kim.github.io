@@ -19,7 +19,7 @@
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
-   - exhibitions:  title, year, meta (work or type), venue (place, city), work (title linked to its page), link, upcoming
+   - exhibitions:  title, year, meta (work or type), venue (place, city), work (title, or list of titles, linked to their pages), link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
@@ -92,8 +92,8 @@ const exhibitions = [
   {
     year: "2025",
     title: "Arts Korea Lab, Peer to Peer Labday",
-    meta: "Quantum Memory Space (VR) · Super Testbed showcase",
-    work: "Quantum Memory Space (VR)",
+    meta: "Quantum Memory Space (VR), Bench Scene · Super Testbed showcase",
+    work: ["Quantum Memory Space (VR)", "Bench Scene"],
     venue: "Arts Korea Lab, Seoul",
   },
 ];
