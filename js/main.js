@@ -33,13 +33,13 @@ const education = [
 ];
 const experience = [
   { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
-  { year: "2026", company: "2026 KAIST–MIT Quantum Information Winter School", role: "Program Assistant", meta: "KAIST, Daejeon", duration: "2 wks" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Media Marketing · Kids Service Team", meta: "Seoul", duration: "4 yrs 8 mos",
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", duration: "4 yrs 8 mos",
     desc: [
-      "Planned on-screen marketing and promotions for Genie TV Kidsland, KT's IPTV service for children (monthly promo videos, TV promotions, banner programming)",
+      { h: "Kids Service Team, 2021–24" },
+      "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
       "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
+      { h: "Gangbuk Nowon Branch, 2019–21" },
       "AI task force: developed a model to reduce customer plan downgrades; 5% fewer downgrades than the control group in a field test",
-      "Earlier: Marketing, Gangbuk Nowon Branch (2019–20)",
     ] },
   { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", duration: "4 mos",
     desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
@@ -72,7 +72,7 @@ const screenings = [
   {
     year: "2015",
     title: "6th Korean Society for Cultural Anthropology Film Festival",
-    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, with six Yonsei University students",
+    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, Visual Anthropology course, Yonsei University",
   },
 ];
 const exhibitions = [
@@ -296,8 +296,10 @@ const publications = [
 /* --- Activities --------------------------------------------- */
 // tools and techniques for the CV's Skills row; the row stays hidden while this is empty
 const skills = [];
-// moved into Experience (the winter school); kept so the CV row stays empty
-const activities = [];
+// academic service (the CV's "Academic Service" row)
+const activities = [
+  { year: "2026", title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School", desc: "KAIST, Daejeon" },
+];
 /* --- Grants (funded projects) ------------------------------- */
 const projects = [
   {
