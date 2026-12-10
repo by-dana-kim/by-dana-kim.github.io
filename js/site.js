@@ -298,7 +298,7 @@
     // top-level consts in ../js/main.js are not window properties, so name them directly
     const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue)));
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
-      ? item(e.year, E(e.company), [e.role, e.meta].filter(Boolean).map(E).join(" · ") + (e.desc ? `<span class="cvitem__desc">${E(e.desc)}</span>` : ""))
+      ? item(e.year, E(e.company), [e.role, e.meta, e.duration].filter(Boolean).map(E).join(" · ") + (e.desc ? `<span class="cvitem__desc">${E(e.desc)}</span>` : ""))
       : item(e.year, E(e.title), E(e.venue)));
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
@@ -324,9 +324,9 @@
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
-    // order: study → papers → shows and screenings → work history → funding → teaching → skills → interests
+    // order: study → papers → shows and screenings → work history → funding → service → skills → interests
     // every small line reads "what · where"; dates live only in the year column
-    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Teaching", acts) + row("Skills", tools) + row("Research Interests", areas);
+    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Service", acts) + row("Skills", tools) + row("Research Interests", areas);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */

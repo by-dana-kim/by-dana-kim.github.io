@@ -24,7 +24,7 @@
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
                    grant: {title, role} lists it under Grants by its program name
-   - activities (Teaching) / education / experience / skills: see the entries below
+   - activities (Service) / education / experience (duration: length of the job) / skills: see the entries below
    ============================================================ */
 
 /* --- Profile ------------------------------------------------ */
@@ -33,10 +33,10 @@ const education = [
   { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive, Kids Service Team (IPTV)", meta: "Seoul",
+  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 months" },
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive, Kids Service Team (IPTV)", meta: "Seoul", duration: "4 years 8 months",
     desc: "Responsible for marketing, programming and promotions for Kidsland, the children's service on KT's IPTV (olleh tv, now Genie TV)" },
-  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
+  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul", duration: "3 months" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
 const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
@@ -293,7 +293,7 @@ const skills = [];
 const activities = [
   {
     year: "2026",
-    title: "Teaching Assistant - 2026 KAIST–MIT Quantum Information Winter School",
+    title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School",
     desc: "KAIST, Daejeon",
     tag: "Academic Activity",
     link: "https://www.youtube.com/watch?v=xVER_JpaYEw",
