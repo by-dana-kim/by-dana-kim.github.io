@@ -17,23 +17,23 @@
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
-   - exhibitions:  title, year, meta (work or type), venue, dates, link, upcoming
+   - exhibitions:  title, year, meta (work or type), venue (place, city), link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
-                   grant: {title, role, dates} lists it under Grants by its program name
+                   grant: {title, role} lists it under Grants by its program name
    - activities (Teaching) / education / experience / skills: see the entries below
    ============================================================ */
 
 /* --- Profile ------------------------------------------------ */
 const education = [
-  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon · Feb 2024 – Aug 2026" },
-  { year: "2012–17", title: "BA, Communications", venue: "Yonsei University, Seoul · Minor in Business Administration" },
+  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon" },
+  { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Sep – Nov 2026" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive", meta: "Seoul · Jul 2019 – Feb 2024" },
-  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul · Dec 2016 – Feb 2017" },
+  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul" },
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive", meta: "Seoul" },
+  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence", "Collective Remembering"];
 const researchMedia = ["Immersive Storytelling", "3D Visualization", "Documentary Film", "Human-Computer Interaction"];
@@ -50,7 +50,7 @@ const screenings = [
   {
     year: "2023",
     title: "15th DMZ International Documentary Film Festival",
-    meta: "The Time of Walking in the Forest Path · Official Selection, Korean Competition (Shorts) · World premiere",
+    meta: "The Time of Walking in the Forest Path · Official Selection, Korean Competition (Shorts), World premiere · Goyang and Paju",
     work: "The Time of Walking in the Forest Path",
   },
 ];
@@ -58,9 +58,8 @@ const exhibitions = [
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Memories in the Forest Path · Finalist",
+    meta: "Memories in the Forest Path · Finalist (forthcoming)",
     venue: "IBS Science Culture Center, Daejeon",
-    dates: "Apr 2027 (expected)",
   },
   {
     year: "2026",
@@ -68,15 +67,13 @@ const exhibitions = [
     link: "project.html?id=walking-through-superposed-memories",
     meta: "Solo exhibition",
     venue: "Onsu Gong-gan, Seoul",
-    dates: "25–29 Nov 2026",
     upcoming: "2026-11-29",
   },
   {
     year: "2026",
     title: "VISAP 2026: Amplification",
     meta: "The Superposed Memory · IEEE VIS Arts Program",
-    venue: "MIT Met Warehouse, Cambridge, MA",
-    dates: "9–13 Nov 2026",
+    venue: "MIT Met Warehouse, Cambridge, MA, USA",
     link: "https://visap.net/2026/artwork-8.html",
     upcoming: "2026-11-13",
   },
@@ -84,16 +81,14 @@ const exhibitions = [
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
     meta: "Spheres of Memory",
-    venue: "Space S-50, Seongsu, Seoul",
-    dates: "4–8 Nov 2026",
+    venue: "Space S-50, Seoul",
     upcoming: "2026-11-08",
   },
   {
     year: "2025",
     title: "Arts Korea Lab, Peer to Peer Labday",
     meta: "Quantum Memory Space · Super Testbed showcase",
-    venue: "Seoul",
-    dates: "4–6 Dec 2025",
+    venue: "Arts Korea Lab, Seoul",
   },
 ];
 /* --- Works (Projects) --------------------------------------- */
@@ -240,7 +235,7 @@ const publications = [
     title:
       "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation",
     authors: "Dana Kim (Advisor: Jinjoon Lee)",
-    venue: "Master's thesis, Graduate School of Metaverse, KAIST",
+    venue: "Master's thesis, Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
@@ -251,7 +246,7 @@ const publications = [
     year: "2025",
     title: "Voice of NObody: AI Voice and the Performativity of Absence in Documentary Theatre",
     authors: "Dana Kim*, Jinkyung Her*, Jinjoon Lee†",
-    venue: "TaPRA 2025 Annual Conference, University of Warwick, 27–29 Aug 2025",
+    venue: "TaPRA 2025 Annual Conference, University of Warwick, Coventry, UK",
     desc: "TaPRA 2025 (Theatre and Performance Research Association), University of Warwick, 27–29 Aug 2025",
     tag: "Conference Presentation",
     link: "",
@@ -280,7 +275,7 @@ const activities = [
   {
     year: "2026",
     title: "Teaching Assistant - 2026 KAIST–MIT Quantum Information Winter School",
-    desc: "KAIST, Daejeon · 5–16 Jan 2026",
+    desc: "KAIST, Daejeon",
     tag: "Academic Activity",
     link: "https://www.youtube.com/watch?v=xVER_JpaYEw",
   },
@@ -316,8 +311,8 @@ const projects = [
     images: ["assets/works/qms-moire-4.jpg", "assets/works/qms-moire-generation.jpg", "assets/works/qms-moire-nebula.jpg"],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
-    grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator", dates: "Apr–Nov 2025" },
-    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Apr–Nov 2025 · Funded Research, Co-Principal Investigators" },
+    grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator" },
+    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon · Funded Research, Co-Principal Investigators" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",

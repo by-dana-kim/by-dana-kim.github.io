@@ -38,7 +38,8 @@
   // legend under an author line: * equal contribution, † corresponding author
   const authorNote = (a) => { const n = [a.includes("*") && "* Equal contribution", a.includes("†") && "† Corresponding author"].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
   // venue line for a publication: italic venue, year, and the type unless the venue already names it
-  const pubLine = (venue, year, type) => `<em>${E(venue)}</em>${String(venue).includes(String(year)) ? "" : ", " + E(year)}${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? " · " + E(type) : ""}`;
+  // venue line for papers and talks; the year already sits in its own column, so it is not repeated here
+  const pubLine = (venue, year, type) => `<em>${E(venue)}</em>${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? " · " + E(type) : ""}`;
 
   // upcoming: true, or "YYYY-MM-DD" (counts as upcoming through that day)
   const isUpcoming = (u) => u === true || (typeof u === "string" && new Date(u + "T23:59:59") >= new Date());
@@ -278,12 +279,12 @@
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
-      ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a> · ${E(p.grant.dates)}`)
+      ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
       : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
-      [x.meta, x.venue, x.dates].filter(Boolean).map(E).join(" · ")));
+      [x.meta, x.venue].filter(Boolean).map(E).join(" · ")));
     // a screening's `work` is linked to the work's page wherever its title appears
     const linkWork = (x) => x.work ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
     const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
@@ -292,6 +293,7 @@
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
     // order: study → interests → papers → shows and screenings → work history → funding → teaching → skills
+    // every small line reads "what · where"; dates live only in the year column
     root.innerHTML = row("Education", edu) + row("Research Interests", areas) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Teaching", acts) + row("Skills", tools);
   }
 
