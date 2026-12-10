@@ -37,7 +37,7 @@ const experience = [
     desc: [
       { h: "Kids Service Team, 2021–24" },
       "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
-      "Ran Kidsland's social media and press releases, repositioning the channels toward parents of young children",
+      "Ran Kidsland's social media and press releases, rebranding the channels for parents of young children",
       { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
       { h: "AI Task Force, 2021" },
       "Developed and field-tested a model to reduce customer plan downgrades",
