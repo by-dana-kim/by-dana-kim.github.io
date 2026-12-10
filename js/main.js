@@ -20,7 +20,9 @@
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
    - exhibitions:  title, year, venue, meta, link, upcoming
-   - awards / activities / education / experience: see the entries below
+   - screenings:   title (festival), meta, work (title linked to its page)
+   - projects role: the CV line for one's part in a funded project
+   - activities (Teaching) / education / experience / skills: see the entries below
    ============================================================ */
 
 /* --- Profile ------------------------------------------------ */
@@ -36,24 +38,20 @@ const experience = [
 const researchThemes = ["Place Memory", "Presence and Absence", "Collective Remembering"];
 const researchMedia = ["Immersive Storytelling", "3D Visualization", "Documentary Film", "Human-Computer Interaction"];
 
-/* --- CV: awards & selections, exhibitions ------------------- */
-const awards = [
-  {
-    year: "2026",
-    title: "Finalist, 4th Coherence Art Competition",
-    venue: "IBS Center for Quantum Nanoscience (QNS) · Memories in the Forest Path, photography",
-  },
+/* --- CV: screenings, exhibitions --------------------------- */
+// film festival selections; `work` links that title to its page in the CV
+const screenings = [
   {
     year: "2024",
-    title: "Official Selection, Short Film Competition, 4th Seongbuk Cheongchun Bulpae Film Festival",
-    venue: "The Time of Walking in the Forest Path · Arirang Cine Center, Seoul",
-    work: "The Time of Walking in the Forest Path", // linked to its page in the CV
+    title: "4th Seongbuk Cheongchun Bulpae Film Festival",
+    meta: "Official Selection, Short Film Competition · The Time of Walking in the Forest Path · Arirang Cine Center, Seoul",
+    work: "The Time of Walking in the Forest Path",
   },
   {
     year: "2023",
-    title: "Official Selection, Korean Competition (Shorts), 15th DMZ International Documentary Film Festival",
-    venue: "The Time of Walking in the Forest Path · World premiere",
-    work: "The Time of Walking in the Forest Path", // linked to its page in the CV
+    title: "15th DMZ International Documentary Film Festival",
+    meta: "Official Selection, Korean Competition (Shorts) · The Time of Walking in the Forest Path · World premiere",
+    work: "The Time of Walking in the Forest Path",
   },
 ];
 const exhibitions = [
@@ -61,7 +59,7 @@ const exhibitions = [
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
     venue: "IBS Science Culture Center, Daejeon",
-    meta: "Memories in the Forest Path · expected Apr 2027",
+    meta: "Finalist · Memories in the Forest Path · expected Apr 2027",
   },
   {
     year: "2026",
@@ -283,6 +281,8 @@ const publications = [
   },
 ];
 /* --- Activities --------------------------------------------- */
+// tools and techniques for the CV's Skills row; the row stays hidden while this is empty
+const skills = [];
 const activities = [
   {
     year: "2026",
@@ -324,7 +324,8 @@ const projects = [
     where: "KAIST 2025",
     image: "assets/works/qms-moire-5.jpg",
     images: ["assets/works/qms-moire-4.jpg", "assets/works/qms-moire-generation.jpg", "assets/works/qms-moire-nebula.jpg"],
-    details: ["With Yang-Geun Joo, MS–PhD student, Department of Physics, KAIST"],
+    role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
+    details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",
   },

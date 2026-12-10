@@ -300,19 +300,20 @@
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
-    const funded = (typeof projects !== "undefined" ? projects : []).map((p, i) => item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, E(p.meta || "")));
+    const funded = (typeof projects !== "undefined" ? projects : []).map((p, i) => item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
       [x.venue, x.meta].filter(Boolean).map(E).join(" · ")));
-    // an award's `work` names the work it was given for; that title links to the work's page
-    const prizes = (typeof awards !== "undefined" ? awards : []).map((a) => item(a.year, E(a.title),
-      a.work ? E(a.venue || "").split(E(a.work)).join(`<a href="project.html?id=${slug(a.work)}">${E(a.work)}</a>`) : E(a.venue || "")));
+    // a screening's `work` is linked to the work's page wherever its title appears
+    const linkWork = (x) => x.work ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
+    const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
     const areas = [];
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
-    if (typeof researchMedia !== "undefined") areas.push(item("Media", E(researchMedia.join(" · "))));
-    // order: study → research (areas, papers, funded work) → art (shows, selections) → work history
-    root.innerHTML = row("Education", edu) + row("Research", pubs) + row("Grants", funded) + row("Exhibitions", shows) + row("Awards &amp; selections", prizes) + row("Experience", exp) + row("Activities", acts) + row("Research areas", areas);
+    if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
+    const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
+    // order: study → interests → papers → shows and screenings → work history → funding → teaching → skills
+    root.innerHTML = row("Education", edu) + row("Research Interests", areas) + row("Publications", pubs) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Teaching", acts) + row("Skills", tools);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */
