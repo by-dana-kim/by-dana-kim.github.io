@@ -38,8 +38,8 @@ const experience = [
     desc: "Responsible for marketing, programming and promotions for Kidsland, the children's service on KT's IPTV (olleh tv, now Genie TV)" },
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
 ];
-const researchThemes = ["Place Memory", "Presence and Absence", "Collective Remembering"];
-const researchMedia = ["Immersive Storytelling", "3D Visualization", "Documentary Film", "Human-Computer Interaction"];
+const researchThemes = ["Place Memory", "Presence and Absence"];
+const researchMedia = ["Documentary Film", "Spatial Media", "Embodied Interaction"];
 
 /* --- CV: screenings, exhibitions --------------------------- */
 // film festival selections; `work` links that title to its page in the CV
@@ -104,7 +104,7 @@ const works = [
     title: "Walking Through Superposed Memories",
     year: "2026",
     where: "Onsu Gong-gan 2026",
-    themes: ["Place Memory", "Collective Remembering"],
+    themes: ["Place Memory"],
     homeOrder: 1, // first slide on the home page
     homeFocus: "center 64%", // keep the subtitle and the running pad in view on the grid tile
     homeImage: "assets/works/wtsm-home.jpg", // walking on the running pad, toned to match the other stills
@@ -159,7 +159,7 @@ const works = [
   },
   {
     title: "Quantum Memory Space (VR)",
-    themes: ["Place Memory", "Collective Remembering"],
+    themes: ["Place Memory"],
     year: "2025",
     where: "Arts Korea Lab 2025",
     medium: "VR / interactive media · Arts Korea Lab, Seoul",
@@ -201,7 +201,7 @@ const works = [
   },
   {
     title: "Mourning Dew",
-    themes: ["Presence and Absence", "Collective Remembering"],
+    themes: ["Presence and Absence"],
     year: "2024",
     where: "ISEA 2025",
     medium: "Single-channel video, 1 min 39 sec",
@@ -250,7 +250,7 @@ const publications = [
     year: "2026",
     title:
       "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation",
-    themes: ["Place Memory", "Collective Remembering"],
+    themes: ["Place Memory"],
     authors: "Dana Kim (Advisor: Jinjoon Lee)",
     venue: "Master's thesis, Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
@@ -273,7 +273,7 @@ const publications = [
   {
     year: "2025",
     title: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak",
-    themes: ["Presence and Absence", "Collective Remembering"],
+    themes: ["Presence and Absence"],
     authors: "Dana Kim, Youngjun Choi, Jinjoon Lee†", // † corresponding author
     venue: "Proceedings of ISEA 2025 (International Symposium on Electronic Art), Seoul, pp. 554–559",
     desc: "Kim, D., Choi, Y., & Lee, J. · Proceedings of ISEA 2025 (International Symposium on Electronic Art), 554–559",
@@ -305,7 +305,7 @@ const projects = [
     year: "2026",
     title:
       "Art×Technology Convergence Project - Follow-up Support",
-    themes: ["Place Memory", "Collective Remembering"],
+    themes: ["Place Memory"],
     tag: "Funded Project",
     meta: "MCST · KAMS · Arts Korea Lab",
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
@@ -324,7 +324,7 @@ const projects = [
     year: "2025",
     title:
       "Quantum Memory Space: Using Moiré Patterns in 2D Materials to Enable a Metaverse of Digital Memory",
-    themes: ["Place Memory", "Collective Remembering"],
+    themes: ["Place Memory"],
     tag: "Funded Research",
     meta: "KAIST Office of Research · Master's & Ph.D. Adventurous Research Program · Apr–Nov 2025",
     alsoProjects: true, // also a tile in the Projects grid (same page)
