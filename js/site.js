@@ -310,11 +310,12 @@
       ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
       : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
+    // `work` names the work shown; its title links to the work's page (only for works on the site)
+    const onSite = new Set(catalog().filter((i) => i.group === "projects").map((i) => i.id));
+    const linkWork = (x) => x.work && onSite.has(slug(x.work)) ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
-      [x.meta, x.venue].filter(Boolean).map(E).join(" · ")));
-    // a screening's `work` is linked to the work's page wherever its title appears
-    const linkWork = (x) => x.work ? E(x.meta || "").split(E(x.work)).join(`<a href="project.html?id=${slug(x.work)}">${E(x.work)}</a>`) : E(x.meta || "");
+      [linkWork(x), E(x.venue || "")].filter(Boolean).join(" · ")));
     const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
     const areas = [];
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));

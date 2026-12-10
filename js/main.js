@@ -19,7 +19,7 @@
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
-   - exhibitions:  title, year, meta (work or type), venue (place, city), link, upcoming
+   - exhibitions:  title, year, meta (work or type), venue (place, city), work (title linked to its page), link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
@@ -60,7 +60,8 @@ const exhibitions = [
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Memories in the Forest Path · Finalist (forthcoming)",
+    meta: "Memories in the Forest Path · Finalist (upcoming)",
+    work: "Memories in the Forest Path",
     venue: "IBS Science Culture Center, Daejeon",
   },
   {
@@ -75,6 +76,7 @@ const exhibitions = [
     year: "2026",
     title: "VISAP 2026: Amplification",
     meta: "The Superposed Memory · IEEE VIS Arts Program",
+    work: "The Superposed Memory",
     venue: "MIT Met Warehouse, Cambridge, MA, USA",
     link: "https://visap.net/2026/artwork-8.html",
     upcoming: "2026-11-13",
@@ -83,13 +85,15 @@ const exhibitions = [
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
     meta: "Spheres of Memory",
+    work: "Spheres of Memory",
     venue: "Space S-50, Seoul",
     upcoming: "2026-11-08",
   },
   {
     year: "2025",
     title: "Arts Korea Lab, Peer to Peer Labday",
-    meta: "Quantum Memory Space · Super Testbed showcase",
+    meta: "Quantum Memory Space (VR) · Super Testbed showcase",
+    work: "Quantum Memory Space (VR)",
     venue: "Arts Korea Lab, Seoul",
   },
 ];
