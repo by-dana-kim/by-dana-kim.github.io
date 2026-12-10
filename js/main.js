@@ -20,7 +20,8 @@
    - exhibitions:  title, year, venue, meta, link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
-   - projects research: {authors, venue} moves a funded project into the CV's Research row
+   - projects research: {authors, venue} also lists a funded project in the CV's Research row;
+                   grant: {title, role, dates} lists it under Grants by its program name
    - activities (Teaching) / education / experience / skills: see the entries below
    ============================================================ */
 
@@ -309,7 +310,8 @@ const projects = [
     image: "assets/works/qms-moire-5.jpg",
     images: ["assets/works/qms-moire-4.jpg", "assets/works/qms-moire-generation.jpg", "assets/works/qms-moire-nebula.jpg"],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
-    // listed in the CV's Research row (not under Grants) with these two lines
+    // in the CV: under Research with these two lines, and under Grants by its program name
+    grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator", dates: "Apr–Nov 2025" },
     research: { authors: "Dana Kim · Yang-Geun Joo (Co-Principal Investigators) · Advisor: Jinjoon Lee", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Apr–Nov 2025 · Funded Research" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],

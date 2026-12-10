@@ -272,12 +272,14 @@
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
-    // a funded project with `research` sits in the Research row; the others stay under Grants
+    // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
       html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${E(p.research.venue)}`) }));
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
-    const funded = (typeof projects !== "undefined" ? projects : []).filter((p) => !p.research).map((p, i) => item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
+    const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
+      ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a> · ${E(p.grant.dates)}`)
+      : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
       `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
