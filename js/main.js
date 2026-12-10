@@ -39,6 +39,7 @@ const experience = [
       "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
       "Ran Kidsland's social media and press releases, rebranding the channels for parents of young children",
       { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
+      "Planned on-site marketing and managed retail dealer operations",
       { h: "AI Task Force, 2021" },
       "Developed and field-tested a model to reduce customer plan downgrades",
     ] },
