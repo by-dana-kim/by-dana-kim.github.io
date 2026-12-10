@@ -22,6 +22,7 @@
    - exhibitions:  title, year, venue, meta, link, upcoming
    - screenings:   title (festival), meta, work (title linked to its page)
    - projects role: the CV line for one's part in a funded project
+   - projects research: {authors, venue} moves a funded project into the CV's Research row
    - activities (Teaching) / education / experience / skills: see the entries below
    ============================================================ */
 
@@ -325,6 +326,8 @@ const projects = [
     image: "assets/works/qms-moire-5.jpg",
     images: ["assets/works/qms-moire-4.jpg", "assets/works/qms-moire-generation.jpg", "assets/works/qms-moire-nebula.jpg"],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
+    // listed in the CV's Research row (not under Grants) with these two lines
+    research: { authors: "Dana Kim · Yang-Geun Joo (Co-Principal Investigators) · Advisor: Jinjoon Lee", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Apr–Nov 2025 · Funded Research" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",
