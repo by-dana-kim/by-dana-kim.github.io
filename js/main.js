@@ -29,7 +29,7 @@
 const education = [
   { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon" },
   { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
-  { year: "2015", title: "Exchange Program, Business Administration", venue: "ESCE International Business School, Paris, France" },
+  { year: "2015", title: "Exchange Semester, Business Administration", venue: "ESCE International Business School, Paris, France" },
 ];
 const experience = [
   { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
@@ -37,9 +37,10 @@ const experience = [
     desc: [
       { h: "Kids Service Team, 2021–24" },
       "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
-      "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
+      "Rebranded the Kidsland Instagram for parents of young children; followers grew 400% in a year",
       { h: "Gangbuk Nowon Branch, 2019–21" },
-      "AI task force: developed a model to reduce customer plan downgrades; 5% fewer downgrades than the control group in a field test",
+      { h: "AI Task Force, 2021" },
+      "Built a model to keep customers from downgrading their plans; in a field test, 5% fewer downgrades than the control group, and selected for further development",
     ] },
   { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", duration: "4 mos",
     desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
