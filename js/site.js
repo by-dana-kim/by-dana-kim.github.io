@@ -268,7 +268,7 @@
     // top-level consts in ../js/main.js are not window properties, so name them directly
     const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue)));
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
-      ? item(e.year, E(e.company), [e.role, e.meta, e.duration].filter(Boolean).map(E).join(" · "))
+      ? item(e.year, E(e.company), [e.role, e.meta, e.duration].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
