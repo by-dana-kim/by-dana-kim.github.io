@@ -44,10 +44,8 @@ const experience = [
       { h: "AI Task Force, 2021" },
       "Developed and field-tested a model to reduce customer plan downgrades",
     ] },
-  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Segment Producer, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018",
-    desc: ["Produced VCR segments for the 2018 local election night broadcast"] },
-  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", dates: "Dec 2016 – Feb 2017",
-    desc: ["Produced content for Klab, KBS's mobile news channel"] },
+  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Segment Producer, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018" },
+  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", dates: "Dec 2016 – Feb 2017" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
 const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
@@ -82,7 +80,7 @@ const exhibitions = [
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Memories in the Forest Path · Finalist (upcoming)",
+    meta: "Memories in the Forest Path (Photograph) · Finalist (upcoming)",
     work: "Memories in the Forest Path",
     venue: "IBS Science Culture Center, Daejeon",
   },
@@ -113,7 +111,7 @@ const exhibitions = [
   },
   {
     year: "2025",
-    title: "Arts Korea Lab, Peer to Peer Labday",
+    title: "Peer to Peer Labday",
     meta: "Quantum Memory Space (VR), Bench Scene · Super Testbed showcase",
     work: ["Quantum Memory Space (VR)", "Bench Scene"],
     venue: "Arts Korea Lab, Seoul",
@@ -299,6 +297,7 @@ const publications = [
     venue: "Proceedings of ISEA 2025 (International Symposium on Electronic Art), Seoul, pp. 554–559",
     desc: "Kim, D., Choi, Y., & Lee, J. · Proceedings of ISEA 2025 (International Symposium on Electronic Art), 554–559",
     tag: "Conference Paper (Long Paper)",
+    cvTag: "Long Paper", // the CV line already names the proceedings
     link: "https://www.isea-symposium-archives.org/presentation/mourning-dew-storytelling-of-nectar-ritual-painting-through-the-digital-moktak-presented-by-kim-choi-and-lee/",
     links: [
       { label: "ISEA Archive", url: "https://www.isea-symposium-archives.org/presentation/mourning-dew-storytelling-of-nectar-ritual-painting-through-the-digital-moktak-presented-by-kim-choi-and-lee/" },
