@@ -24,28 +24,29 @@
    - projects role: the CV line for one's part in a funded project
    - projects research: {authors, venue} also lists a funded project in the CV's Research row;
                    grant: {title, role} lists it under Grants by its program name
-   - activities (Service) / education / experience (duration: length of the job) / skills: see the entries below
+   - activities (Service) / education / experience (dates: month range) / skills: see the entries below
    ============================================================ */
 
 /* --- Profile ------------------------------------------------ */
 const education = [
-  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon" },
-  { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul" },
-  { year: "2015", title: "Exchange Program, Business Administration", venue: "ESCE International Business School, Paris, France" },
+  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon · Feb 2024 – Aug 2026" },
+  { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul · Mar 2012 – Feb 2017" },
+  { year: "2015–16", title: "Exchange Student, Business Administration", venue: "ESCE International Business School, Paris, France · Aug 2015 – Jan 2016" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", duration: "3 mos" },
-  { year: "2026", company: "2026 KAIST–MIT Quantum Information Winter School", role: "Program Assistant", meta: "KAIST, Daejeon", duration: "2 wks" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Media Marketing · Kids Service Team", meta: "Seoul", duration: "4 yrs 8 mos",
+  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", dates: "Sep – Nov 2026" },
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", dates: "Jul 2019 – Feb 2024",
     desc: [
-      "Planned on-screen marketing and promotions for Genie TV Kidsland, KT's IPTV service for children (monthly promo videos, TV promotions, banner programming)",
-      "Rebranded the Kidsland Instagram toward parents of young children; followers grew 400% in a year",
-      "AI task force: developed a model to reduce customer plan downgrades; 5% fewer downgrades than the control group in a field test",
-      "Earlier: Marketing, Gangbuk Nowon Branch (2019–20)",
+      { h: "Kids Service Team, 2021–24" },
+      "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
+      "Ran Kidsland's social media and press releases, rebranding the channels for parents of young children",
+      { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
+      { h: "AI Task Force, 2021" },
+      "Developed and field-tested a model to reduce customer plan downgrades",
     ] },
-  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", duration: "4 mos",
+  { year: "2018", company: "KBS (Korean Broadcasting System)", role: "Freelance Director, Election Broadcasting Team", meta: "Seoul", dates: "Mar – Jun 2018",
     desc: ["Directed VCR segments for the 2018 local election night broadcast"] },
-  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", duration: "3 mos",
+  { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Intern, Digital News Department", meta: "Seoul", dates: "Dec 2016 – Feb 2017",
     desc: ["Produced content for Crab, KBS's mobile news channel"] },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
@@ -74,7 +75,7 @@ const screenings = [
   {
     year: "2015",
     title: "6th Korean Society for Cultural Anthropology Film Festival",
-    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, with six Yonsei University students",
+    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, Visual Anthropology course, Yonsei University",
   },
 ];
 const exhibitions = [
@@ -310,8 +311,10 @@ const publications = [
 /* --- Activities --------------------------------------------- */
 // tools and techniques for the CV's Skills row; the row stays hidden while this is empty
 const skills = [];
-// moved into Experience (the winter school); kept so the CV row stays empty
-const activities = [];
+// academic service (the CV's "Academic Service" row)
+const activities = [
+  { year: "2026", title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School", desc: "KAIST, Daejeon · Jan 2026" },
+];
 /* --- Grants (funded projects) ------------------------------- */
 const projects = [
   {

@@ -291,14 +291,14 @@
   function initCV() {
     const root = document.getElementById("cvRoot");
     if (!root) return;
-    const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${E(year)}</span><span class="cvitem__text">${text}${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
+    const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${E(year)}</span><span class="cvitem__text"><span class="cvitem__title">${text}</span>${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
     // competitive selections and roles stand out in green
     const hi = (html) => html.replace(/(Official Selection[^·<]*|Finalist|Solo exhibition|Co-Principal Investigators?)/g, '<span class="cvhi">$1</span>');
     const row = (label, items) => items.length ? `<section class="cvrow"><h2 class="cvrow__label">${label}</h2><div>${items.join("")}</div></section>` : "";
     // top-level consts in ../js/main.js are not window properties, so name them directly
     const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue)));
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
-      ? item(e.year, E(e.company), [e.role, e.meta, e.duration].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => `<span class="cvitem__desc">${E(d)}</span>`).join(""))
+      ? item(e.year, E(e.company), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
@@ -325,8 +325,8 @@
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
     // order: study → papers → shows and screenings → work history → funding → service → skills → interests
-    // every small line reads "what · where"; dates live only in the year column
-    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Service", acts) + row("Skills", tools) + row("Research Interests", areas);
+    // every small line reads "what · where"; study, work and service add a month range at the end, outputs show the year only
+    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Academic Service", acts) + row("Skills", tools) + row("Research Interests", areas);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */
