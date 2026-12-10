@@ -34,7 +34,8 @@ const education = [
 ];
 const experience = [
   { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul" },
-  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive", meta: "Seoul" },
+  { year: "2019–24", company: "KT (Korea Telecom)", role: "Media Marketing Executive, Kids Service Team (IPTV)", meta: "Seoul",
+    desc: "Responsible for marketing, programming and promotions for Kids Land, KT's IPTV service for children" },
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence", "Collective Remembering"];
