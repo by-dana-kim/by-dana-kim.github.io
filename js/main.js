@@ -39,7 +39,7 @@ const experience = [
   { year: "2016–17", company: "KBS (Korean Broadcasting System)", role: "Digital Contents Creator, Intern", meta: "Seoul" },
 ];
 const researchThemes = ["Place Memory", "Presence and Absence"];
-const researchMedia = ["Documentary Film", "Spatial Media", "Embodied Interaction"];
+const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
 
 /* --- CV: screenings, exhibitions --------------------------- */
 // film festival selections; `work` links that title to its page in the CV
