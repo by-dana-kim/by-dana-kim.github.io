@@ -270,12 +270,13 @@
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
       ? item(e.year, E(e.company), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
+    // research lines read "type · venue", like the other rows (type first)
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
-      (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.cvTag || q.tag || "")}`
+      (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${[q.cvTag || q.tag, q.venue].filter(Boolean).map((v, k) => k ? `<em>${E(v)}</em>` : E(v)).join(" · ")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
-      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${E(p.research.venue)}`) }));
+      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${[p.research.type, p.research.venue].filter(Boolean).map(E).join(" · ")}`) }));
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant

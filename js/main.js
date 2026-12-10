@@ -36,8 +36,8 @@ const experience = [
   { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", dates: "Jul 2019 – Feb 2024",
     desc: [
       { h: "Kids Service Team, 2021–24" },
-      "Planned content programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
-      "Ran Kidsland's social media and press releases, rebranding the channels for parents of young children",
+      "Planned programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
+      "Rebranded Kidsland's social channels for parents of young children and handled press releases",
       { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
       "Planned on-site marketing and managed retail dealer operations",
       { h: "AI Task Force, 2021" },
@@ -52,27 +52,28 @@ const researchMedia = ["Documentary", "Spatial Media", "Embodied Interaction"];
 /* --- CV: screenings, exhibitions --------------------------- */
 // film festival selections; `work` links that title to its page in the CV
 const screenings = [
+  // meta reads "selection or award · work · venue", in step with exhibitions
   {
     year: "2024",
     title: "4th Seongbuk Cheongchun Bulpae Film Festival",
-    meta: "The Time of Walking in the Forest Path · Official Selection, Short Film Competition · Arirang Cine Center, Seoul",
+    meta: "Official Selection, Short Film Competition · The Time of Walking in the Forest Path · Arirang Cine Center, Seoul",
     work: "The Time of Walking in the Forest Path",
   },
   {
     year: "2023",
     title: "15th DMZ International Documentary Film Festival",
-    meta: "The Time of Walking in the Forest Path · Official Selection, Korean Competition (Shorts), World premiere · Goyang and Paju",
+    meta: "Official Selection, Korean Competition (Shorts), World premiere · The Time of Walking in the Forest Path · Goyang and Paju",
     work: "The Time of Walking in the Forest Path",
   },
   {
     year: "2017",
     title: "EBS International Documentary Festival (EIDF)",
-    meta: "A Writer 1961 · Finalist, Mobile Section · EBS, Goyang",
+    meta: "Finalist, Mobile Section · A Writer 1961 · EBS, Goyang",
   },
   {
     year: "2015",
     title: "6th Korean Society for Cultural Anthropology Film Festival",
-    meta: "The Elderly–Student Home-Sharing Project · Excellence Award · Team leader, Visual Anthropology course, Yonsei University",
+    meta: "Excellence Award · The Elderly–Student Home-Sharing Project · Team leader, Visual Anthropology course, Yonsei University",
   },
 ];
 const exhibitions = [
@@ -261,7 +262,7 @@ const publications = [
     title:
       "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation",
     authors: "Dana Kim (Advisor: Jinjoon Lee)",
-    venue: "Master's thesis, Graduate School of Metaverse, KAIST, Daejeon",
+    venue: "Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
@@ -334,7 +335,7 @@ const projects = [
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
     grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator" },
-    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon · Funded Research, Co-Principal Investigators" },
+    research: { authors: "Dana Kim, Yang-Geun Joo (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon", type: "Funded Research" },
     details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization", "Collective Remembering"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",
