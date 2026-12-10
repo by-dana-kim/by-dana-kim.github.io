@@ -37,9 +37,9 @@
   const authors = (html) => (typeof boldAuthor === "function" ? boldAuthor(html) : html);
   // legend under an author line: * equal contribution, † corresponding author
   const authorNote = (a) => { const n = [a.includes("*") && "* Equal contribution", a.includes("†") && "† Corresponding author"].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
-  // venue line for a publication: italic venue, year, and the type unless the venue already names it
-  // venue line for papers and talks; the year already sits in its own column, so it is not repeated here
-  const pubLine = (venue, year, type) => `<em>${E(venue)}</em>${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? " · " + E(type) : ""}`;
+  // line for papers and talks: type first, then the venue in italics (type skipped if the venue already names it);
+  // the year already sits in its own column, so it is not repeated here
+  const pubLine = (venue, year, type) => `${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? E(type) + " · " : ""}<em>${E(venue)}</em>`;
 
   // upcoming: true, or "YYYY-MM-DD" (counts as upcoming through that day)
   const isUpcoming = (u) => u === true || (typeof u === "string" && new Date(u + "T23:59:59") >= new Date());
@@ -63,6 +63,8 @@
         image: p.image, images: p.images || [], details: p.details, keywords: p.keywords, themes: p.themes || [], credit: p.credit, desc: p.desc, demo: p.demo, links: [...(p.demo ? [{ label: "Demo", url: p.demo }] : []), ...(p.links || [])] };
       items.push(it);
       if (p.alsoProjects) items.push({ ...it, group: "projects" }); // same page, listed in the Projects grid as well
+      // a funded project with `research` is listed under Research too, as in the CV
+      if (p.research) items.push({ ...it, group: "research", authors: p.research.authors || "", line: p.research.type || it.line, venue: p.research.venue || it.venue });
     });
     return items.map((it, order) => ({ ...it, order }))
       .sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.order - b.order);
@@ -302,7 +304,7 @@
       : item(e.year, E(e.title), E(e.venue)));
     // research lines read "type · venue", like the other rows (type first)
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
-      (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${[q.cvTag || q.tag, q.venue].filter(Boolean).map((v, k) => k ? `<em>${E(v)}</em>` : E(v)).join(" · ")}`
+      (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
