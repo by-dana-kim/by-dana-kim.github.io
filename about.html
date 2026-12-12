@@ -10,6 +10,38 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/site.css" />
+  <style>
+    /* mockup: research statement + trajectory on the About page */
+    .bio p.lead { font-size: 22px; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 22px; }
+    .lead em { font-style: normal; color: var(--green); }
+    .bio--short p:not(.lead) { color: var(--ink-2); }
+    .traj { margin: 64px 0 12px; }
+    .traj__k { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; font-weight: 500; }
+    .traj__intro { font-size: 14.5px; color: var(--ink-2); margin: 0 0 26px; max-width: 640px; }
+    .traj__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; position: relative; }
+    .traj__row::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
+    .step { position: relative; padding-top: 26px; color: inherit; text-decoration: none; }
+    .step::before { content: ""; position: absolute; left: 0; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--green); }
+    .step--next::before { border-style: dashed; border-color: var(--dim); }
+    .step__img { aspect-ratio: 4 / 3; background: #eef0ef center / cover no-repeat; margin-bottom: 12px; filter: saturate(0.9); }
+    .step--film .step__img { display: flex; align-items: flex-end; padding: 10px; background: #2b2f2d; color: #c9cfcc; font-size: 11.5px; letter-spacing: 0.04em; }
+    .step--next .step__img { background: repeating-linear-gradient(135deg, #f4f5f4 0 8px, #fafbfa 8px 16px); border: 1px dashed var(--line); }
+    .step__no { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+    .step__t { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.35; margin: 3px 0 6px; color: var(--ink); }
+    .step__d { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
+    .step__tag { display: inline-block; margin-top: 9px; font-size: 11px; color: var(--green); border: 1px solid var(--green); border-radius: 999px; padding: 1px 8px; }
+    .step--next .step__t, .step--next .step__d { color: var(--dim); }
+    .step:hover .step__t { color: var(--green); }
+    @media (max-width: 900px) {
+      .traj__row { grid-template-columns: 1fr; gap: 26px; padding-left: 22px; }
+      .traj__row::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+      .step { padding-top: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+      .step::before { left: -22px; top: 4px; }
+      .step__img { grid-row: span 4; margin: 0; }
+      .step__tag { justify-self: start; }
+      .bio p.lead { font-size: 19px; }
+    }
+  </style>
 </head>
 <body class="p-about">
   <aside class="side">
@@ -28,29 +60,21 @@
   <main class="main">
     <section class="about">
       <div class="portrait"><img src="assets/profile.jpg" alt="Dana Kim" onerror="this.remove()" /></div>
-      <div class="bio">
-        <p>
-          Dana Kim is a researcher and media artist who explores how memories of place are
-          expressed and experienced. Her practice began in documentary filmmaking. Since her
-          undergraduate studies, her interests have centered on cultural phenomena and methods
-          of communication, which she explored through a series of short films and
-          documentaries, including <a href="project.html?id=the-time-of-walking-in-the-forest-path"><em>The Time of Walking in
-          the Forest Path</em></a> (2023).
-        </p>
-        <p>
-          In her master's research, she brought that practice together with 3D visualization.
-          In <a href="project.html?id=paper-quantum-memory-space-a-model-of-superposition-and-observation-in-place-memory-and-its-visual-implementation"><em>Quantum Memory Space</em></a> (2026), she draws on
-          superposition and observation in quantum mechanics as an analogy, training many
-          different times of a single place into one coordinate system with 3D Gaussian
-          Splatting.
-        </p>
-        <p>
-          Her recent work extends this into interactive installations, where the context of the
-          viewer's behavior becomes the observation, and into structures where many people's
-          memories interfere with one another. She seeks ways to communicate effectively with
-          audiences and to create audience-driven experiences, and plans to expand her methods
-          by focusing on cultural-anthropological phenomena.
-        </p>
+      <div class="bio bio--short">
+        <p class="lead">I design moments of encounter with what we have lost (people who have passed away, our past selves, places left behind), so that we can go on living alongside them in new ways.</p>
+        <p>My research treats the memory of a place as a <em>superposition</em>: many times held at once, one of which appears with each act of observation, shaped by where we stand, how we feel and how we walk. Trained as a documentary filmmaker, I now build these encounters with 3D Gaussian Splatting, physiological sensing and interactive installation.</p>
+        <p>I am a researcher and media artist based in Daejeon, with an MS in Metaverse / Culture Technology from KAIST (2026).</p>
+      </div>
+    </section>
+    <section class="traj">
+      <p class="traj__k">How the work connects</p>
+      <p class="traj__intro">One question, asked through different media: how does the presence of someone or somewhere we have lost return, and what makes it return?</p>
+      <div class="traj__row">
+        <a class="step step--film" href="project.html?id=the-time-of-walking-in-the-forest-path"><div class="step__img">▶ Documentary, 12 min</div><span class="step__no">01 · 2023</span><span class="step__t">The Time of Walking in the Forest Path</span><span class="step__d">Walking a shared path again, memories came back differently each time.</span><span class="step__tag">Walking</span></a>
+        <a class="step" href="project.html?id=project-quantum-memory-space-using-moire-patterns-in-2d-materials-to-enable-a-metaverse-of-digital-memory"><div class="step__img" style="background-image:url(assets/works/qms-moire-5.jpg)"></div><span class="step__no">02 · 2025</span><span class="step__t">Moiré and collective memory</span><span class="step__d">With a physicist: overlapping memories as moiré patterns in 2D materials.</span><span class="step__tag">Many people</span></a>
+        <a class="step" href="project.html?id=quantum-memory-space-vr"><div class="step__img" style="background-image:url(assets/works/quantum-memory-space-vr.jpg)"></div><span class="step__no">03 · 2025–26</span><span class="step__t">Quantum Memory Space</span><span class="step__d">Master's thesis. Years of one place in superposition, observed by viewpoint (Bench Scene) and emotion (VR, EEG).</span><span class="step__tag">Viewpoint · Emotion</span></a>
+        <a class="step" href="project.html?id=walking-through-superposed-memories"><div class="step__img" style="background-image:url(assets/works/wtsm-6.jpg)"></div><span class="step__no">04 · 2026</span><span class="step__t">Walking Through Superposed Memories</span><span class="step__d">Solo exhibition. Visitors' steps become the observation, among four people's memories of one neighborhood.</span><span class="step__tag">Walking</span></a>
+        <div class="step step--next"><div class="step__img"></div><span class="step__no">Next</span><span class="step__t">Everyday encounters</span><span class="step__d">Bringing these encounters into daily life through touch and place.</span></div>
       </div>
     </section>
     <section class="bio bio--wide">

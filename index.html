@@ -10,10 +10,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <link rel="stylesheet" href="css/site.css" />
+  <style>
+    /* mockup: vision statement on the home page */
+    .vision { margin-top: 44px; max-width: 760px; }
+    .vision__k { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }
+    .vision__lead { font-size: 23px; line-height: 1.45; letter-spacing: -0.01em; font-weight: 400; color: var(--ink); margin: 0; }
+    .vision__lead em { font-style: normal; color: var(--green); }
+    .vision__more { display: inline-block; margin-top: 16px; font-size: 13.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); padding-bottom: 1px; }
+    .side__statement { display: none; margin: -18px 0 34px; max-width: 190px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
+    body.opt-b .vision { display: none; }
+    body.opt-b .side__statement { display: block; }
+  </style>
 </head>
 <body class="p-home">
   <aside class="side">
     <a class="side__name" href="index.html">Dana Kim</a>
+    <p class="side__statement">Designing encounters with what we have lost, in the places and steps where memory returns.</p>
     <nav class="side__nav" aria-label="Primary">
       <a href="work.html">Work</a>
       <a href="about.html">About</a>
@@ -36,6 +48,11 @@
           <button class="show__btn" id="showNext" type="button" aria-label="Next image">→</button>
         </div>
       </div>
+    </section>
+    <section class="vision">
+      <p class="vision__k">Research</p>
+      <p class="vision__lead">I design moments of encounter with what we have lost (people, past selves, places), found in the places and bodily acts where <em>memory returns</em>.</p>
+      <a class="vision__more" href="about.html">How the work connects →</a>
     </section>
   </main>
 
