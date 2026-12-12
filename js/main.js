@@ -83,15 +83,16 @@ const exhibitions = [
   {
     year: "2027",
     title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Group exhibition, Finalist (upcoming) · Memories in the Forest Path (Photograph)",
+    meta: "Group exhibition, Finalist · Memories in the Forest Path (Photograph)",
     work: "Memories in the Forest Path",
     venue: "IBS Science Culture Center, Daejeon",
+    upcoming: true, // shows the Upcoming tag; switch to the closing date (YYYY-MM-DD) once it is known
   },
   {
     year: "2026",
     title: "Walking Through Superposed Memories",
     link: "project.html?id=walking-through-superposed-memories",
-    meta: "Solo exhibition",
+    meta: "Solo exhibition, supported by Arts Korea Lab",
     venue: "Onsu Gong-gan, Seoul",
     upcoming: "2026-11-29",
   },
