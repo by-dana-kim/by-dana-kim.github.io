@@ -13,30 +13,27 @@
   <style>
     /* mockup: research statement + trajectory on the About page */
     .bio p.lead { font-size: 22px; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 22px; }
-    .lead em { font-style: normal; color: var(--green); }
     .bio--short p:not(.lead) { color: var(--ink-2); }
-    .traj { margin: 64px 0 12px; }
+    .traj { margin: 64px 0 40px; }
     .traj__k { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); margin: 0 0 6px; font-weight: 500; }
-    .traj__intro { font-size: 14.5px; color: var(--ink-2); margin: 0 0 26px; max-width: 640px; }
-    .traj__row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; position: relative; }
-    .traj__row::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--line); }
-    .step { position: relative; padding-top: 26px; color: inherit; text-decoration: none; }
-    .step::before { content: ""; position: absolute; left: 0; top: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; border: 1.5px solid var(--green); }
-    .step--next::before { border-style: dashed; border-color: var(--dim); }
-    .step__img { aspect-ratio: 4 / 3; background: #eef0ef center / cover no-repeat; margin-bottom: 12px; filter: saturate(0.9); }
-    .step--film .step__img { display: flex; align-items: flex-end; padding: 10px; background: #2b2f2d; color: #c9cfcc; font-size: 11.5px; letter-spacing: 0.04em; }
-    .step--next .step__img { background: repeating-linear-gradient(135deg, #f4f5f4 0 8px, #fafbfa 8px 16px); border: 1px dashed var(--line); }
+    .traj__intro { font-size: 14.5px; color: var(--ink-2); margin: 0 0 34px; max-width: 640px; }
+    .traj__row { --d: 116px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; position: relative; }
+    .traj__row::before { content: ""; position: absolute; left: 10%; right: 10%; top: calc(var(--d) / 2); height: 1px; background: var(--line); }
+    .step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; color: inherit; text-decoration: none; }
+    .step__img { width: var(--d); height: var(--d); border-radius: 50%; background: #2b2f2d center / cover no-repeat; box-shadow: 0 0 0 5px #fff, 0 0 0 6px var(--green); margin-bottom: 18px; transition: transform 0.25s; position: relative; }
+    .step__img--film::after { content: "▶"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,0.85); font-size: 18px; }
+    .step:hover .step__img { transform: scale(1.04); }
+    .step--next .step__img { background: repeating-linear-gradient(135deg, #f4f5f4 0 7px, #fbfbfb 7px 14px); box-shadow: 0 0 0 5px #fff; border: 1.5px dashed var(--dim); }
     .step__no { font-size: 11.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
     .step__t { display: block; font-size: 14.5px; font-weight: 500; line-height: 1.35; margin: 3px 0 6px; color: var(--ink); }
-    .step__d { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); }
-    .step__tag { display: inline-block; margin-top: 9px; font-size: 11px; color: var(--green); border: 1px solid var(--green); border-radius: 999px; padding: 1px 8px; }
+    .step__d { display: block; font-size: 12.5px; line-height: 1.5; color: var(--ink-2); max-width: 220px; }
+    .step__tag { display: inline-block; margin-top: 10px; font-size: 11px; color: var(--green); border: 1px solid var(--green); border-radius: 999px; padding: 1px 8px; }
     .step--next .step__t, .step--next .step__d { color: var(--dim); }
     .step:hover .step__t { color: var(--green); }
     @media (max-width: 900px) {
-      .traj__row { grid-template-columns: 1fr; gap: 26px; padding-left: 22px; }
-      .traj__row::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
-      .step { padding-top: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); column-gap: 14px; align-items: start; }
-      .step::before { left: -22px; top: 4px; }
+      .traj__row { --d: 76px; grid-template-columns: 1fr; gap: 28px; }
+      .traj__row::before { left: calc(var(--d) / 2); right: auto; top: 10px; bottom: 10px; width: 1px; height: auto; }
+      .step { display: grid; grid-template-columns: var(--d) minmax(0, 1fr); column-gap: 18px; align-items: start; text-align: left; }
       .step__img { grid-row: span 4; margin: 0; }
       .step__tag { justify-self: start; }
       .bio p.lead { font-size: 19px; }
@@ -70,7 +67,7 @@
       <p class="traj__k">How the work connects</p>
       <p class="traj__intro">One question, asked through different media: how does the presence of someone or somewhere we have lost return, and what makes it return?</p>
       <div class="traj__row">
-        <a class="step step--film" href="project.html?id=the-time-of-walking-in-the-forest-path"><div class="step__img">▶ Documentary, 12 min</div><span class="step__no">01 · 2023</span><span class="step__t">The Time of Walking in the Forest Path</span><span class="step__d">Walking a shared path again, memories came back differently each time.</span><span class="step__tag">Walking</span></a>
+        <a class="step" href="project.html?id=the-time-of-walking-in-the-forest-path"><div class="step__img step__img--film" style="background-image:url(https://img.youtube.com/vi/2NYD9IhMjkU/hqdefault.jpg)"></div><span class="step__no">01 · 2023</span><span class="step__t">The Time of Walking in the Forest Path</span><span class="step__d">Walking a shared path again, memories came back differently each time.</span><span class="step__tag">Walking</span></a>
         <a class="step" href="project.html?id=project-quantum-memory-space-using-moire-patterns-in-2d-materials-to-enable-a-metaverse-of-digital-memory"><div class="step__img" style="background-image:url(assets/works/qms-moire-5.jpg)"></div><span class="step__no">02 · 2025</span><span class="step__t">Moiré and collective memory</span><span class="step__d">With a physicist: overlapping memories as moiré patterns in 2D materials.</span><span class="step__tag">Many people</span></a>
         <a class="step" href="project.html?id=quantum-memory-space-vr"><div class="step__img" style="background-image:url(assets/works/quantum-memory-space-vr.jpg)"></div><span class="step__no">03 · 2025–26</span><span class="step__t">Quantum Memory Space</span><span class="step__d">Master's thesis. Years of one place in superposition, observed by viewpoint (Bench Scene) and emotion (VR, EEG).</span><span class="step__tag">Viewpoint · Emotion</span></a>
         <a class="step" href="project.html?id=walking-through-superposed-memories"><div class="step__img" style="background-image:url(assets/works/wtsm-6.jpg)"></div><span class="step__no">04 · 2026</span><span class="step__t">Walking Through Superposed Memories</span><span class="step__d">Solo exhibition. Visitors' steps become the observation, among four people's memories of one neighborhood.</span><span class="step__tag">Walking</span></a>
@@ -81,11 +78,6 @@
         <h2>Research</h2>
         <p class="area"><span class="area__k">Themes</span><span id="areaThemes"></span></p>
         <p class="area"><span class="area__k">Methods</span><span id="areaMedia"></span></p>
-        <h2>Contact</h2>
-        <p class="contact">
-          <a class="copy-mail icon" href="mailto:concom1416@gmail.com" title="Copy email address" aria-label="Email (click to copy)"><svg class="mailico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2.1" d="M2.5 5.5h19v13h-19z"/><path fill="none" stroke="currentColor" stroke-width="2.1" d="m2.5 6.5 9.5 7 9.5-7"/></svg></a>
-          <a class="icon" href="https://www.linkedin.com/in/dana-kim-0b0270181" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="icon" href="https://www.instagram.com/mnekda" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.9 5.9 0 0 0-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.13a5.9 5.9 0 0 0 2.13 1.38c.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
-        </p>
     </section>
   </main>
 
