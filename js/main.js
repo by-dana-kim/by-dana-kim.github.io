@@ -310,6 +310,7 @@ const projects = [
       "Art×Technology Convergence Project - Follow-up Support",
     tag: "Funded Project",
     meta: "MCST · KAMS · Arts Korea Lab",
+    for: { work: "Walking Through Superposed Memories", note: "solo exhibition" }, // what the grant funded; the CV names it
     credit: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
     desc: "Selected for Arts Korea Lab's Art×Technology Convergence Project follow-up support, funding the production and exhibition of a sequel to the 2025 work.",
   },
