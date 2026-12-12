@@ -115,7 +115,7 @@ const exhibitions = [
   },
   {
     year: "2025",
-    title: "Peer to Peer Labday",
+    title: "Arts Korea Lab Peer to Peer Labday",
     meta: "Showcase · Quantum Memory Space (VR), Bench Scene",
     work: ["Quantum Memory Space (VR)", "Bench Scene"],
     venue: "Arts Korea Lab, Seoul",
