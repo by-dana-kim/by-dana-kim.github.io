@@ -314,7 +314,8 @@
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
       ? item(p.year, E(p.grant.title), `${hi(E(p.grant.role))} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
-      : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")));
+      : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")
+        + (p.for ? ` · for <a href="project.html?id=${slug(p.for.work)}"><em>${E(p.for.work)}</em></a>${p.for.note ? ` (${E(p.for.note)})` : ""}` : "")));
     const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
     // `work` names the work shown; its title links to the work's page (only for works on the site)
     const onSite = new Set(catalog().filter((i) => i.group === "projects").map((i) => i.id));
