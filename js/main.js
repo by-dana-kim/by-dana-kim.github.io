@@ -34,7 +34,7 @@ const education = [
   { year: "2015–16", title: "Exchange Student, Business Administration", venue: "ESCE International Business School, Paris, France · Aug 2015 – Jan 2016" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern", meta: "Seoul", dates: "Sep – Nov 2026" },
+  { year: "2026", company: "Rebel9", role: "Research Intern, Tactic Lab", meta: "Seoul", dates: "Sep – Nov 2026" },
   { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", dates: "Jul 2019 – Feb 2024",
     desc: [
       { h: "Kids Service Team, 2021–24" },
