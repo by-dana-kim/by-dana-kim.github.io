@@ -33,7 +33,7 @@
 ## 4. 남은 일 / 기다리는 자료
 
 - Memories in the Forest Path(2027, 사진 작품)의 이미지.
-- Spheres of Memory의 작품 사진이 더 생기면 `images`에 추가(현재 `gridBlur`로 그리드에서는 색면 유지 중, 11월 8일까지).
+- Spheres of Place의 작품 사진이 더 생기면 `images`에 추가(현재 `gridBlur`로 그리드에서는 색면 유지 중, 11월 8일까지).
 - 논문 공동 저자 전체 이름(현재 Y. Choi, J. Lee, J. Her 이니셜).
 - Moiré 연구의 캡처 이미지 두 장은 해상도가 낮음(약 700–900px). 큰 원본이 있으면 교체.
 

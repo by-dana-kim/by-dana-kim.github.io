@@ -107,8 +107,8 @@ const exhibitions = [
   {
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
-    meta: "Group exhibition · Spheres of Memory",
-    work: "Spheres of Memory",
+    meta: "Group exhibition · Spheres of Place",
+    work: "Spheres of Place",
     venue: "Space S-50, Seoul",
     upcoming: "2026-11-08",
   },
@@ -149,7 +149,7 @@ const works = [
     desc: "A photographic work selected as a finalist in the 4th Coherence Art Competition of the IBS Center for Quantum Nanoscience. To be shown at the IBS Science Culture Center in Daejeon in 2027.",
   },
   {
-    title: "Spheres of Memory",
+    title: "Spheres of Place",
     year: "2026",
     where: "AI-Convergence Festival 2026",
     upcoming: "2026-11-08",

@@ -172,7 +172,13 @@
     const root = document.getElementById("projectRoot");
     if (!root) return;
     const all = catalog();
-    const id = new URLSearchParams(location.search).get("id");
+    // Keep previously shared CV links and bookmarks working.
+    const url = new URL(location.href);
+    if (url.searchParams.get("id") === "spheres-of-memory") {
+      url.searchParams.set("id", "spheres-of-place");
+      history.replaceState(history.state, "", url.href);
+    }
+    const id = url.searchParams.get("id");
     const it = all.find((i) => i.id === id) || all[0];
     if (!it) return;
     document.title = `${it.title} - Dana Kim`;
