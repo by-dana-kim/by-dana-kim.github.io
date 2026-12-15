@@ -21,6 +21,8 @@ jobs:
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
+    outputs:
+      hashes: ${{ steps.verify.outputs.hashes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,6 +56,18 @@ jobs:
           cp -R dev/*.html dev/assets dev/css dev/js preview/
           test -z "$(find preview -type l -print -quit)"
           mv preview site/dev
+      - name: Record expected public files
+        id: verify
+        working-directory: site
+        run: |
+          echo 'hashes<<EOF' >> "$GITHUB_OUTPUT"
+          sha256sum index.html js/main.js js/site.js >> "$GITHUB_OUTPUT"
+          if [ -d dev ]; then
+            sha256sum dev/index.html dev/js/main.js dev/js/site.js >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Preview unavailable, publishing only main"
+          fi
+          echo EOF >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
@@ -62,11 +76,41 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # When Pages also builds from main, publish last so it cannot remove /dev/.
+      - name: Wait for the built-in Pages deployment
+        timeout-minutes: 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)" = legacy ]; then
+            runs="repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic"
+            until [ "$(gh api "$runs" --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment")][0].status')" = completed ]; do
+              sleep 10
+            done
+          fi
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check the published site
+        timeout-minutes: 4
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+          HASHES: ${{ needs.build.outputs.hashes }}
+        run: |
+          while read -r hash file; do
+            for attempt in {1..8}; do
+              if curl -fsS --max-time 15 "${SITE_URL%/}/$file?run=$GITHUB_RUN_ID-$attempt" -o response &&
+                 echo "$hash  response" | sha256sum --check --status; then
+                echo "Verified $file"
+                break
+              fi
+              if [ "$attempt" = 8 ]; then echo "::error::Could not verify $file"; exit 1; fi
+              sleep 5
+            done
+          done <<< "$HASHES"
