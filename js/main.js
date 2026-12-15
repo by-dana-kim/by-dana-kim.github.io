@@ -13,7 +13,8 @@
                    hidden (true keeps the entry out of every page; works for all three lists).
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
-                   abstract (page text), link (main record) or links [{label, url}], image
+                   abstract (page text), link (main record) or links [{label, url}], image,
+                   workId (optional work slug to show the paper under its artwork)
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
@@ -222,8 +223,6 @@ const works = [
     image: "assets/works/mourning-dew-2.jpg",
     images: ["assets/works/mourning-dew-1.jpg", "assets/works/mourning-dew-3.jpg", "assets/works/mourning-dew-4.jpg"],
     desc: "Mourning Dew draws on Nectar Ritual Painting, or Gamnodo, a genre of Korean Buddhist painting originally made to guide wandering spirits toward liberation through ceremonial practice. Over time Gamnodo took on secular and social dimensions, recording the daily realities and cultural changes of its era, so that scenes of ordinary life sit beside the ritual itself. The video collages imagery from two Gamnodo paintings and maps it onto the surface of a digitally rendered moktak, the wooden percussion instrument struck during Buddhist ceremony. As the camera moves over the grain of the wood, hungry ghosts, mourners and small vignettes of everyday life surface and recede, turning the painting into a ceremonial digital experience. The work asks how a traditional form can be carried into contemporary storytelling while its original purpose, the consolation of the dead and the living, is kept intact.",
-    details: [{ text: "Developed in the ISEA 2025 paper", paper: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak", after: "(with Youngjun Choi and Jinjoon Lee)" }],
-    links: [{ label: "Paper", url: "project.html?id=paper-mourning-dew-storytelling-of-nectar-ritual-painting-through-the-digital-moktak" }],
   },
   {
     hidden: true, // kept out of the site for now; remove this line to show it again
@@ -283,6 +282,7 @@ const publications = [
   },
   {
     year: "2025",
+    workId: "mourning-dew",
     title: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak",
     authors: "Dana Kim, Youngjun Choi, Jinjoon Lee†", // † corresponding author
     venue: "Proceedings of ISEA 2025 (International Symposium on Electronic Art), Seoul, pp. 554–559",

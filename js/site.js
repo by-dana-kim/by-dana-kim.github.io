@@ -46,6 +46,10 @@
   const isUpcoming = (u) => u === true || (typeof u === "string" && new Date(u + "T23:59:59") >= new Date());
   const slug = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+  const itemHref = ({ id, workId, title }) => workId
+    ? `project.html?id=${encodeURIComponent(workId)}#research`
+    : `project.html?id=${id || "paper-" + slug(title)}`;
+
   function catalog() {
     const items = [];
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
@@ -56,7 +60,7 @@
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
-      items.push({ id: "paper-" + slug(q.title), group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
+      items.push({ id: "paper-" + slug(q.title), workId: q.workId, group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
         image: q.image, desc: q.abstract, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
@@ -154,7 +158,7 @@
         root.innerHTML = items.map((it) => `
           <div class="entry">
             <span class="entry__year">${E(it.year)}</span>
-            <a class="entry__title" href="project.html?id=${it.id}">${E(it.title)}</a>
+            <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>
             ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
             <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
                          : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
@@ -165,6 +169,20 @@
     const fromHash = () => { const g = (location.hash || "").slice(1); render(GROUPS[g] ? g : "projects"); };
     window.addEventListener("hashchange", fromHash);
     fromHash();
+  }
+
+  function researchSection(paper) {
+    return `<section class="proj__research" id="research" aria-labelledby="paper-title">
+      <div class="proj__research-head">
+        <span class="proj__label">Research · ${E(paper.year)}</span>
+        <a href="#top">View artwork ↑</a>
+      </div>
+      <h2 class="proj__title" id="paper-title">${E(paper.title)}</h2>
+      <p class="proj__authors">${authors(E(paper.authors))}${authorNote(paper.authors)}</p>
+      <p class="proj__line">${pubLine(paper.venue, paper.year, paper.line)}</p>
+      ${paper.desc ? `<h3 class="proj__label">Abstract</h3><p class="proj__desc">${E(paper.desc)}</p>` : ""}
+      ${paper.links.length ? `<p class="proj__links">${pills(paper.links)}</p>` : ""}
+    </section>`;
   }
 
   /* project: one item, read from ?id= */
@@ -179,8 +197,17 @@
       history.replaceState(history.state, "", url.href);
     }
     const id = url.searchParams.get("id");
-    const it = all.find((i) => i.id === id) || all[0];
+    const requested = all.find((i) => i.id === id);
+    const artwork = requested?.workId && all.find((i) => i.id === requested.workId);
+    // Old standalone paper links now open the research section of the artwork.
+    if (artwork) {
+      url.searchParams.set("id", artwork.id);
+      url.hash = "research";
+      history.replaceState(history.state, "", url.href);
+    }
+    const it = artwork || requested || all[0];
     if (!it) return;
+    const paper = all.find((i) => i.workId === it.id);
     document.title = `${it.title} - Dana Kim`;
     // slides: the video first (if any), then the main image and the gallery images
     const slides = [];
@@ -208,15 +235,13 @@
     } else if (it.demo) {
       media = `<div class="media media--demo"><iframe src="${E(it.demo)}" title="${E(it.title)} - interactive demo" allowfullscreen loading="lazy"></iframe></div>`;
     }
+    const links = paper ? [...it.links, { label: "Paper", url: "#research" }] : it.links;
     const meta = `<dl class="meta">
         <dt>${it.group === "projects" ? "Medium" : "Type"}</dt><dd>${E(it.line)}</dd>
         ${it.authors ? `<dt>Authors</dt><dd>${authors(E(it.authors))}${authorNote(it.authors)}</dd>` : ""}
         ${it.venue ? `<dt>${it.group === "research" ? "Venue" : it.group === "grants" ? "Supported by" : "Shown at"}</dt><dd>${authors(E(it.credit || it.venue))}</dd>` : ""}
-        ${it.links.length ? `<dt>Links</dt><dd>${pills(it.links)}</dd>` : ""}
+        ${links.length ? `<dt>Links</dt><dd>${pills(links)}</dd>` : ""}
       </dl>`;
-    const siblings = all.filter((i) => i.group === it.group);
-    const k = siblings.indexOf(it);
-    const prev = siblings[k - 1], next = siblings[k + 1];
     root.innerHTML = `
       <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
       ${media ? `<div class="proj__body">${media}${meta}</div>`
@@ -225,12 +250,26 @@
       ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
           : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
       ${it.keywords && it.keywords.length ? `<p class="proj__keywords"><span>Keywords</span>${it.keywords.map(E).join(" · ")}</p>` : ""}
-      <nav class="proj__nav" aria-label="More">
-        <span>${prev ? `<a href="project.html?id=${prev.id}">← ${E(prev.title)}</a>` : ""}</span>
-        <a href="work.html#${it.group}">All ${GROUPS[it.group].toLowerCase()}</a>
-        <span>${next ? `<a href="project.html?id=${next.id}">${E(next.title)} →</a>` : ""}</span>
-      </nav>`;
+      <div class="proj__end">
+        ${paper ? researchSection(paper) : ""}
+        <nav class="proj__nav" aria-label="More"></nav>
+      </div>`;
     initViewer(root.querySelector("#viewer"));
+
+    function updateSection() {
+      const current = paper && location.hash === "#research" ? paper : it;
+      const siblings = all.filter((i) => i.group === current.group);
+      const k = siblings.indexOf(current);
+      const prev = siblings[k - 1], next = siblings[k + 1];
+      root.querySelector(".proj__end").classList.toggle("is-research", current === paper);
+      root.querySelector(".proj__nav").innerHTML = `
+        <span>${prev ? `<a href="${itemHref(prev)}">← ${E(prev.title)}</a>` : ""}</span>
+        <a href="work.html#${current.group}">All ${GROUPS[current.group].toLowerCase()}</a>
+        <span>${next ? `<a href="${itemHref(next)}">${E(next.title)} →</a>` : ""}</span>`;
+      if (current === paper) root.querySelector("#research").scrollIntoView();
+    }
+    updateSection();
+    if (paper) window.addEventListener("hashchange", updateSection);
   }
 
   /* image viewer on project pages: arrows, thumbnails, keys, swipe */
@@ -280,7 +319,7 @@
       ? item(e.year, E(e.company), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
     // research lines read "type · venue", like the other rows (type first)
-    const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
+    const pubs = (typeof publications !== "undefined" ? publications : []).map((q) => item(q.year, `<a href="${itemHref(q)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
