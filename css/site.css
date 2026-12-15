@@ -173,11 +173,6 @@ img { max-width: 100%; }
 .proj__links--top + .proj__desc { margin-top: 26px; }
 .meta dd .pills { margin-top: 4px; }
 .tag { display: inline-block; vertical-align: 2px; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--green); border-radius: 999px; color: var(--green); font-size: 11px; letter-spacing: 0.03em; }
-.bio .contact { display: flex; align-items: center; gap: 12px; }
-.bio .contact a { line-height: 1.9; }
-.bio .contact .icon { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink-2); }
-.bio .contact .icon svg { width: 16px; height: 16px; }
-.bio .contact .icon:hover { color: var(--green); }
 
 /* cv */
 .cv { max-width: 1400px; }

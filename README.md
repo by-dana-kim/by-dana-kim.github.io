@@ -17,7 +17,7 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 ├── index.html      # Home: 작품 스틸 슬라이드쇼 (자동 넘김, 화살표/키보드/스와이프)
 ├── work.html       # Work: Projects 그리드 · Research · Grants (서브탭)
 ├── project.html    # 작품·논문·프로젝트 한 건 (?id=제목-슬러그)
-├── about.html      # About: 사진 · 소개글 · Research(Themes, Media & methods) · Contact
+├── about.html      # About: 사진 · 소개글 · Research(Themes, Media & methods)
 ├── cv.html         # CV: Education · Research · Grants · Exhibitions · Awards & selections · Experience · Activities · Research areas
 ├── css/site.css    # 스타일 전체 (상단 :root 에 색·폰트 토큰)
 ├── js/main.js      # 콘텐츠 데이터 (내용 수정은 여기서만)
@@ -39,7 +39,8 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 - **지원사업**(`projects`): `meta`(CV용 짧은 크레딧), `credit`(페이지용 전체 크레딧), `images`, `keywords`
 - **전시**(`exhibitions`), **수상·선정**(`awards`), **활동**(`activities`), **학력**(`education`), **경력**(`experience`)
 - **연구 주제**: `researchThemes`, `researchMedia`
-- **소개글·연락처**: `about.html` 본문 직접 편집
+- **소개글**: `about.html` 본문 직접 편집
+- **연락처**: 각 HTML 파일의 내비게이션에 있는 `.side__contact` 링크 수정
 
 ## 이미지 넣기
 
