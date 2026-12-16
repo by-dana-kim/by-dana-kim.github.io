@@ -221,9 +221,6 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 760px) { .show__frame { max-height: none; } }
 
-/* home: one-line research statement under the name */
-.side__statement { margin: -18px 0 34px; max-width: 190px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
-@media (max-width: 760px) { .side__statement { margin: -6px 0 14px; max-width: 320px; font-size: 13px; } }
 
 /* about: research statement and the timeline of how the work connects */
 .bio p.lead { font-size: 22px; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 22px; }
