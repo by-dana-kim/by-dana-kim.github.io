@@ -249,3 +249,11 @@ img { max-width: 100%; }
   .step__tag { justify-self: start; }
   .bio p.lead { font-size: 19px; }
 }
+
+/* vision: text with one small still beside it */
+.vision { display: grid; grid-template-columns: minmax(0, 640px) minmax(160px, 260px); gap: clamp(28px, 4vw, 56px); align-items: start; max-width: 1000px; }
+.vision__fig { margin: 4px 0 0; }
+.vision__fig img { display: block; width: 100%; height: auto; }
+.vision__fig figcaption { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--dim); }
+.vision__fig figcaption a:hover { color: var(--green); }
+@media (max-width: 900px) { .vision { grid-template-columns: 1fr; gap: 8px; } .vision__fig { max-width: 300px; } }
