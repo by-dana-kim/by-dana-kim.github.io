@@ -187,11 +187,6 @@ img { max-width: 100%; }
 .proj__links--top + .proj__desc { margin-top: 26px; }
 .meta dd .pills { margin-top: 4px; }
 .tag { display: inline-block; vertical-align: 2px; margin-left: 8px; padding: 1px 7px; border: 1px solid var(--green); border-radius: 999px; color: var(--green); font-size: 11px; letter-spacing: 0.03em; }
-.bio .contact { display: flex; align-items: center; gap: 12px; }
-.bio .contact a { line-height: 1.9; }
-.bio .contact .icon { display: inline-flex; align-items: center; text-decoration: none; color: var(--ink-2); }
-.bio .contact .icon svg { width: 16px; height: 16px; }
-.bio .contact .icon:hover { color: var(--green); }
 
 /* cv */
 .cv { max-width: 1400px; }
@@ -242,9 +237,6 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media (max-width: 760px) { .show__frame { max-height: none; } }
 
-/* home: one-line research statement under the name */
-.side__statement { margin: -18px 0 34px; max-width: 190px; font-size: 13px; line-height: 1.55; color: var(--ink-2); }
-@media (max-width: 760px) { .side__statement { margin: -6px 0 14px; max-width: 320px; font-size: 13px; } }
 
 /* about: research statement and the timeline of how the work connects */
 .bio p.lead { font-size: 22px; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); margin: 0 0 22px; }
@@ -273,3 +265,11 @@ img { max-width: 100%; }
   .step__tag { justify-self: start; }
   .bio p.lead { font-size: 19px; }
 }
+
+/* vision: text with one small still beside it */
+.vision { display: grid; grid-template-columns: minmax(0, 640px) minmax(160px, 260px); gap: clamp(28px, 4vw, 56px); align-items: start; max-width: 1000px; }
+.vision__fig { margin: 4px 0 0; }
+.vision__fig img { display: block; width: 100%; height: auto; }
+.vision__fig figcaption { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--dim); }
+.vision__fig figcaption a:hover { color: var(--green); }
+@media (max-width: 900px) { .vision { grid-template-columns: 1fr; gap: 8px; } .vision__fig { max-width: 300px; } }
