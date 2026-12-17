@@ -38,8 +38,8 @@ const experience = [
   { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", dates: "Jul 2019 – Feb 2024",
     desc: [
       { h: "Kids Service Team, 2021–24" },
-      "Planned programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
-      "Rebranded Kidsland's social channels for parents of young children and handled press releases",
+      "Planned programming and on-screen promotions for Genie TV Kids Land, KT's IPTV service for children",
+      "Rebranded Kids Land's social channels for parents of young children and handled press releases",
       { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
       "Planned on-site marketing and managed retail dealer operations",
       { h: "AI Task Force, 2021" },
