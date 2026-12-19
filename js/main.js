@@ -28,18 +28,19 @@
 
 /* --- Profile ------------------------------------------------ */
 const education = [
-  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon · Feb 2024 – Aug 2026" },
+  { year: "2024–26", title: "MS, Metaverse / Culture Technology", venue: "KAIST, Daejeon · Feb 2024 – Aug 2026",
+    note: "Total Experience Creative AI Lab (TX Lab) · Advisor: Prof. Jinjoon Lee" },
   { year: "2012–17", title: "BA, Communications", venue: "Minor in Business Administration · Yonsei University, Seoul · Mar 2012 – Feb 2017" },
   { year: "2015–16", title: "Exchange Student, Business Administration", venue: "ESCE International Business School, Paris, France · Aug 2015 – Jan 2016" },
 ];
 const experience = [
-  { year: "2026", company: "Rebel9", role: "Research Intern, Tactic Lab", meta: "Seoul", dates: "Sep – Nov 2026",
+  { year: "2026", company: "Rebel9", about: "Media art and exhibition design studio", role: "Research Intern, Tactic Lab", meta: "Seoul", dates: "Sep – Nov 2026",
     desc: ["Contributed to data-driven UX design for interactive media installations"] },
   { year: "2019–24", company: "KT (Korea Telecom)", role: "Assistant Manager, Marketing Planning", meta: "Seoul", dates: "Jul 2019 – Feb 2024",
     desc: [
       { h: "Kids Service Team, 2021–24" },
-      "Planned programming and on-screen promotions for Genie TV Kidsland, KT's IPTV service for children",
-      "Rebranded Kidsland's social channels for parents of young children and handled press releases",
+      "Planned programming and on-screen promotions for Genie TV Kids Land, KT's IPTV service for children",
+      "Rebranded Kids Land's social channels for parents of young children and handled press releases",
       { h: "Marketing Department, Gangbuk Nowon, 2019–21" },
       "Planned on-site marketing and managed retail dealer operations",
       { h: "AI Task Force, 2021" },
@@ -82,8 +83,8 @@ const exhibitions = [
   // meta reads "type · shown work(s)"; the CV adds the venue at the end
   {
     year: "2027",
-    title: "Finalists' Exhibition, 4th Coherence Art Competition",
-    meta: "Group exhibition, Finalist · Memories in the Forest Path (Photograph)",
+    title: "IBS Art in Science · Finalists' Exhibition, 4th QNS Coherence Art Contest",
+    meta: "Group exhibition, Finalist · Memories in the Forest Path (photograph)",
     work: "Memories in the Forest Path",
     venue: "IBS Science Culture Center, Daejeon",
     upcoming: true, // shows the Upcoming tag; switch to the closing date (YYYY-MM-DD) once it is known
@@ -98,17 +99,17 @@ const exhibitions = [
   },
   {
     year: "2026",
-    title: "VISAP 2026: Amplification",
-    meta: "Group exhibition · The Superposed Memory",
+    title: "IEEE VIS 2026 Arts Program (VISAP): Amplification",
+    meta: "Group exhibition · The Superposed Memory (single-channel video installation, 3DGS)",
     work: "The Superposed Memory",
-    venue: "MIT Met Warehouse, Cambridge, MA, USA",
+    venue: "MIT Metropolitan Storage Warehouse, Cambridge, MA, USA",
     link: "https://visap.net/2026/artwork-8.html",
     upcoming: "2026-11-13",
   },
   {
     year: "2026",
     title: "Arts Korea Lab AI-Convergence Festival 2026",
-    meta: "Group exhibition · Spheres of Place",
+    meta: "Group exhibition · Spheres of Place (interactive 3DGS installation)",
     work: "Spheres of Place",
     venue: "Space S-50, Seoul",
     upcoming: "2026-11-08",
@@ -116,7 +117,7 @@ const exhibitions = [
   {
     year: "2025",
     title: "Arts Korea Lab Peer to Peer Labday",
-    meta: "Showcase · Quantum Memory Space (VR), Bench Scene",
+    meta: "Group exhibition · Quantum Memory Space (VR), Bench Scene (single-channel video)",
     work: ["Quantum Memory Space (VR)", "Bench Scene"],
     venue: "Arts Korea Lab, Seoul",
   },
@@ -146,8 +147,8 @@ const works = [
     year: "2027",
     where: "QNS Coherence Art 2027",
     upcoming: "2027-04-30",
-    medium: "Photography · Finalist, 4th Coherence Art Competition, IBS Center for Quantum Nanoscience (QNS)",
-    desc: "A photographic work selected as a finalist in the 4th Coherence Art Competition of the IBS Center for Quantum Nanoscience. To be shown at the IBS Science Culture Center in Daejeon in 2027.",
+    medium: "Photography · Finalist, 4th QNS Coherence Art Contest, IBS Center for Quantum Nanoscience (QNS)",
+    desc: "A photographic work selected as a finalist in the 4th QNS Coherence Art Contest of the IBS Center for Quantum Nanoscience. To be shown at the IBS Science Culture Center in Daejeon in 2027.",
   },
   {
     title: "Spheres of Place",
@@ -167,13 +168,13 @@ const works = [
     year: "2026",
     where: "VISAP 2026",
     upcoming: "2026-11-13",
-    medium: "Single-channel video projection, c. 10 min loop · VISAP 2026, MIT Met Warehouse, Cambridge, MA, USA",
+    medium: "Single-channel video projection, c. 10 min loop · VISAP 2026, MIT Metropolitan Storage Warehouse, Cambridge, MA, USA",
     homeOrder: 2, // second slide on the home page
     embed: "0wppz8lk81c",
     image: "assets/works/the-superposed-memory-1.jpg",
     images: ["assets/works/the-superposed-memory-1.jpg", "assets/works/the-superposed-memory-2.jpg"],
     desc: "The Superposed Memory grew from photographs accumulated over years of walking Gyeongui Line Forest Park in Seoul. Scenes from different periods bound to the same place are trained into a single 3D Gaussian Splatting space, against the technique's assumption that all its input photographs show one moment. Instead of converging into a single image, different times of one place remain latent together and surface by turns as the viewpoint moves. In the installation the superposed scene is projected in a loop of about 10 minutes, and visitors sit on a park bench in front of it, as they would on the path itself.",
-    details: ["Selected for VISAP 2026: Amplification, the IEEE VIS Arts Program exhibition (MIT Met Warehouse, Cambridge, MA, USA, 9–13 Nov 2026)"],
+    details: ["Selected for VISAP 2026: Amplification, the IEEE VIS Arts Program exhibition (MIT Metropolitan Storage Warehouse, Cambridge, MA, USA, 9–13 Nov 2026)"],
     links: [{ label: "VISAP 2026 artwork page", url: "https://visap.net/2026/artwork-8.html" }, { label: "Watch on YouTube", url: "https://youtu.be/0wppz8lk81c" }],
   },
   {
@@ -299,10 +300,25 @@ const publications = [
 ];
 /* --- Activities --------------------------------------------- */
 // tools and techniques for the CV's Skills row; the row stays hidden while this is empty
-const skills = [];
+const skills = [
+  { label: "Tools", items: ["Unity", "TouchDesigner", "Python", "Postshot (3DGS)"] },
+  { label: "Design", items: ["After Effects", "Premiere Pro", "Photoshop", "Illustrator", "Figma"] },
+  { label: "Languages", items: ["English (fluent)", "Korean (native)"] },
+];
 // academic service (the CV's "Academic Service" row)
 const activities = [
-  { year: "2026", title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School", desc: "KAIST, Daejeon · Jan 2026" },
+  { year: "2026", title: "Program Assistant, 2026 KAIST–MIT Quantum Information Winter School", desc: "KAIST, Daejeon · Jan 2026",
+    note: "Jointly organized by KAIST and the Massachusetts Institute of Technology (MIT)" },
+];
+// student clubs (the CV's "Student Club Leadership" row)
+const clubs = [
+  { year: "2025–26", title: "Seasonal Ingredients Lab", role: "Founder and President", meta: "KAIST", dates: "Feb 2025 – Aug 2026",
+    desc: ["Organized events where graduate students across disciplines explored seasonal ingredients, exchanged recipes and shared meals, growing membership from 5 to about 60 in one year and securing provisional club status at KAIST"] },
+];
+/* --- Honors (listed with grants in the CV) ------------------- */
+const honors = [
+  { year: "2026", title: "Finalist, QNS Art Contest: Coherence", work: "Memories in the Forest Path", meta: "Center for Quantum Nanoscience, Institute for Basic Science (IBS)" },
+  { year: "2019", title: "Excellence Award, Sharing Economy Hackathon", work: "Hanjip Gachi", meta: "Team proposal for a housemate-matching service · Ewha University and Gangwon Center for Creative Economy and Innovation" },
 ];
 /* --- Grants (funded projects) ------------------------------- */
 const projects = [

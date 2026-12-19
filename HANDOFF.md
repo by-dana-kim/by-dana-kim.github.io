@@ -13,7 +13,7 @@
 
 ## 2. 디자인
 
-- 왼쪽 고정 사이드바: 이름(초록 밑줄), Work / About / CV, 아래에 이메일(클릭하면 복사) · LinkedIn · Instagram 아이콘.
+- 왼쪽 고정 사이드바: 이름(초록 밑줄), Work / Vision / About / CV, 아래에 이메일(클릭하면 복사) · LinkedIn · Instagram 아이콘.
 - 포인트 컬러는 딥그린 `--green: #0e5a3a` 하나. 현재 메뉴, 링크 호버, 알약 버튼, Upcoming 태그에만 사용.
 - Home: 이미지가 있는 작품의 스틸을 4.2초마다 넘기는 슬라이드쇼. 캡션을 누르면 작품 페이지.
 - Work: Projects는 3열 그리드(썸네일 + 제목·연도), Research와 Grants는 글 목록. 서브탭에 개수 표시.
@@ -28,6 +28,7 @@
 - `js/main.js`: 데이터만. 맨 위 주석에 필드 설명. 여기만 고치면 모든 페이지에 반영됨.
 - `js/site.js`: 렌더링. 작품 id는 제목의 슬러그(`slug()`)라 제목을 바꾸면 주소도 바뀜(About의 두 링크 확인).
 - `css/site.css`: 스타일 전체.
+- `vision.html`: Vision 페이지. 본문을 HTML에 직접 적음.
 - `assets/`: `profile.jpg`(About), `works/*.jpg`.
 
 ## 4. 남은 일 / 기다리는 자료

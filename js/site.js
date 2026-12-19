@@ -314,9 +314,10 @@
     const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${E(year)}</span><span class="cvitem__text"><span class="cvitem__title">${text}</span>${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
     const row = (label, items) => items.length ? `<section class="cvrow"><h2 class="cvrow__label">${label}</h2><div>${items.join("")}</div></section>` : "";
     // top-level consts in ../js/main.js are not window properties, so name them directly
-    const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue)));
+    const line = (s) => s ? `<span class="cvitem__line">${E(s)}</span>` : "";
+    const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue) + line(e.note)));
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
-      ? item(e.year, E(e.company), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
+      ? item(e.year, E(e.company) + (e.about ? `<span class="cvitem__about"> · ${E(e.about)}</span>` : ""), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
     // research lines read "type · venue", like the other rows (type first)
     const pubs = (typeof publications !== "undefined" ? publications : []).map((q) => item(q.year, `<a href="${itemHref(q)}">${E(q.title)}</a>`,
@@ -331,7 +332,10 @@
       ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
       : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")
         + (p.for ? ` · for <a href="project.html?id=${slug(p.for.work)}"><em>${E(p.for.work)}</em></a>${p.for.note ? ` (${E(p.for.note)})` : ""}` : "")));
-    const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "")));
+    const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "") + line(a.note)));
+    const clubRows = (typeof clubs !== "undefined" ? clubs : []).map((c) => item(c.year, E(c.title), [c.role, c.meta, c.dates].filter(Boolean).map(E).join(" · ") + [].concat(c.desc || []).map((d) => `<span class="cvitem__desc">${E(d)}</span>`).join("")));
+    // honors sit with grants, newest first
+    const honorRows = (typeof honors !== "undefined" ? honors : []).map((h) => ({ year: h.year, html: item(h.year, E(h.title), [h.work && `<em>${E(h.work)}</em>`, h.meta && E(h.meta)].filter(Boolean).join(" · ")) }));
     // `work` names the work shown; its title links to the work's page (only for works on the site)
     const onSite = new Set(catalog().filter((i) => i.group === "projects").map((i) => i.id));
     const linkWork = (x) => [].concat(x.work || []).filter((w) => onSite.has(slug(w)))
@@ -344,13 +348,16 @@
     if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
     if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
     const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
-    // order: study → papers → shows and screenings → work history → funding → service → skills → interests
+    // order: interests → study → research → shows and screenings → grants and honors → work history → service → clubs → skills
     // every small line reads "what · where"; study, work and service add a month range at the end, outputs show the year only
     // one key for the author marks used anywhere in the Research row
     const marks = [...(typeof publications !== "undefined" ? publications : []).map((q) => q.authors || ""), ...(typeof projects !== "undefined" ? projects : []).map((p) => (p.research && p.research.authors) || "")].join(" ");
     const markKey = [marks.includes("*") && "* Equal contribution", marks.includes("†") && "† Corresponding author"].filter(Boolean).join(" · ");
     if (research.length && markKey) research.push(`<p class="cvnote">${markKey}</p>`);
-    root.innerHTML = row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens) + row("Experience", exp) + row("Grants", funded) + row("Academic Service", acts) + row("Skills", tools) + row("Research Interests", areas);
+    const grantsHonors = [...(typeof projects !== "undefined" ? projects : []).map((p, i) => ({ year: p.year, html: funded[i] })), ...honorRows]
+      .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
+    root.innerHTML = row("Research Interests", areas) + row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens)
+      + row("Grants &amp; Honors", grantsHonors) + row("Professional Experience", exp) + row("Academic Service", acts) + row("Student Club Leadership", clubRows) + row("Skills", tools);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */
