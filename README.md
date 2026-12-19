@@ -31,10 +31,12 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 
 모든 글과 목록은 `js/main.js`의 배열에 있습니다. 파일 맨 위 주석에 필드 설명이 있습니다.
 
-- **작품**(`works`): `title`, `year`, `medium`("매체 · 전시 장소"), `embed`(YouTube id), `image`(썸네일), `images`(작품 페이지 갤러리), `desc`, `details`, `links`
+- **작품**(`works`): `title`, `year`, `medium`(매체), `where`(목록용 짧은 표기), `embed`(YouTube id), `image`(썸네일), `images`(작품 페이지 갤러리), `desc`, `details`, `links`
   - `upcoming: "YYYY-MM-DD"`: 그 날짜까지 Upcoming 태그가 붙고, 이미지가 없으면 그리드에 번진 색면으로 표시
   - `gridBlur: true`: 이미지가 있어도 전시 전까지 그리드에서는 색면 유지 · `homeImage`: 홈 슬라이드에만 쓸 다른 이미지
-  - `details`에 `{ text, paper, after }`를 넣으면 `paper`(논문 제목)가 Research 항목으로 링크됨
+  - `desc`에는 본문 문자열 또는 `[{ heading, text }]` 형식의 배열을 사용합니다. 소제목이 없는 도입부에서는 `heading`을 생략하고, 문단은 `\n\n`으로 나눕니다.
+  - `details`에 `[{ label, text }]` 형식으로 전시명·장소·기간 등을 넣으면 상세 페이지 오른쪽에 표시됩니다. 상영 이력처럼 한 항목에 여러 줄이 필요하면 `text`에 문자열 배열을 넣습니다.
+  - 관련 논문은 `{ label, text, paper, after }`로 넣으면 `paper`(논문 제목)가 Research 항목으로 연결됩니다.
 - **논문·발표**(`publications`): `authors`(본인 이름은 자동 굵게), `venue`, `tag`, `link`(PDF/도서관 기록), `abstract`
 - **지원사업**(`projects`): `meta`(CV용 짧은 크레딧), `credit`(페이지용 전체 크레딧), `images`, `keywords`
 - **전시**(`exhibitions`), **수상·선정**(`awards`), **활동**(`activities`), **학력**(`education`), **경력**(`experience`)

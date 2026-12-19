@@ -53,15 +53,14 @@
   function catalog() {
     const items = [];
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
-      const parts = (w.medium || "").split(" · ");
-      items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: parts[0] || "", venue: parts.slice(1).join(" · "),
+      items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: w.medium,
         where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
     });
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
       items.push({ id: "paper-" + slug(q.title), workId: q.workId, group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
-        image: q.image, desc: q.abstract, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
+        image: q.image, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
       const it = { id: "project-" + slug(p.title), group: "grants", year: p.year, title: p.title, line: p.tag || "Project", venue: p.meta || "", where: p.where || p.year,
@@ -171,6 +170,39 @@
     fromHash();
   }
 
+  function projectText(it, headingTag) {
+    if (!it.desc) return "";
+    const sections = Array.isArray(it.desc) ? it.desc
+      : [{ heading: it.group === "research" ? "Abstract" : "", text: it.desc }];
+    return sections.map(({ heading, text }) => {
+      const title = heading ? `<${headingTag} class="proj__subhead">${E(heading)}</${headingTag}>` : "";
+      return title + text.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("");
+    }).join("");
+  }
+
+  function projectMeta(it, links) {
+    const row = (label, ...values) => `<div><dt>${E(label)}</dt>${values.map((v) => `<dd>${v}</dd>`).join("")}</div>`;
+    const rows = [];
+    if (it.line) rows.push(row(it.group === "projects" ? "Medium" : "Type", E(it.line)));
+    if (it.authors) rows.push(row("Authors", authors(E(it.authors)) + authorNote(it.authors)));
+    if (it.credit || it.venue) rows.push(row(it.group === "grants" ? "Supported by" : "Venue", E(it.credit || it.venue)));
+    for (const { label, text, paper, after } of it.details || []) {
+      const values = [].concat(text).map(E);
+      if (paper) values[0] += ` <a href="project.html?id=paper-${slug(paper)}">${E(paper)}</a>${after ? " " + E(after) : ""}`;
+      rows.push(row(label, ...values));
+    }
+    if (it.keywords?.length) rows.push(row("Keywords", it.keywords.map(E).join(" · ")));
+    if (links.length) rows.push(row("Links", pills(links)));
+    return `<dl class="meta">${rows.join("")}</dl>`;
+  }
+
+  function projectBody(it, media, links, headingTag = "h2") {
+    return `<div class="proj__body">
+      <div class="proj__content">${media}${projectText(it, headingTag)}</div>
+      ${projectMeta(it, links)}
+    </div>`;
+  }
+
   function researchSection(paper) {
     return `<section class="proj__research" id="research" aria-labelledby="paper-title">
       <div class="proj__research-head">
@@ -178,10 +210,7 @@
         <a href="#top">View artwork ↑</a>
       </div>
       <h2 class="proj__title" id="paper-title">${E(paper.title)}</h2>
-      <p class="proj__authors">${authors(E(paper.authors))}${authorNote(paper.authors)}</p>
-      <p class="proj__line">${pubLine(paper.venue, paper.year, paper.line)}</p>
-      ${paper.desc ? `<h3 class="proj__label">Abstract</h3><p class="proj__desc">${E(paper.desc)}</p>` : ""}
-      ${paper.links.length ? `<p class="proj__links">${pills(paper.links)}</p>` : ""}
+      ${projectBody(paper, "", paper.links, "h3")}
     </section>`;
   }
 
@@ -236,20 +265,9 @@
       media = `<div class="media media--demo"><iframe src="${E(it.demo)}" title="${E(it.title)} - interactive demo" allowfullscreen loading="lazy"></iframe></div>`;
     }
     const links = paper ? [...it.links, { label: "Paper", url: "#research" }] : it.links;
-    const meta = `<dl class="meta">
-        <dt>${it.group === "projects" ? "Medium" : "Type"}</dt><dd>${E(it.line)}</dd>
-        ${it.authors ? `<dt>Authors</dt><dd>${authors(E(it.authors))}${authorNote(it.authors)}</dd>` : ""}
-        ${it.venue ? `<dt>${it.group === "research" ? "Venue" : it.group === "grants" ? "Supported by" : "Shown at"}</dt><dd>${authors(E(it.credit || it.venue))}</dd>` : ""}
-        ${links.length ? `<dt>Links</dt><dd>${pills(links)}</dd>` : ""}
-      </dl>`;
     root.innerHTML = `
       <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
-      ${media ? `<div class="proj__body">${media}${meta}</div>`
-              : `${it.authors ? `<p class="proj__authors">${authors(E(it.authors))}${authorNote(it.authors)}</p>` : ""}<p class="proj__line">${it.authors && it.venue ? pubLine(it.venue, it.year, it.line) : `${E(it.line)}${it.venue ? " · " + authors(E(it.credit || it.venue)) : ""}`}</p>${it.links.length ? `<p class="proj__links proj__links--top">${pills(it.links)}</p>` : ""}`}
-      ${it.desc ? String(it.desc).split(/\n\s*\n/).map((d) => `<p class="proj__desc">${E(d)}</p>`).join("") : ""}
-      ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
-          : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
-      ${it.keywords && it.keywords.length ? `<p class="proj__keywords"><span>Keywords</span>${it.keywords.map(E).join(" · ")}</p>` : ""}
+      ${projectBody(it, media, links)}
       <div class="proj__end">
         ${paper ? researchSection(paper) : ""}
         <nav class="proj__nav" aria-label="More"></nav>

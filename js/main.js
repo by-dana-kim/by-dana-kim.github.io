@@ -4,16 +4,18 @@
    pages are rendered by js/site.js. Edit text here, not in HTML.
 
    Fields that js/site.js understands
-   - works:        title, year, where (short venue tag under the thumbnail), medium ("Medium · Shown at"), embed (YouTube id),
+   - works:        title, year, where (short venue tag under the thumbnail), medium, embed (YouTube id),
                    image (cover/thumbnail), homeImage (home slideshow only), homeOrder (1 = first home slide),
                    homeFocus (CSS object-position for the crop on the home slide and grid tile, e.g. "center 64%"),
-                   images [gallery], desc, details [strings or {text, paper, after}],
+                   images [gallery], desc (text or [{heading, text}]),
+                   details [{label, text}] for the side column. Use a list of strings
+                   for several entries, or add paper and after for a thesis link.
                    keywords [], links [{label, url}], upcoming ("YYYY-MM-DD" shows an
                    Upcoming tag through that day), gridBlur (keep the blurred tile),
                    hidden (true keeps the entry out of every page; works for all three lists).
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
-                   abstract (page text), link (main record) or links [{label, url}], image,
+                   abstract (page text), details, link (main record) or links [{label, url}], image,
                    workId (optional work slug to show the paper under its artwork)
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
@@ -131,13 +133,23 @@ const works = [
     homeOrder: 1, // first slide on the home page
     homeFocus: "center 64%", // keep the subtitle and the running pad in view on the grid tile
     homeImage: "assets/works/wtsm-home.jpg", // walking on the running pad, toned to match the other stills
-    medium: "Solo exhibition · Onsu Gong-gan 1F, Seoul, 25–29 Nov 2026",
+    medium: "Solo exhibition",
     image: "assets/works/wtsm-6.jpg",
     images: ["assets/works/wtsm-6.jpg", "assets/works/wtsm-7.jpg", "assets/works/wtsm-5.jpg", "assets/works/wtsm-4.jpg", "assets/works/wtsm-1.jpg", "assets/works/wtsm-2.jpg", "assets/works/wtsm-3.jpg", "assets/works/wtsm-leaflet.jpg", "assets/works/wtsm-poster.jpg"],
-    desc: "Walking Through Superposed Memories is Dana Kim's first solo exhibition, bringing together works made from years of walking the same forest path in Seoul, where her own memories of the place lie over those of the people who walked it before her. The exhibition also draws on interviews with people who shared memories of places dear to them. Photographs and prints, single-channel videos and real-time interactive projections show the path not as a line toward a vanishing point but as a landscape in which many times and many people's memories are latent at once. Visitors move through four rooms along a suggested route, A to D, and in the interactive works their own steps become part of what the path remembers.",
+    desc: [
+      { heading: "A shared path", text: "Walking Through Superposed Memories is Dana Kim's first solo exhibition, bringing together works made from years of walking the same forest path in Seoul, where her own memories of the place lie over those of the people who walked it before her. The exhibition also draws on interviews with people who shared memories of places dear to them." },
+      { heading: "Four rooms", text: "Photographs and prints, single-channel videos and real-time interactive projections show the path not as a line toward a vanishing point but as a landscape in which many times and many people's memories are latent at once. Visitors move through four rooms along a suggested route, A to D, and in the interactive works their own steps become part of what the path remembers." },
+    ],
     details: [
-      "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab",
-      "Curator and essay: Harim Lee · Technical collaboration: Jongsoo Kim · Space design: Jia Kim · Graphic design: y!",
+      { label: "Venue", text: "Onsu Gong-gan 1F, Seoul" },
+      { label: "Dates", text: "25–29 Nov 2026" },
+      { label: "Credits", text: [
+        "Curator and essay: Harim Lee",
+        "Technical collaboration: Jongsoo Kim",
+        "Space design: Jia Kim",
+        "Graphic design: y!",
+      ] },
+      { label: "Support", text: "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab" },
     ],
     links: [{ label: "Essay (Korean)", url: "assets/docs/wtsm-essay-harim-lee.pdf" }],
   },
@@ -147,7 +159,8 @@ const works = [
     year: "2027",
     where: "QNS Coherence Art 2027",
     upcoming: "2027-04-30",
-    medium: "Photography · Finalist, 4th QNS Coherence Art Contest, IBS Center for Quantum Nanoscience (QNS)",
+    medium: "Photography",
+    details: [{ label: "Selection", text: "Finalist, 4th QNS Coherence Art Contest, IBS Center for Quantum Nanoscience (QNS)" }],
     desc: "A photographic work selected as a finalist in the 4th QNS Coherence Art Contest of the IBS Center for Quantum Nanoscience. To be shown at the IBS Science Culture Center in Daejeon in 2027.",
   },
   {
@@ -155,12 +168,21 @@ const works = [
     year: "2026",
     where: "AI-Convergence Festival 2026",
     upcoming: "2026-11-08",
-    medium: "Interactive media · Arts Korea Lab AI-Convergence Festival 2026, Space S-50, Seoul",
+    medium: "Interactive media",
     embed: "H2nMNP0SZ5I",
     image: "assets/works/spheres-of-memory-1.jpg",
     images: ["assets/works/spheres-of-memory-1.jpg", "assets/works/spheres-of-memory-2.jpg"],
-    desc: "A single place holds layers of time and memory. Each time we return, a different scene comes to mind. Spheres of Place grew out of Dana Kim’s years of walking the same path through Seoul’s Gyeongui Line Forest Park and the sense of absence she encountered there.\n\nKim saw a parallel between the way memories surface and the concepts of superposition and observation in quantum mechanics. She was drawn to 3D Gaussian Splatting, in which color can change with the viewing angle. Kim grouped her photographs by theme, from people and places to farewells and seasons, and trained a separate model on each group. Within each memory space, scenes from different times and places overlap and come into view as the observer moves.\n\nFrom a distance, the layers revealed an unexpected shape. They formed spheres, a result of the circular paths Kim traced while filming. She 3D-printed one of these spheres. The title evokes both the physical sphere and the many realms of memory within a place. In the Korean title, the word guche also suggests how memory takes concrete form.\n\nAs a visitor moves around the sphere, the projected landscape shifts and a light inside follows each step. On a walk, something may catch our eye and bring us to a stop. As we linger, another memory may suddenly surface. Here, a pause opens another memory space. Echoing the unpredictability of recall, the system selects the next space using a probability distribution derived from quantum random numbers.\n\nThrough walking and pausing, visitors sense traces of change as past and present come together. The work asks how we might live in the present alongside what is absent.",
-    details: ["Arts Korea Lab AI-Convergence Festival 2026, Space S-50, Seongsu, Seoul, 4–8 Nov 2026"],
+    desc: [
+      { text: "A single place holds layers of time and memory. Each time we return, a different scene comes to mind. Spheres of Place grew out of Dana Kim’s years of walking the same path through Seoul’s Gyeongui Line Forest Park and the sense of absence she encountered there." },
+      { heading: "Layers of memory", text: "Kim saw a parallel between the way memories surface and the concepts of superposition and observation in quantum mechanics. She was drawn to 3D Gaussian Splatting, in which color can change with the viewing angle. Kim grouped her photographs by theme, from people and places to farewells and seasons, and trained a separate model on each group. Within each memory space, scenes from different times and places overlap and come into view as the observer moves." },
+      { heading: "How the sphere took shape", text: "From a distance, the layers revealed an unexpected shape. They formed spheres, a result of the circular paths Kim traced while filming. She 3D-printed one of these spheres. The title evokes both the physical sphere and the many realms of memory within a place. In the Korean title, the word guche also suggests how memory takes concrete form." },
+      { heading: "Walking and pausing", text: "As a visitor moves around the sphere, the projected landscape shifts and a light inside follows each step. On a walk, something may catch our eye and bring us to a stop. As we linger, another memory may suddenly surface. Here, a pause opens another memory space. Echoing the unpredictability of recall, the system selects the next space using a probability distribution derived from quantum random numbers.\n\nThrough walking and pausing, visitors sense traces of change as past and present come together. The work asks how we might live in the present alongside what is absent." },
+    ],
+    details: [
+      { label: "Exhibition", text: "Arts Korea Lab AI-Convergence Festival 2026" },
+      { label: "Venue", text: "Space S-50, Seongsu, Seoul" },
+      { label: "Dates", text: "4–8 Nov 2026" },
+    ],
     links: [{ label: "Watch on YouTube", url: "https://youtu.be/H2nMNP0SZ5I" }],
   },
   {
@@ -168,51 +190,72 @@ const works = [
     year: "2026",
     where: "VISAP 2026",
     upcoming: "2026-11-13",
-    medium: "Single-channel video projection, c. 10 min loop · VISAP 2026, MIT Metropolitan Storage Warehouse, Cambridge, MA, USA",
+    medium: "Single-channel video projection, c. 10 min loop",
     homeOrder: 2, // second slide on the home page
     embed: "0wppz8lk81c",
     image: "assets/works/the-superposed-memory-1.jpg",
     images: ["assets/works/the-superposed-memory-1.jpg", "assets/works/the-superposed-memory-2.jpg"],
-    desc: "The Superposed Memory grew from photographs accumulated over years of walking Gyeongui Line Forest Park in Seoul. Scenes from different periods bound to the same place are trained into a single 3D Gaussian Splatting space, against the technique's assumption that all its input photographs show one moment. Instead of converging into a single image, different times of one place remain latent together and surface by turns as the viewpoint moves. In the installation the superposed scene is projected in a loop of about 10 minutes, and visitors sit on a park bench in front of it, as they would on the path itself.",
-    details: ["Selected for VISAP 2026: Amplification, the IEEE VIS Arts Program exhibition (MIT Metropolitan Storage Warehouse, Cambridge, MA, USA, 9–13 Nov 2026)"],
+    desc: [
+      { heading: "One place across time", text: "The Superposed Memory grew from photographs accumulated over years of walking Gyeongui Line Forest Park in Seoul. Scenes from different periods bound to the same place are trained into a single 3D Gaussian Splatting space, against the technique's assumption that all its input photographs show one moment. Instead of converging into a single image, different times of one place remain latent together and surface by turns as the viewpoint moves." },
+      { heading: "A view from the bench", text: "In the installation the superposed scene is projected in a loop of about 10 minutes, and visitors sit on a park bench in front of it, as they would on the path itself." },
+    ],
+    details: [
+      { label: "Exhibition", text: "Selected for VISAP 2026: Amplification, the IEEE VIS Arts Program exhibition" },
+      { label: "Venue", text: "MIT Metropolitan Storage Warehouse, Cambridge, MA, USA" },
+      { label: "Dates", text: "9–13 Nov 2026" },
+    ],
     links: [{ label: "VISAP 2026 artwork page", url: "https://visap.net/2026/artwork-8.html" }, { label: "Watch on YouTube", url: "https://youtu.be/0wppz8lk81c" }],
   },
   {
     title: "Quantum Memory Space (VR)",
     year: "2025",
     where: "Peer to Peer Labday 2025",
-    medium: "VR / interactive media · Peer to Peer Labday (Showcase), Arts Korea Lab, Seoul",
+    medium: "VR / interactive media",
     embed: "oKY3vPOFfLc",
     image: "assets/works/quantum-memory-space-vr.jpg",
     images: ["assets/works/quantum-memory-space-vr.jpg"],
     desc: "A VR environment built on the Quantum Memory Space (QMS) model, which treats the memory of a place as a state in which several memories coexist latently and surface differently depending on how they are observed. Scenes of Gyeongui Line Forest Park recorded at different times are trained together in 3D Gaussian Splatting so that their superposition becomes visible. In VR, the viewer's position and gaze condition which time comes forward, and an emotion-based visual modulation shifts the color and density of the scene, so the same place is met anew with each observation.",
-    details: [{ text: "Practice case of the master's thesis", paper: "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation", after: "(KAIST, 2026)" }],
+    details: [
+      { label: "Exhibition", text: "Peer to Peer Labday (Showcase)" },
+      { label: "Venue", text: "Arts Korea Lab, Seoul" },
+      { label: "Related research", text: "Practice case of the master's thesis", paper: "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation", after: "(KAIST, 2026)" },
+    ],
     links: [{ label: "Watch on YouTube", url: "https://youtu.be/oKY3vPOFfLc" }],
   },
   {
     title: "Bench Scene",
     year: "2025",
     where: "Peer to Peer Labday 2025",
-    medium: "Single-channel video projection, 4 min · Peer to Peer Labday (Showcase), Arts Korea Lab, Seoul",
+    medium: "Single-channel video projection, 4 min",
     embed: "FsmxMrNcjWs",
     image: "assets/works/bench-scene.jpg",
     images: ["assets/works/bench-scene.jpg"],
     desc: "A single-channel realization of viewpoint-conditioned observation within the Quantum Memory Space model. Recordings of one spot in Gyeongui Line Forest Park, made across different seasons and times of day, are trained into a single 3D Gaussian Splatting scene instead of being kept as separate files. As the virtual camera moves, the different times of the place surface by turns, so that one bench holds several moments at once and the view never settles into a single image.",
-    details: [{ text: "Practice case of the master's thesis", paper: "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation", after: "(KAIST, 2026)" }],
+    details: [
+      { label: "Exhibition", text: "Peer to Peer Labday (Showcase)" },
+      { label: "Venue", text: "Arts Korea Lab, Seoul" },
+      { label: "Related research", text: "Practice case of the master's thesis", paper: "Quantum Memory Space: A Model of Superposition and Observation in Place Memory and Its Visual Implementation", after: "(KAIST, 2026)" },
+    ],
     links: [{ label: "Watch on YouTube", url: "https://youtu.be/FsmxMrNcjWs" }],
   },
   {
     title: "Face to Face",
     year: "2024",
     where: "KAIST 2024",
-    medium: "Projection mapping on a laser-cut architectural model · KAIST Dept. of Industrial Design (Immersive Space, ID430)",
+    medium: "Projection mapping on a laser-cut architectural model",
     embed: "ziaP3HuxB0M",
     image: "assets/works/face-to-face-1.jpg",
     images: ["assets/works/face-to-face-1.jpg", "assets/works/face-to-face-2.jpg"],
-    desc: "Face to Face looks at Daeseong-dong, the South Korean village inside the DMZ that faces Kijong-dong across the border. Seen from a distance, the village exists mostly as an image made by others. It appears in news reports and political discourse as a symbol of division, a point on the map where binary ideas meet: individual and society, citizen and nation, peace and war, private and public, South and North. Seen up close, it is a place where people simply live their everyday lives. The projection follows that change of distance in stages. From afar, the outline of the village reads as the pupil of an eye; the lines that divide the region radiate from it, military and political facilities sit along those lines, and news footage about the village plays on either side. Each time the viewer steps over another fence, the view moves one step closer, and what was an outline on a map becomes a place with people in it. At the end the eye opens onto everyday life inside the village, a little different from what the distant gaze expected: a laser-cut architectural model of its buildings, roads and waterways, animated with projection-mapped video, photographs and sound.",
+    desc: [
+      { heading: "A village seen from afar", text: "Face to Face looks at Daeseong-dong, the South Korean village inside the DMZ that faces Kijong-dong across the border. Seen from a distance, the village exists mostly as an image made by others. It appears in news reports and political discourse as a symbol of division, a point on the map where binary ideas meet: individual and society, citizen and nation, peace and war, private and public, South and North. Seen up close, it is a place where people simply live their everyday lives." },
+      { heading: "Crossing the fences", text: "The projection follows that change of distance in stages. From afar, the outline of the village reads as the pupil of an eye; the lines that divide the region radiate from it, military and political facilities sit along those lines, and news footage about the village plays on either side. Each time the viewer steps over another fence, the view moves one step closer, and what was an outline on a map becomes a place with people in it. At the end the eye opens onto everyday life inside the village, a little different from what the distant gaze expected: a laser-cut architectural model of its buildings, roads and waterways, animated with projection-mapped video, photographs and sound." },
+    ],
     details: [
-      "With Yerim Han · Immersive Space (ID430), KAIST Dept. of Industrial Design, June 2024",
-      "Architectural model: 3D modeling, rendering, laser cutting · Projection mapping: video, photo, sound",
+      { label: "Collaborator", text: "Yerim Han" },
+      { label: "Course", text: "Immersive Space (ID430), KAIST Dept. of Industrial Design" },
+      { label: "Date", text: "June 2024" },
+      { label: "Architectural model", text: "3D modeling, rendering, laser cutting" },
+      { label: "Projection mapping", text: "Video, photo, sound" },
     ],
     links: [{ label: "Watch on YouTube", url: "https://www.youtube.com/watch?v=ziaP3HuxB0M" }],
   },
@@ -223,19 +266,26 @@ const works = [
     medium: "Single-channel video, 1 min 39 sec",
     image: "assets/works/mourning-dew-2.jpg",
     images: ["assets/works/mourning-dew-1.jpg", "assets/works/mourning-dew-3.jpg", "assets/works/mourning-dew-4.jpg"],
-    desc: "Mourning Dew draws on Nectar Ritual Painting, or Gamnodo, a genre of Korean Buddhist painting originally made to guide wandering spirits toward liberation through ceremonial practice. Over time Gamnodo took on secular and social dimensions, recording the daily realities and cultural changes of its era, so that scenes of ordinary life sit beside the ritual itself. The video collages imagery from two Gamnodo paintings and maps it onto the surface of a digitally rendered moktak, the wooden percussion instrument struck during Buddhist ceremony. As the camera moves over the grain of the wood, hungry ghosts, mourners and small vignettes of everyday life surface and recede, turning the painting into a ceremonial digital experience. The work asks how a traditional form can be carried into contemporary storytelling while its original purpose, the consolation of the dead and the living, is kept intact.",
+    desc: [
+      { heading: "Nectar Ritual Painting", text: "Mourning Dew draws on Nectar Ritual Painting, or Gamnodo, a genre of Korean Buddhist painting originally made to guide wandering spirits toward liberation through ceremonial practice. Over time Gamnodo took on secular and social dimensions, recording the daily realities and cultural changes of its era, so that scenes of ordinary life sit beside the ritual itself." },
+      { heading: "The digital moktak", text: "The video collages imagery from two Gamnodo paintings and maps it onto the surface of a digitally rendered moktak, the wooden percussion instrument struck during Buddhist ceremony. As the camera moves over the grain of the wood, hungry ghosts, mourners and small vignettes of everyday life surface and recede, turning the painting into a ceremonial digital experience. The work asks how a traditional form can be carried into contemporary storytelling while its original purpose, the consolation of the dead and the living, is kept intact." },
+    ],
   },
   {
     hidden: true, // kept out of the site for now; remove this line to show it again
     title: "Mutant",
     year: "2024",
     where: "KAIST 2024",
-    medium: "Interactive installation (two projectors, AI-generated faces, sound) · KAIST Graduate School of Culture Technology · Special Topics in Art: What is Future Art? (CTP406)",
+    medium: "Interactive installation (two projectors, AI-generated faces, sound)",
     image: "assets/works/mutant.jpg",
     desc: "Mutant is an interactive installation for two projectors. On one wall, a palette of 49 AI-generated faces spreads a single person across a spectrum of gender and age. On the other, a silhouetted figure moves behind a translucent curtain. Visitors click on the faces with a mouse; each click triggers sound and image from behind the curtain, one of 49 randomized voices somewhere between laughing and crying, while the shadow keeps changing on its own, regardless of what is chosen. The work treats the click as an act of gender passing. It asks how quickly a face is sorted as male or female, and whether a palette of possibilities has to pass as anything at all. The faces were produced with StyleGAN latent editing for gender and age variation, with one alien face hidden in the grid, and the installation runs in TouchDesigner.",
     details: [
-      "With Junyeong Im · Final project for the course taught by Jinjoon Lee, Spring 2024",
-      "Faces: StyleGAN latent editing for gender and age variation (SAM) · Voices: 49 randomized voice morphs · Installation: TouchDesigner",
+      { label: "Collaborator", text: "Junyeong Im" },
+      { label: "Course", text: "Special Topics in Art: What is Future Art? (CTP406), KAIST Graduate School of Culture Technology" },
+      { label: "Project", text: "Final project for the course taught by Jinjoon Lee, Spring 2024" },
+      { label: "Faces", text: "StyleGAN latent editing for gender and age variation (SAM)" },
+      { label: "Voices", text: "49 randomized voice morphs" },
+      { label: "Installation", text: "TouchDesigner" },
     ],
     keywords: ["Gender Performativity", "AI-Generated Faces", "Interactive Installation", "StyleGAN", "TouchDesigner"],
   },
@@ -247,9 +297,11 @@ const works = [
     embed: "2NYD9IhMjkU",
     desc: "A documentary short reflecting on what we discover or lose while walking a forest path.",
     details: [
-      "Official Selection, Korean Competition (Shorts), World premiere, 15th DMZ International Documentary Film Festival (2023)",
-      "Screened, 2nd Banjjak Documentary Festival (2024)",
-      "Official Selection, Short Film Competition, 4th Seongbuk Cheongchun Bulpae Film Festival (2024)",
+      { label: "Screenings", text: [
+        "Official Selection, Korean Competition (Shorts), World premiere, 15th DMZ International Documentary Film Festival (2023)",
+        "Screened, 2nd Banjjak Documentary Festival (2024)",
+        "Official Selection, Short Film Competition, 4th Seongbuk Cheongchun Bulpae Film Festival (2024)",
+      ] },
     ],
     links: [
       { label: "Watch on YouTube", url: "https://youtu.be/2NYD9IhMjkU" },
@@ -279,7 +331,12 @@ const publications = [
     desc: "TaPRA 2025 (Theatre and Performance Research Association), University of Warwick, 27–29 Aug 2025",
     tag: "Conference Presentation",
     link: "",
-    abstract: "The talk asks how documentary theatre can stage records whose subjects are absent, and proposes AI voice as a proxy without a body. Voices that sound human yet keep a trace of otherness create a familiar-strange distance, close to Brecht's alienation effect, that invites audiences to engage critically with documentary fact. The experimental piece Voice of NObody (2025) lets AI voices, rendered through a multi-speaker system, lead a performance built from the personal records of three real people, extending the proxy logic of Rimini Protokoll's Conference of the Absent (2021) into technological mediation. Presented by Dana Kim in Open Panels 2, Telling Times: Multiform Disruption and Documentary Practices.",
+    abstract: "The talk asks how documentary theatre can stage records whose subjects are absent, and proposes AI voice as a proxy without a body. Voices that sound human yet keep a trace of otherness create a familiar-strange distance, close to Brecht's alienation effect, that invites audiences to engage critically with documentary fact. The experimental piece Voice of NObody (2025) lets AI voices, rendered through a multi-speaker system, lead a performance built from the personal records of three real people, extending the proxy logic of Rimini Protokoll's Conference of the Absent (2021) into technological mediation.",
+    details: [
+      { label: "Dates", text: "27–29 Aug 2025" },
+      { label: "Panel", text: "Open Panels 2, Telling Times: Multiform Disruption and Documentary Practices" },
+      { label: "Presented by", text: "Dana Kim" },
+    ],
   },
   {
     year: "2025",
@@ -354,7 +411,10 @@ const projects = [
     // in the CV: under Research with these two lines, and under Grants by its program name
     grant: { title: "KAIST Master's & Ph.D. Adventurous Research Program", role: "Co-Principal Investigator" },
     research: { authors: "Dana Kim*, Yang-Geun Joo* (Advisor: Jinjoon Lee)", venue: "KAIST Master's & Ph.D. Adventurous Research Program, Daejeon", type: "Funded Research" },
-    details: ["Co-Principal Investigators: Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST) · Advisor: Jinjoon Lee"],
+    details: [
+      { label: "Co-Principal Investigators", text: "Dana Kim and Yang-Geun Joo (MS–PhD student, Department of Physics, KAIST)" },
+      { label: "Advisor", text: "Jinjoon Lee" },
+    ],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization"],
     desc: "This research takes the moiré superposition found in quantum physics as a structural concept and systematizes, as a Quantum Memory Space, the process by which collective memory around a particular place and event forms through the superposition of scenes and emotions. Memory is treated not as a fixed record but as a process whose structure emerges through observation and interaction, and that structure is proposed as a visualization framework that can be tested in a metaverse environment.",
   },
