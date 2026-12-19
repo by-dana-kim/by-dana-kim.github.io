@@ -196,8 +196,9 @@ const works = [
     image: "assets/works/the-superposed-memory-1.jpg",
     images: ["assets/works/the-superposed-memory-1.jpg", "assets/works/the-superposed-memory-2.jpg"],
     desc: [
-      { heading: "One place across time", text: "The Superposed Memory grew from photographs accumulated over years of walking Gyeongui Line Forest Park in Seoul. Scenes from different periods bound to the same place are trained into a single 3D Gaussian Splatting space, against the technique's assumption that all its input photographs show one moment. Instead of converging into a single image, different times of one place remain latent together and surface by turns as the viewpoint moves." },
-      { heading: "A view from the bench", text: "In the installation the superposed scene is projected in a loop of about 10 minutes, and visitors sit on a park bench in front of it, as they would on the path itself." },
+      { heading: "One place, many times", text: "The Superposed Memory draws on the photographs and memories Dana Kim gathered over years of walking through Seoul’s Gyeongui Line Forest Park. Building on her earlier work Bench Scene, Kim explores how different moments and memories coexist in a single place.\n\nKim chose the photographs so that no single season, time of day or personal memory would dominate. She experimented with different arrangements, looking closely at how the images overlapped and what meanings emerged between them." },
+      { heading: "The path of memory", text: "Kim filmed as she walked once around a bench in the park. For each frame, she kept only the camera’s position and orientation, replacing the original image with a photograph from another time. She used these pairings to train a single 3D Gaussian Splatting model.\n\nAs the viewpoint circles the bench, scenes from different times surface in turn." },
+      { heading: "A view from the bench", text: "Visitors sit on a bench facing a video projection that loops about every ten minutes. Sounds recorded along the path fill the gallery. From this one spot, they watch moments from different years overlap on the screen." },
     ],
     details: [
       { label: "Exhibition", text: "Selected for VISAP 2026: Amplification, the IEEE VIS Arts Program exhibition" },
