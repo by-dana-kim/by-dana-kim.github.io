@@ -235,7 +235,10 @@ const works = [
     embed: "FsmxMrNcjWs",
     image: "assets/works/bench-scene.jpg",
     images: ["assets/works/bench-scene.jpg"],
-    desc: "A single-channel realization of viewpoint-conditioned observation within the Quantum Memory Space model. Recordings of one spot in Gyeongui Line Forest Park, made across different seasons and times of day, are trained into a single 3D Gaussian Splatting scene instead of being kept as separate files. As the virtual camera moves, the different times of the place surface by turns, so that one bench holds several moments at once and the view never settles into a single image.",
+    desc: [
+      { heading: "Circling the bench", text: "For four minutes, a virtual camera circles a bench in Seoul’s Gyeongui Line Forest Park. Even a slight shift in angle can bring a different season or time of day into view." },
+      { heading: "Viewpoint and memory", text: "Bench Scene was an early experiment in Dana Kim’s Quantum Memory Space research. Kim combined photographs of the site in a single 3D Gaussian Splatting model. As the viewing angle changes, the colors shift, echoing the way different memories can surface in the same place.\n\nKim later developed this experiment into The Superposed Memory (2026), expanding her selection of personal photographs and adding sound recorded along the path." },
+    ],
     details: [
       { label: "Exhibition", text: "Peer to Peer Labday (Showcase)" },
       { label: "Venue", text: "Arts Korea Lab, Seoul" },
