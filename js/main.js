@@ -215,7 +215,11 @@ const works = [
     embed: "oKY3vPOFfLc",
     image: "assets/works/quantum-memory-space-vr.jpg",
     images: ["assets/works/quantum-memory-space-vr.jpg"],
-    desc: "A VR environment built on the Quantum Memory Space (QMS) model, which treats the memory of a place as a state in which several memories coexist latently and surface differently depending on how they are observed. Scenes of Gyeongui Line Forest Park recorded at different times are trained together in 3D Gaussian Splatting so that their superposition becomes visible. In VR, the viewer's position and gaze condition which time comes forward, and an emotion-based visual modulation shifts the color and density of the scene, so the same place is met anew with each observation.",
+    desc: [
+      { heading: "The same place, different memories", text: "Each walk along the same forest path can bring a different memory to mind. For Dana Kim, what surfaces depends in part on how we feel as we walk.\n\nQuantum Memory Space (VR) brings the model Kim developed for her master’s thesis into virtual reality. Drawing on the concepts of superposition and observation in quantum mechanics, Kim imagines a single place holding many memories at once. Which memories surface depends on the conditions of observation." },
+      { heading: "Where memories overlap", text: "Visitors use a controller to follow a set route through a virtual landscape built from scans of Seoul’s Gyeongui Line Forest Park.\n\nAt four spots selected by Kim, the path opens into spaces where scenes from different times overlap. Kim created each of these spaces by combining recordings of the same location using 3D Gaussian Splatting (3DGS)." },
+      { heading: "Viewpoint and emotion as conditions of observation", text: "In 3DGS, color can vary with the viewing angle. Kim draws on this inherent property of the technique to let different memories emerge from the overlapping scenes as visitors move and look around.\n\nKim introduces emotion as a second condition of observation. Visitors wear a Muse headband that records their brain activity. The scene shifts in color and density in response to these signals.\n\nJust as our mood can shape what we remember on a familiar walk, each visitor’s viewpoint and state of mind shape the landscape of memory they encounter." },
+    ],
     details: [
       { label: "Exhibition", text: "Peer to Peer Labday (Showcase)" },
       { label: "Venue", text: "Arts Korea Lab, Seoul" },
