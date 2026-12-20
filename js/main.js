@@ -309,7 +309,7 @@ const works = [
     where: "DMZ Docs 2023",
     medium: "Documentary short, 12 min",
     embed: "2NYD9IhMjkU",
-    desc: "A documentary short reflecting on what we discover or lose while walking a forest path.",
+    desc: "Just outside Dana Kim’s home in Seoul is a path she used to walk with her mother. Day after day, Kim returns to Gyeongui Line Forest Park with her camera. As she walks, moments they shared come back to her.\n\nOver these images of a path that so many people walk, we hear the voices of mother and daughter. Their conversations continue even after Kim’s mother falls ill.\n\nKim walks alone along the snow-covered path. We hear the birthday song she and her mother once sang together.",
     details: [
       { label: "Screenings", text: [
         "Official Selection, Korean Competition (Shorts), World premiere, 15th DMZ International Documentary Film Festival (2023)",
