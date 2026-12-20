@@ -12,7 +12,7 @@ const preview = (() => {
     buttons.setAttribute("role", "group");
     buttons.setAttribute("aria-label", "Text language");
     buttons.innerHTML = '<button type="button" lang="en" aria-label="English">EN</button>'
-      + '<span aria-hidden="true">/</span><button type="button" lang="ko">한국어</button>';
+      + '<button type="button" lang="ko">한국어</button>';
     const text = document.createElement("div");
     text.className = "reading";
     container.replaceChildren(buttons, text);
