@@ -39,9 +39,17 @@ const preview = (() => {
   function init() {
     if (!enabled) return;
     const vision = document.getElementById("koVision");
-    if (vision) {
-      languageSwitch(document.querySelector(".vision__text"), vision.innerHTML);
-      feedback(document.querySelector(".vision"), "Vision", "vision.html");
+    if (vision) languageSwitch(document.querySelector(".vision__text"), vision.innerHTML);
+
+    // Static pages have one form after all content. Project sections register their own forms.
+    for (const [selector, title, route] of [
+      [".p-home", "Home", "index.html"],
+      [".p-vision", "Vision", "vision.html"],
+      [".p-about", "About", "about.html"],
+      [".p-cv", "CV", "cv.html"],
+    ]) {
+      const lastSection = document.querySelector(`${selector} main > :last-child`);
+      if (lastSection) feedback(lastSection, title, route);
     }
     if (!document.querySelector(".feedback")) return;
     const tools = document.createElement("div");

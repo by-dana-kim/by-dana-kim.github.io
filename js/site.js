@@ -107,13 +107,25 @@
     };
     const drop = (sl) => { const n = live.indexOf(sl); if (n < 0) return; live.splice(n, 1); if (n < k) k--; render(); };
     const step = (d) => { k += d; render(); pause(); };
-    const start = () => { stop(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { k++; render(); }, 4200); };
+    const start = () => {
+      stop();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(() => {
+        if (document.querySelector(".feedback:focus-within")) return;
+        k++;
+        render();
+      }, 4200);
+    };
     const stop = () => { if (timer) clearInterval(timer); timer = 0; };
     let resume = 0;
     const pause = () => { stop(); clearTimeout(resume); resume = setTimeout(start, 12000); };
     document.getElementById("showPrev").addEventListener("click", () => step(-1));
     document.getElementById("showNext").addEventListener("click", () => step(1));
-    window.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+    window.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea")) return;
+      if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+    });
     frame.addEventListener("mouseenter", stop); frame.addEventListener("mouseleave", start);
     let x0 = null;
     frame.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });

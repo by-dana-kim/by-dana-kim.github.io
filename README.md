@@ -13,8 +13,8 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 ### 한국어로 검토하고 의견 남기기
 
 - [Vision](https://by-dana-kim.github.io/dev/vision.html)과 [Work](https://by-dana-kim.github.io/dev/work.html) 상세 페이지에서 본문 오른쪽의 **EN / 한국어**를 눌러 해당 글만 전환합니다. 기본 언어는 영어입니다. 메뉴, 작품명, 상세 정보, 목록, About, CV는 영문으로 유지됩니다.
-- **Feedback**과 의견 입력란은 Vision과 Work 상세 페이지에만 표시됩니다. 메뉴의 **Feedback**을 누르면 본문 아래 입력란으로 이동합니다. 본문 언어를 바꿔도 초안이 유지됩니다. 작품과 논문이 한 페이지에 있으면 각 본문과 의견을 따로 검토할 수 있습니다.
-- **Review on GitHub**를 누르면 검토 중인 본문의 언어를 포함한 페이지 주소와 의견이 담긴 이슈 작성 화면이 열립니다. 로그인 후 **Create**를 눌러야 공개 등록됩니다. 긴 의견은 안내에 따라 복사해서 붙여 넣습니다. 민감한 내용은 GitHub로 보내지 말고 **Copy**로 따로 공유하세요.
+- Home, Vision, About, CV와 Work 상세 페이지에서 **Feedback**을 누르면 본문 아래 입력란으로 이동합니다. 같은 탭에서 페이지별로 초안이 유지됩니다. 작품과 논문이 한 페이지에 있으면 각 본문과 의견을 따로 검토할 수 있습니다.
+- **Review on GitHub**를 누르면 페이지 주소와 의견이 담긴 이슈 작성 화면이 열립니다. 언어 전환이 가능한 페이지는 선택한 언어도 주소에 포함됩니다. 로그인 후 **Create**를 눌러야 공개 등록됩니다. 긴 의견은 안내에 따라 복사해서 붙여 넣습니다. 민감한 내용은 GitHub로 보내지 말고 **Copy**로 따로 공유하세요.
 - 등록된 의견은 [GitHub Issues](https://github.com/by-dana-kim/by-dana-kim.github.io/issues)에서 확인합니다. 제목은 `[dev]`로 시작합니다. 공개 저장소라 누구나 이슈를 만들 수 있으므로 작성자 계정을 확인합니다. 의견을 검토한 뒤 수동으로 수정합니다.
 - Work의 한국어 본문은 `js/ko.js`에서, Vision은 `vision.html`의 `koVision` 템플릿에서 수정합니다. `js/preview.js`는 `/dev/`에서만 언어 전환과 의견 입력을 활성화합니다. 로컬에서는 저장소를 `dev/` 경로로 제공하는 서버에서 확인합니다.
 
