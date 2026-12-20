@@ -325,6 +325,7 @@ const works = [
 /* --- Publications & talks (Research) ------------------------ */
 // The English and Korean captions refer to the same figures in the thesis.
 const qmsFigures = {
+  framework: { src: "assets/works/qms-thesis-fig-4-1-en.png", width: 1416, height: 1111 },
   superposition: { src: "assets/works/qms-thesis-fig-5-5.webp", width: 1440, height: 1842, full: "assets/works/qms-thesis-fig-5-5.png" },
   recall: { src: "assets/works/qms-thesis-fig-5-12.webp", width: 1440, height: 1610, full: "assets/works/qms-thesis-fig-5-12.png" },
   modulation: { src: "assets/works/qms-thesis-fig-5-19.webp", width: 1440, height: 888, full: "assets/works/qms-thesis-fig-5-19.png" },
@@ -339,12 +340,24 @@ const publications = [
     venue: "Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
-    thumbnail: qmsFigures.evaluation.src,
+    thumbnail: "assets/works/qms-framework.svg",
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
     abstract: [
       {
-        heading: "Abstract",
-        text: "This thesis proposes Quantum Memory Space (QMS), a model that draws on the concepts of superposition and observation in quantum mechanics to represent place memory as a state in which multiple memory components latently coexist and manifest differently depending on the conditions of observation. In place, memories surface anew each time, shaped by the present context, yet existing digital media organize memory as fixed files and folder entries. Attending to this gap, the thesis explores a media form that reconnects personal archives with the experience of remembering in place.\n\nTo this end, the QMS model is applied to the superposition of scenes. Scenes of the same place recorded at different times are trained together in 3D Gaussian Splatting so that their superposition becomes visible. The visualization proceeds in three forms of viewpoint-conditioned observation, emotion-based scene construction, and viewpoint-conditioned observation combined with emotion-based visual modulation.\n\nThe model is realized as a practice case built on the researcher's personal records of Seoul's Gyeongui Line Forest Park, where memories have accumulated over several years. A first-person analysis follows, taking the experience of walking in the actual place as a baseline and comparing how remembering is shaped under the three media conditions of photographs, video, and QMS. QMS lets the multiple times of a place coexist in a latent state, to be encountered anew within present perception.",
+        heading: "The QMS framework",
+        text: "This thesis proposes Quantum Memory Space (QMS), a framework for understanding how memories from different times coexist in one place. A photograph in a personal archive holds a particular moment. Yet each time we walk the same path, a different scene may come to mind. How might a digital archive reflect this experience of remembering?\n\nDrawing on the concepts of superposition and observation in quantum mechanics, QMS describes the memory of a place as a single state. The basis of observation determines how we read that state, for instance as a set of scenes or a set of sounds. The conditions of observation determine how strongly each component comes to the fore.\n\nIn QMS, observation takes the form of reweighting. What recedes into the background remains latent and may surface again when the conditions change.",
+        figures: [
+          {
+            ...qmsFigures.framework,
+            alt: "The upper diagram shows how observation reweights the components of place memory. The lower diagram applies the model to photographs, with viewpoint as a voluntary condition and emotion as an involuntary one.",
+            caption: "Fig. 4.1. The QMS framework and its application to scenes. In the upper diagram, each point represents a memory component (uᵢ) and its size indicates its relative weight (cᵢ). In the lower diagram, the components are scenes (sᵢ) from Kim’s archive.",
+            credit: "English adaptation of Fig. 4.1 from the thesis.",
+          },
+        ],
+      },
+      {
+        heading: "A visual implementation in Gyeongui Line Forest Park",
+        text: "Kim chose scenes as the basis for a study of her own memories of Gyeongui Line Forest Park in Seoul. Using 3D Gaussian Splatting, she brought photographs taken at different times at the same spot into a shared three-dimensional space.\n\nThe first implementation explored how a shift in viewpoint brings different scenes into view. The second used the emotions associated with each photograph to vary its contribution to the scene. In the third, viewpoint continued to determine which scenes emerged, while arousal and valence estimated from EEG signals modulated their appearance in real time.",
         figures: [
           {
             ...qmsFigures.superposition,
