@@ -15,7 +15,7 @@
                    hidden (true keeps the entry out of every page; works for all three lists).
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
-                   abstract (page text), details, link (main record) or links [{label, url}], image,
+                   abstract (text or [{heading, text, figures}]), details, link (main record) or links [{label, url}], image,
                    workId (optional work slug to show the paper under its artwork),
                    figures [{src, width, height, alt, caption, credit}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
@@ -322,6 +322,13 @@ const works = [
   },
 ];
 /* --- Publications & talks (Research) ------------------------ */
+// The English and Korean captions refer to the same figures in the thesis.
+const qmsFigures = {
+  superposition: { src: "assets/works/qms-thesis-fig-5-5.png", width: 397, height: 508 },
+  recall: { src: "assets/works/qms-thesis-fig-5-12.png", width: 439, height: 491 },
+  modulation: { src: "assets/works/qms-thesis-fig-5-19.png", width: 439, height: 271 },
+  evaluation: { src: "assets/works/qms-thesis-fig-6-1.jpg", width: 383, height: 312 },
+};
 const publications = [
   {
     year: "2026",
@@ -332,8 +339,40 @@ const publications = [
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
-    abstract:
-      "This thesis proposes Quantum Memory Space (QMS), a model that draws on the concepts of superposition and observation in quantum mechanics to represent place memory as a state in which multiple memory components latently coexist and manifest differently depending on the conditions of observation. In place, memories surface anew each time, shaped by the present context, yet existing digital media organize memory as fixed files and folder entries. Attending to this gap, the thesis explores a media form that reconnects personal archives with the experience of remembering in place. To this end, the QMS model is applied to the superposition of scenes. Scenes of the same place recorded at different times are trained together in 3D Gaussian Splatting so that their superposition becomes visible. The visualization proceeds in three forms of viewpoint-conditioned observation, emotion-based scene construction, and viewpoint-conditioned observation combined with emotion-based visual modulation. The model is realized as a practice case built on the researcher's personal records of Seoul's Gyeongui Line Forest Park, where memories have accumulated over several years. A first-person analysis follows, taking the experience of walking in the actual place as a baseline and comparing how remembering is shaped under the three media conditions of photographs, video, and QMS. QMS lets the multiple times of a place coexist in a latent state, to be encountered anew within present perception.",
+    abstract: [
+      {
+        heading: "Abstract",
+        text: "This thesis proposes Quantum Memory Space (QMS), a model that draws on the concepts of superposition and observation in quantum mechanics to represent place memory as a state in which multiple memory components latently coexist and manifest differently depending on the conditions of observation. In place, memories surface anew each time, shaped by the present context, yet existing digital media organize memory as fixed files and folder entries. Attending to this gap, the thesis explores a media form that reconnects personal archives with the experience of remembering in place.\n\nTo this end, the QMS model is applied to the superposition of scenes. Scenes of the same place recorded at different times are trained together in 3D Gaussian Splatting so that their superposition becomes visible. The visualization proceeds in three forms of viewpoint-conditioned observation, emotion-based scene construction, and viewpoint-conditioned observation combined with emotion-based visual modulation.\n\nThe model is realized as a practice case built on the researcher's personal records of Seoul's Gyeongui Line Forest Park, where memories have accumulated over several years. A first-person analysis follows, taking the experience of walking in the actual place as a baseline and comparing how remembering is shaped under the three media conditions of photographs, video, and QMS. QMS lets the multiple times of a place coexist in a latent state, to be encountered anew within present perception.",
+        figures: [
+          {
+            ...qmsFigures.superposition,
+            alt: "Seven photographs taken between 2018 and 2025 point to camera positions around a single cloud of Gaussians.",
+            caption: "Fig. 5.5. Kim kept the camera positions and angles from a video shot around a bench, replacing the frames with photographs taken years apart.",
+          },
+          {
+            ...qmsFigures.recall,
+            alt: "Two rows show the same three viewpoints. The trees on the left appear more clearly in the lower row.",
+            caption: "Fig. 5.12. The same 49 photographs, weighted by the contentment Kim felt when she took them (top) and when she revisited them in 2026 (bottom). A stronger feeling brings the scene into clearer view.",
+          },
+        ],
+      },
+      {
+        heading: "A first-person comparison",
+        text: "After walking the same stretch of the park four times, Kim revisited it through photographs, video and QMS. She recorded what came to mind after each encounter.\n\nWith a photograph, she could linger over the details of a single moment. In video, sound and camera movement brought back the atmosphere of the walk. Moving through QMS, she came upon scenes she had not expected. The memory of walking in the snow seemed to flow into the memory of looking out from a café.",
+        figures: [
+          {
+            ...qmsFigures.modulation,
+            alt: "The diagram traces signals from a Muse 2 headband to three views of the same scene, showing the original rendering, changes in tone and a color overlay.",
+            caption: "Fig. 5.19. Viewpoint determines which scenes come into view. Arousal and valence estimated from EEG signals change the color, brightness and movement of the scene.",
+          },
+          {
+            ...qmsFigures.evaluation,
+            alt: "A laptop displaying the forest path beside an EEG headband and a phone.",
+            caption: "Fig. 6.1. Kim explored QMS on a monitor, using the keyboard to move along the path and look around the bench.",
+          },
+        ],
+      },
+    ],
   },
   {
     year: "2025",

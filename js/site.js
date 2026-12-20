@@ -177,9 +177,10 @@
   function projectText(desc, headingTag, heading) {
     if (!desc) return "";
     const sections = Array.isArray(desc) ? desc : [{ heading, text: desc }];
-    return sections.map(({ heading, text }) => {
+    return sections.map(({ heading, text, figures }) => {
       const title = heading ? `<${headingTag} class="proj__subhead">${E(heading)}</${headingTag}>` : "";
-      return title + text.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("");
+      const paragraphs = text.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("");
+      return title + paragraphs + paperFigures(figures);
     }).join("");
   }
 
@@ -199,18 +200,22 @@
     return `<dl class="meta">${rows.join("")}</dl>`;
   }
 
-  function projectBody(it, media, links, headingTag = "h2") {
-    const figures = it.figures?.length ? `<div class="paper-figures">
-      ${it.figures.map(({ src, width, height, alt, caption, credit }) => `
-        <figure style="--ratio: ${width / height}">
+  function paperFigures(figures) {
+    if (!figures?.length) return "";
+    return `<div class="paper-figures">
+      ${figures.map(({ src, width, height, alt, caption, credit }) => `
+        <figure style="--ratio: ${width / height}; --width: ${width}px">
           <a href="${E(src)}" target="_blank" rel="noopener" title="View full size">
             <img src="${E(src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="lazy" />
           </a>
           <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
         </figure>`).join("")}
-    </div>` : "";
+    </div>`;
+  }
+
+  function projectBody(it, media, links, headingTag = "h2") {
     return `<div class="proj__body">
-      <div class="proj__content">${media}${figures}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
+      <div class="proj__content">${media}${paperFigures(it.figures)}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
       ${projectMeta(it, links)}
     </div>`;
   }
