@@ -462,6 +462,7 @@ const honors = [
   { year: "2019", title: "Excellence Award, Sharing Economy Hackathon", work: "Hanjip Gachi", meta: "Team proposal for a housemate-matching service · Ewha University and Gangwon Center for Creative Economy and Innovation" },
 ];
 /* --- Grants (funded projects) ------------------------------- */
+const moireProcessFigure = { src: "assets/works/qms-moire-process-en.png", width: 1672, height: 941 };
 const projects = [
   {
     year: "2026",
@@ -494,8 +495,6 @@ const projects = [
       "assets/works/qms-moire-4.jpg",
       "assets/works/qms-moire-generation.jpg",
       "assets/works/qms-moire-nebula.jpg",
-      { src: "assets/works/qms-moire-process-en.png", label: "Moiré process diagram",
-        alt: "A photograph becomes colored particles through a Voronoi diagram. Valence and arousal estimated from text shape the lattice. The time between photographs determines the spacing, and the difference in emotion sets the angle between the two layers. Overlaying them produces a moiré pattern." },
     ],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
@@ -510,7 +509,17 @@ const projects = [
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization"],
     desc: [
       { heading: "From individual to collective memory", text: "Two people can experience the same event in the same place and remember different scenes, each colored by a different emotion. How do these individual recollections come together to form a collective memory?\n\nWhen two lattices overlap at a slight angle or with different spacing, a larger pattern emerges. Drawing on experiments with this moiré effect in two-dimensional materials at KAIST’s Department of Physics, Dana Kim and Yang-Geun Joo explored how to make the relationships between memories visible." },
-      { heading: "Patterns of memory and emotion", text: "The prototype represents each memory through a scene and the feelings it evokes. It breaks a photograph into colored particles and estimates the emotional tone of the accompanying written account. This estimate determines the shape of the lattice on which the particles are arranged.\n\nThe time between the two photographs sets the lattice spacing, while the difference in emotional tone sets the angle between the layers. When the layers overlap, a moiré pattern appears that neither contains on its own." },
+      {
+        heading: "Patterns of memory and emotion",
+        text: "The prototype represents each memory through a scene and the feelings it evokes. It breaks a photograph into colored particles and estimates the emotional tone of the accompanying written account. This estimate determines the shape of the lattice on which the particles are arranged.\n\nThe time between the two photographs sets the lattice spacing, while the difference in emotional tone sets the angle between the layers. When the layers overlap, a moiré pattern appears that neither contains on its own.",
+        figures: [
+          {
+            ...moireProcessFigure,
+            alt: "A photograph becomes colored particles through a Voronoi diagram. Valence and arousal estimated from text shape the lattice. The time between photographs determines the spacing, and the difference in emotion sets the angle between the two layers. Overlaying them produces a moiré pattern.",
+            caption: "The upper diagram shows how two people’s memories overlap to form a moiré pattern. The lower diagram shows how a single layer is made from one person’s photograph and written account.",
+          },
+        ],
+      },
       { heading: "Collective memory in virtual space", text: "The team then explored how several people’s memories could inhabit a single scene. Using camera positions and orientations from a scan of Seoul’s Gyeongui Line Forest Park, they combined images from different people through 3D Gaussian Splatting. They used the resulting composite views as layers to generate new moiré patterns.\n\nIn the related installation Quantum Memory Space (VR), visitors experienced overlapping scenes and emotions on a virtual walk through the park. The team tested the moiré visualization separately in the research prototype." },
     ],
   },
