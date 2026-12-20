@@ -136,6 +136,7 @@ img { max-width: 100%; }
 .proj__desc { max-width: 820px; font-size: 17px; line-height: 1.65; margin: 0; }
 .proj__content > :is(.viewer, .media) + * { margin-top: 32px; }
 .proj__desc + .proj__desc { margin-top: 16px; }
+.proj__text .paper-figures + .proj__desc { margin-top: 28px; }
 /* Leave room to land on the paper even on tall displays. */
 .proj__end.is-research { min-height: calc(100svh - 60px); }
 .proj__research { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line); }

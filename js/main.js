@@ -462,7 +462,12 @@ const honors = [
   { year: "2019", title: "Excellence Award, Sharing Economy Hackathon", work: "Hanjip Gachi", meta: "Team proposal for a housemate-matching service · Ewha University and Gangwon Center for Creative Economy and Innovation" },
 ];
 /* --- Grants (funded projects) ------------------------------- */
-const moireProcessFigure = { src: "assets/works/qms-moire-process-en.png", width: 1672, height: 941 };
+const moireFigures = {
+  process: { src: "assets/works/qms-moire-process-en.png", width: 1672, height: 941 },
+  input: { src: "assets/works/qms-moire-input.jpg", width: 2048, height: 1302 },
+  particles: { src: "assets/works/qms-moire-generation.jpg?v=2048", width: 2048, height: 1288 },
+  overlay: { src: "assets/works/qms-moire-overlay.jpg", width: 2048, height: 1287 },
+};
 const projects = [
   {
     year: "2026",
@@ -493,7 +498,6 @@ const projects = [
     image: "assets/works/qms-moire-5.jpg",
     images: [
       "assets/works/qms-moire-4.jpg",
-      "assets/works/qms-moire-generation.jpg?v=2048",
       "assets/works/qms-moire-nebula.jpg?v=2048",
     ],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
@@ -508,15 +512,40 @@ const projects = [
     ],
     keywords: ["Moiré Pattern", "Quantum Art", "Memory Space", "Memory Visualization"],
     desc: [
-      { heading: "From individual to collective memory", text: "Two people can experience the same event in the same place and remember different scenes, each colored by a different emotion. How do these individual recollections come together to form a collective memory?\n\nWhen two lattices overlap at a slight angle or with different spacing, a larger pattern emerges. Drawing on experiments with this moiré effect in two-dimensional materials at KAIST’s Department of Physics, Dana Kim and Yang-Geun Joo explored how to make the relationships between memories visible." },
       {
-        heading: "Patterns of memory and emotion",
-        text: "The prototype represents each memory through a scene and the feelings it evokes. It breaks a photograph into colored particles and estimates the emotional tone of the accompanying written account. This estimate determines the shape of the lattice on which the particles are arranged.\n\nThe time between the two photographs sets the lattice spacing, while the difference in emotional tone sets the angle between the layers. When the layers overlap, a moiré pattern appears that neither contains on its own.",
+        heading: "From individual to collective memory",
+        text: "Two people can experience the same event in the same place and remember different scenes, each colored by a different emotion. How do these individual recollections come together to form a collective memory?\n\nWhen two lattices overlap at a slight angle or with different spacing, a larger pattern emerges. Drawing on experiments with this moiré effect in two-dimensional materials at KAIST’s Department of Physics, Dana Kim and Yang-Geun Joo explored how to make the relationships between memories visible.",
         figures: [
           {
-            ...moireProcessFigure,
+            ...moireFigures.process,
             alt: "A photograph becomes colored particles through a Voronoi diagram. Valence and arousal estimated from text shape the lattice. The time between photographs determines the spacing, and the difference in emotion sets the angle between the two layers. Overlaying them produces a moiré pattern.",
             caption: "The upper diagram shows how two people’s memories overlap to form a moiré pattern. The lower diagram shows how a single layer is made from one person’s photograph and written account.",
+          },
+        ],
+      },
+      {
+        heading: "Patterns of memory and emotion",
+        text: "The prototype represents each memory through a scene and the feelings it evokes. It breaks a photograph into colored particles and estimates the emotional tone of the accompanying written account. This estimate determines the shape of the lattice on which the particles are arranged.",
+        figures: [
+          {
+            ...moireFigures.input,
+            alt: "Two entries show a wooded path and two shadows on a brick walkway, each with a timestamp and a written account.",
+            caption: "For each memory, the prototype estimates valence (V) and arousal (A) from the text below the photograph.",
+          },
+        ],
+      },
+      {
+        text: "The time between the two photographs sets the lattice spacing, while the difference in emotional tone sets the angle between the layers. When the layers overlap, a moiré pattern appears that neither contains on its own.",
+        figures: [
+          {
+            ...moireFigures.particles,
+            alt: "Colored points sit inside irregular Voronoi cells. Only layer A is visible.",
+            caption: "A Voronoi diagram divides the first photograph into regions. Each dot carries the color of one region.",
+          },
+          {
+            ...moireFigures.overlay,
+            alt: "Two sets of colored points form overlapping square grids, one slightly rotated relative to the other.",
+            caption: "A slight rotation of one square grid relative to the other (−0.033 radians) produces a moiré pattern.",
           },
         ],
       },
