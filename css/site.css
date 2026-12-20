@@ -81,8 +81,15 @@ img { max-width: 100%; }
 .tile__where { display: block; margin-top: 2px; font-size: 13px; color: var(--ink-2); }
 .tile:hover .tile__cap { color: var(--green); }
 .textlist { max-width: 760px; }
+.textlist--research { max-width: 1020px; }
 .entry { display: block; padding: 20px 0; border-top: 1px solid var(--line); }
 .entry:last-child { border-bottom: 1px solid var(--line); }
+.entry--illustrated { --thumb: max(146px, 24%); position: relative; display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); column-gap: clamp(16px, 2vw, 28px); }
+.entry__thumb { grid-row: 1 / span 2; align-self: center; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 24%; outline: 1px solid rgb(31 35 33 / 10%); outline-offset: -1px; }
+.entry__heading { align-self: end; }
+/* Extend the title link to the thumbnail without adding a second tab stop. */
+.entry--illustrated .entry__title::before { content: ""; position: absolute; inset: 20px auto 20px 0; width: var(--thumb); }
+.entry--illustrated .entry__title:focus-visible::before { outline: 2px solid var(--green); outline-offset: 2px; }
 .entry__year { display: block; font-size: 13px; color: var(--dim); margin-bottom: 4px; }
 .entry__title { display: block; font-size: 17px; font-weight: 500; line-height: 1.4; }
 .entry__title:hover { color: var(--green); }
@@ -90,6 +97,13 @@ img { max-width: 100%; }
 .entry__authors strong, .cvitem__authors strong, .proj__authors strong, .meta strong { font-weight: 600; }
 .entry__line { display: block; font-size: 14px; color: var(--ink-2); margin-top: 4px; }
 .entry__line em { font-style: normal; }
+@media (max-width: 560px) {
+  .entry--illustrated { --thumb: 32%; column-gap: 14px; }
+  .entry__thumb { grid-row: 1; }
+  .entry__heading { align-self: center; }
+  .entry--illustrated .entry__details { grid-column: 1 / -1; position: relative; margin-top: 6px; }
+  .entry--illustrated .entry__title { font-size: 15px; }
+}
 
 /* project page */
 .proj { max-width: 1400px; }

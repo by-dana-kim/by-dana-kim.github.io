@@ -60,7 +60,7 @@
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
       items.push({ id: "paper-" + slug(q.title), workId: q.workId, group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
-        image: q.image, figures: q.figures, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
+        image: q.image, thumbnail: q.thumbnail, figures: q.figures, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
       const it = { id: "project-" + slug(p.title), group: "grants", year: p.year, title: p.title, line: p.tag || "Project", venue: p.meta || "", where: p.where || p.year,
@@ -153,16 +153,24 @@
           </a>`).join("");
         root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (!it) return; if (it.homeFocus) img.style.objectPosition = it.homeFocus; stillInto(img, it); });
       } else {
-        root.className = "textlist";
-        root.innerHTML = items.map((it) => `
-          <div class="entry">
-            <span class="entry__year">${E(it.year)}</span>
-            <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>
-            ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
-            <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
-                         : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
-            ${pills(it.links)}
-          </div>`).join("");
+        root.className = group === "research" ? "textlist textlist--research" : "textlist";
+        root.innerHTML = items.map((it) => {
+          const thumb = group === "research" && (it.thumbnail || it.image);
+          return `
+            <div class="entry${thumb ? " entry--illustrated" : ""}">
+              ${thumb ? `<img class="entry__thumb" src="${E(thumb)}" alt="" loading="lazy" />` : ""}
+              <div class="entry__heading">
+                <span class="entry__year">${E(it.year)}</span>
+                <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>
+              </div>
+              <div class="entry__details">
+                ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
+                <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
+                             : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
+                ${pills(it.links)}
+              </div>
+            </div>`;
+        }).join("");
       }
     };
     const fromHash = () => {

@@ -16,6 +16,7 @@
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
                    abstract (text or [{heading, text, figures}]), details, link (main record) or links [{label, url}], image,
+                   thumbnail (Research list only, defaults to image),
                    workId (optional work slug to show the paper under its artwork),
                    figures [{src, width, height, alt, caption, credit, full (optional original)}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
@@ -338,6 +339,7 @@ const publications = [
     venue: "Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
+    thumbnail: qmsFigures.evaluation.src,
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
     abstract: [
       {
@@ -379,6 +381,7 @@ const publications = [
   {
     year: "2025",
     title: "Voice of NObody: AI Voice and the Performativity of Absence in Documentary Theatre",
+    thumbnail: "assets/works/voice-of-nobody-tapra.jpg",
     authors: "Dana Kim*, Jinkyung Her*, Jinjoon Lee†",
     venue: "TaPRA 2025 Annual Conference, University of Warwick, Coventry, UK",
     desc: "TaPRA 2025 (Theatre and Performance Research Association), University of Warwick, 27–29 Aug 2025",
@@ -394,6 +397,7 @@ const publications = [
   {
     year: "2025",
     workId: "mourning-dew",
+    thumbnail: "assets/works/mourning-dew-fig-3.png",
     title: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak",
     figures: [
       {

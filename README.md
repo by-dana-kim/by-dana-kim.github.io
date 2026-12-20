@@ -46,6 +46,7 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
   - `details`에 `[{ label, text }]` 형식으로 전시명·장소·기간 등을 넣으면 상세 페이지 오른쪽에 표시됩니다. 상영 이력처럼 한 항목에 여러 줄이 필요하면 `text`에 문자열 배열을 넣습니다.
   - 관련 논문은 `{ label, text, paper, after }`로 넣으면 `paper`(논문 제목)가 Research 항목으로 연결됩니다.
 - **논문·발표**(`publications`): `authors`(본인 이름은 자동 굵게), `venue`, `tag`, `link`(PDF/도서관 기록), `abstract`
+  - Research 목록에만 사용할 이미지 경로는 `thumbnail`에 넣습니다. 이 값이 없으면 `image`를 사용하고, 둘 다 없으면 글만 표시합니다.
 - **지원사업**(`projects`): `meta`(CV용 짧은 크레딧), `credit`(페이지용 전체 크레딧), `images`, `keywords`
 - **전시**(`exhibitions`), **수상·선정**(`awards`), **활동**(`activities`), **학력**(`education`), **경력**(`experience`)
 - **연구 주제**: `researchThemes`, `researchMedia`
