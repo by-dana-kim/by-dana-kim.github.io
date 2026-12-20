@@ -493,8 +493,8 @@ const projects = [
     image: "assets/works/qms-moire-5.jpg",
     images: [
       "assets/works/qms-moire-4.jpg",
-      "assets/works/qms-moire-generation.jpg",
-      "assets/works/qms-moire-nebula.jpg",
+      "assets/works/qms-moire-generation.jpg?v=2048",
+      "assets/works/qms-moire-nebula.jpg?v=2048",
     ],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
