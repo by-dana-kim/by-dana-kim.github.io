@@ -1,9 +1,6 @@
 /* Site script - sidebar layout. Data comes from js/main.js (works, publications, projects, ...). */
 (function () {
   const E = typeof esc === "function" ? esc : (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const { t, ko } = preview;
-  // Translate display text only. Keep English titles for slugs and links.
-  const L = (text) => E(t(text));
   const YT = (id, q) => `https://img.youtube.com/vi/${id}/${q}.jpg`;
   const ALLOW = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
 
@@ -37,13 +34,13 @@
   }
   // outside links open in a new tab; links to pages on this site stay in the same tab
   const pills = (links) => links && links.length
-    ? `<span class="pills">${links.map((l) => `<a class="pill" href="${E(l.url)}"${/^https?:/i.test(l.url || "") ? ' target="_blank" rel="noopener"' : ""}>${L(linkLabel(l))}</a>`).join("")}</span>` : "";
+    ? `<span class="pills">${links.map((l) => `<a class="pill" href="${E(l.url)}"${/^https?:/i.test(l.url || "") ? ' target="_blank" rel="noopener"' : ""}>${E(linkLabel(l))}</a>`).join("")}</span>` : "";
   const authors = (html) => (typeof boldAuthor === "function" ? boldAuthor(html) : html);
   // legend under an author line: * equal contribution, † corresponding author
-  const authorNote = (a) => { const n = [a.includes("*") && t("* Equal contribution"), a.includes("†") && t("† Corresponding author")].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
+  const authorNote = (a) => { const n = [a.includes("*") && "* Equal contribution", a.includes("†") && "† Corresponding author"].filter(Boolean); return n.length ? `<span class="dagger">${n.join(" · ")}</span>` : ""; };
   // line for papers and talks: type first, then the venue in italics (type skipped if the venue already names it);
   // the year already sits in its own column, so it is not repeated here
-  const pubLine = (venue, year, type) => `${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? L(type) + " · " : ""}<em>${L(venue)}</em>`;
+  const pubLine = (venue, year, type) => `${type && !String(venue).toLowerCase().includes(String(type).toLowerCase()) ? E(type) + " · " : ""}<em>${E(venue)}</em>`;
 
   // upcoming: true, or "YYYY-MM-DD" (counts as upcoming through that day)
   const isUpcoming = (u) => u === true || (typeof u === "string" && new Date(u + "T23:59:59") >= new Date());
@@ -92,7 +89,7 @@
     if (!slides.length) return;
     const imgs = slides.map((sl) => {
       const img = document.createElement("img");
-      img.alt = t(sl.title); img.decoding = "async";
+      img.alt = sl.title; img.decoding = "async";
       if (sl.it.homeFocus) img.style.objectPosition = sl.it.homeFocus; // which part of a cropped still stays in view
       frame.appendChild(img);
       stillInto(img, sl.it, () => drop(sl));
@@ -104,8 +101,8 @@
       k = (k + live.length) % live.length;
       const sl = live[k];
       imgs.forEach((im, n) => im.classList.toggle("is-on", slides[n] === sl));
-      cap.href = sl.href + (ko ? "&lang=ko" : "");
-      cap.innerHTML = `<b>${L(sl.title)}</b>${sl.year ? " · " + E(sl.year) : ""}`;
+      cap.href = sl.href;
+      cap.innerHTML = `<b>${E(sl.title)}</b>${sl.year ? " · " + E(sl.year) : ""}`;
       count.textContent = live.length > 1 ? `${k + 1} / ${live.length}` : "";
     };
     const drop = (sl) => { const n = live.indexOf(sl); if (n < 0) return; live.splice(n, 1); if (n < k) k--; render(); };
@@ -139,22 +136,22 @@
       const items = all.filter((i) => i.group === group);
       if (group === "projects") {
         root.className = "grid";
-        const up = (it) => it.upcoming ? '<span class="tag">' + L("Upcoming") + '</span>' : "";
+        const up = (it) => it.upcoming ? '<span class="tag">Upcoming</span>' : "";
         // a soft, blurred field for upcoming works that have no image yet; hue varies per title
         const hue = (t) => [...t].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 360, 7);
         root.innerHTML = items.map((it) => (it.image || it.embed) && !it.gridBlur ? `
           <a class="tile" href="project.html?id=${it.id}">
             <span class="tile__pic"><img alt="" loading="lazy" data-id="${it.id}" />${up(it)}</span>
-            <span class="tile__cap">${L(it.title)}</span><span class="tile__where">${L(it.where)}</span>
+            <span class="tile__cap">${E(it.title)}</span><span class="tile__where">${E(it.where)}</span>
           </a>` : it.upcoming ? `
           <a class="tile tile--soon" href="project.html?id=${it.id}">
             <span class="tile__pic tile__pic--soft" style="--h:${hue(it.title)}"><i></i>${up(it)}</span>
-            <span class="tile__cap">${L(it.title)}</span><span class="tile__where">${L(it.where)}</span>
+            <span class="tile__cap">${E(it.title)}</span><span class="tile__where">${E(it.where)}</span>
           </a>` : `
           <a class="tile tile--text" href="project.html?id=${it.id}">
-            <span class="tile__cap">${L(it.title)}<span>${E(it.year)}</span></span>
-            <span class="tile__line">${L(it.line)}${it.venue ? " · " + L(it.venue) : ""}</span>
-            <span class="tile__note">${L("Images coming soon")}</span>
+            <span class="tile__cap">${E(it.title)}<span>${E(it.year)}</span></span>
+            <span class="tile__line">${E(it.line)}${it.venue ? " · " + E(it.venue) : ""}</span>
+            <span class="tile__note">Images coming soon</span>
           </a>`).join("");
         root.querySelectorAll("img[data-id]").forEach((img) => { const it = items.find((x) => x.id === img.dataset.id); if (!it) return; if (it.homeFocus) img.style.objectPosition = it.homeFocus; stillInto(img, it); });
       } else {
@@ -162,10 +159,10 @@
         root.innerHTML = items.map((it) => `
           <div class="entry">
             <span class="entry__year">${E(it.year)}</span>
-            <a class="entry__title" href="${itemHref(it)}">${L(it.title)}</a>
-            ${it.authors ? `<span class="entry__authors">${authors(L(it.authors))}</span>
+            <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>
+            ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
             <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
-                         : `<span class="entry__line">${L(it.line)}${it.venue ? " · " + authors(L(it.venue)) : ""}</span>`}
+                         : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
             ${pills(it.links)}
           </div>`).join("");
       }
@@ -180,11 +177,9 @@
     fromHash();
   }
 
-  function projectText(it, headingTag) {
-    const desc = ko ? koDescriptions[it.title] ?? it.desc : it.desc;
+  function projectText(desc, headingTag, heading) {
     if (!desc) return "";
-    const sections = Array.isArray(desc) ? desc
-      : [{ heading: it.group === "research" ? t("Abstract") : "", text: desc }];
+    const sections = Array.isArray(desc) ? desc : [{ heading, text: desc }];
     return sections.map(({ heading, text }) => {
       const title = heading ? `<${headingTag} class="proj__subhead">${E(heading)}</${headingTag}>` : "";
       return title + text.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("");
@@ -192,24 +187,24 @@
   }
 
   function projectMeta(it, links) {
-    const row = (label, ...values) => `<div><dt>${L(label)}</dt>${values.map((v) => `<dd>${v}</dd>`).join("")}</div>`;
+    const row = (label, ...values) => `<div><dt>${E(label)}</dt>${values.map((v) => `<dd>${v}</dd>`).join("")}</div>`;
     const rows = [];
-    if (it.line) rows.push(row(it.group === "projects" ? "Medium" : "Type", L(it.line)));
-    if (it.authors) rows.push(row("Authors", authors(L(it.authors)) + authorNote(it.authors)));
-    if (it.credit || it.venue) rows.push(row(it.group === "grants" ? "Supported by" : "Venue", L(it.credit || it.venue)));
+    if (it.line) rows.push(row(it.group === "projects" ? "Medium" : "Type", E(it.line)));
+    if (it.authors) rows.push(row("Authors", authors(E(it.authors)) + authorNote(it.authors)));
+    if (it.credit || it.venue) rows.push(row(it.group === "grants" ? "Supported by" : "Venue", E(it.credit || it.venue)));
     for (const { label, text, paper, after } of it.details || []) {
-      const values = [].concat(text).map(L);
-      if (paper) values[0] += ` <a href="project.html?id=paper-${slug(paper)}">${L(paper)}</a>${after ? " " + L(after) : ""}`;
+      const values = [].concat(text).map(E);
+      if (paper) values[0] += ` <a href="project.html?id=paper-${slug(paper)}">${E(paper)}</a>${after ? " " + E(after) : ""}`;
       rows.push(row(label, ...values));
     }
-    if (it.keywords?.length) rows.push(row("Keywords", it.keywords.map(L).join(" · ")));
+    if (it.keywords?.length) rows.push(row("Keywords", it.keywords.map(E).join(" · ")));
     if (links.length) rows.push(row("Links", pills(links)));
     return `<dl class="meta">${rows.join("")}</dl>`;
   }
 
   function projectBody(it, media, links, headingTag = "h2") {
     return `<div class="proj__body">
-      <div class="proj__content">${media}${projectText(it, headingTag)}</div>
+      <div class="proj__content">${media}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
       ${projectMeta(it, links)}
     </div>`;
   }
@@ -217,10 +212,10 @@
   function researchSection(paper) {
     return `<section class="proj__research" id="research" aria-labelledby="paper-title">
       <div class="proj__research-head">
-        <span class="proj__label">${L("Research")} · ${E(paper.year)}</span>
-        <a href="#top">${L("View artwork ↑")}</a>
+        <span class="proj__label">Research · ${E(paper.year)}</span>
+        <a href="#top">View artwork ↑</a>
       </div>
-      <h2 class="proj__title" id="paper-title">${L(paper.title)}</h2>
+      <h2 class="proj__title" id="paper-title">${E(paper.title)}</h2>
       ${projectBody(paper, "", paper.links, "h3")}
     </section>`;
   }
@@ -248,7 +243,7 @@
     const it = artwork || requested || all[0];
     if (!it) return;
     const paper = all.find((i) => i.workId === it.id);
-    document.title = t(it.title) + " - " + t("Dana Kim");
+    document.title = `${it.title} - Dana Kim`;
     // slides: the video first (if any), then the main image and the gallery images
     const slides = [];
     if (it.embed) slides.push({ kind: "video", id: it.embed });
@@ -256,7 +251,7 @@
       const { src, label, alt } = typeof image === "string" ? { src: image } : image;
       if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src, label, alt });
     });
-    const videoFrame = (id) => `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0" title="${L(it.title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
+    const videoFrame = (id) => `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0" title="${E(it.title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
     let media = "";
     if (slides.length > 1) {
       media = `<div class="viewer" id="viewer">
@@ -264,37 +259,46 @@
             ${slides.map((s, n) => s.kind === "video"
               ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id) : ""}</div>`
               : `<div class="viewer__slide${n === 0 ? " is-on" : ""}${s.label ? " viewer__slide--figure" : ""}">
-                  <a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="${ko ? "원본 열기" : "Open full size"}">
-                    <img src="${E(s.src)}" alt="${L(s.alt || it.title)}" loading="${n === 0 ? "eager" : "lazy"}" />
-                    ${s.label ? '<span class="viewer__caption">' + L("View full size") + '</span>' : ""}
+                  <a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size">
+                    <img src="${E(s.src)}" alt="${E(s.alt || it.title)}" loading="${n === 0 ? "eager" : "lazy"}" />
+                    ${s.label ? '<span class="viewer__caption">View full size</span>' : ""}
                   </a>
                 </div>`).join("")}
-            <button class="viewer__btn viewer__btn--prev" type="button" aria-label="${L("Previous image")}">←</button>
-            <button class="viewer__btn viewer__btn--next" type="button" aria-label="${L("Next image")}">→</button>
+            <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Previous image">←</button>
+            <button class="viewer__btn viewer__btn--next" type="button" aria-label="Next image">→</button>
           </div>
           <div class="thumbs" role="tablist">
-            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? L("Video") : L(s.label || t("Image") + " " + (n + 1))}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
+            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? "Video" : E(s.label || "Image " + (n + 1))}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
           </div>
         </div>`;
     } else if (it.embed) {
       media = `<div class="media">${videoFrame(it.embed)}</div>`;
     } else if (it.image) {
-      media = `<figure class="media media--image"><img src="${E(it.image)}" alt="${L(it.title)}" onload="if (this.naturalHeight > this.naturalWidth) this.parentNode.classList.add('media--tall')" /></figure>`;
+      media = `<figure class="media media--image"><img src="${E(it.image)}" alt="${E(it.title)}" onload="if (this.naturalHeight > this.naturalWidth) this.parentNode.classList.add('media--tall')" /></figure>`;
     } else if (it.demo) {
-      media = `<div class="media media--demo"><iframe src="${E(it.demo)}" title="${L(it.title)} - interactive demo" allowfullscreen loading="lazy"></iframe></div>`;
+      media = `<div class="media media--demo"><iframe src="${E(it.demo)}" title="${E(it.title)} - interactive demo" allowfullscreen loading="lazy"></iframe></div>`;
     }
     const links = paper ? [...it.links, { label: "Paper", url: "#research" }] : it.links;
     root.innerHTML = `
-      <header class="proj__head"><h1 class="proj__title">${L(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">' + L("Upcoming") + '</span>' : ""}</header>
+      <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
       ${projectBody(it, media, links)}
       <div class="proj__end">
         ${paper ? researchSection(paper) : ""}
-        <nav class="proj__nav" aria-label="${L("More")}"></nav>
+        <nav class="proj__nav" aria-label="More"></nav>
       </div>`;
     initViewer(root.querySelector("#viewer"));
+
     const route = "project.html?id=" + it.id;
-    preview.feedback(root.querySelector(".proj__body"), it.title, route);
-    if (paper) preview.feedback(root.querySelector("#research .proj__body"), paper.title, route + "#research");
+    function review(body, item, isPaper) {
+      const desc = typeof koDescriptions !== "undefined" && koDescriptions[item.title];
+      if (desc) {
+        const text = projectText(desc, isPaper ? "h3" : "h2", item.group === "research" ? "초록" : "");
+        preview.languageSwitch(body.querySelector(".proj__text"), text);
+      }
+      preview.feedback(body, item.title, route + (isPaper ? "#research" : ""));
+    }
+    review(root.querySelector(".proj__body"), it, false);
+    if (paper) review(root.querySelector("#research .proj__body"), paper, true);
 
     function updateSection() {
       const current = paper && location.hash === "#research" ? paper : it;
@@ -303,9 +307,9 @@
       const prev = siblings[k - 1], next = siblings[k + 1];
       root.querySelector(".proj__end").classList.toggle("is-research", current === paper);
       root.querySelector(".proj__nav").innerHTML = `
-        <span>${prev ? `<a href="${itemHref(prev)}">← ${L(prev.title)}</a>` : ""}</span>
-        <a href="work.html#${current.group}">${L("All " + GROUPS[current.group].toLowerCase())}</a>
-        <span>${next ? `<a href="${itemHref(next)}">${L(next.title)} →</a>` : ""}</span>`;
+        <span>${prev ? `<a href="${itemHref(prev)}">← ${E(prev.title)}</a>` : ""}</span>
+        <a href="work.html#${current.group}">All ${GROUPS[current.group].toLowerCase()}</a>
+        <span>${next ? `<a href="${itemHref(next)}">${E(next.title)} →</a>` : ""}</span>`;
       if (current === paper) root.querySelector("#research").scrollIntoView();
     }
     updateSection();
@@ -324,7 +328,7 @@
         const on = i === k;
         s.classList.toggle("is-on", on);
         if (on && s.dataset.video && !s.querySelector("iframe")) {
-          s.innerHTML = `<iframe src="https://www.youtube.com/embed/${s.dataset.video}?rel=0" title="${L("Video")}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
+          s.innerHTML = `<iframe src="https://www.youtube.com/embed/${s.dataset.video}?rel=0" title="Video" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
         }
         if (!on && s.dataset.video && s.querySelector("iframe")) s.innerHTML = ""; // stop playback when leaving the video
       });
@@ -342,62 +346,62 @@
 
   /* about: research-area line */
   function initAbout() {
-    const themes = document.getElementById("areaThemes"), media = document.getElementById("areaMedia");
-    if (themes && typeof researchThemes !== "undefined") themes.textContent = researchThemes.map(t).join(" · ");
-    if (media && typeof researchMedia !== "undefined") media.textContent = researchMedia.map(t).join(" · ");
+    const t = document.getElementById("areaThemes"), m = document.getElementById("areaMedia");
+    if (t && typeof researchThemes !== "undefined") t.textContent = researchThemes.join(" · ");
+    if (m && typeof researchMedia !== "undefined") m.textContent = researchMedia.join(" · ");
   }
 
   /* cv: label column + year/text rows */
   function initCV() {
     const root = document.getElementById("cvRoot");
     if (!root) return;
-    const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${L(year)}</span><span class="cvitem__text"><span class="cvitem__title">${text}</span>${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
-    const row = (label, items) => items.length ? `<section class="cvrow"><h2 class="cvrow__label">${L(label)}</h2><div>${items.join("")}</div></section>` : "";
+    const item = (year, text, sub) => `<div class="cvitem"><span class="cvitem__year">${E(year)}</span><span class="cvitem__text"><span class="cvitem__title">${text}</span>${sub ? `<span class="cvitem__sub">${sub}</span>` : ""}</span></div>`;
+    const row = (label, items) => items.length ? `<section class="cvrow"><h2 class="cvrow__label">${label}</h2><div>${items.join("")}</div></section>` : "";
     // top-level consts in ../js/main.js are not window properties, so name them directly
-    const line = (s) => s ? `<span class="cvitem__line">${L(s)}</span>` : "";
-    const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, L(e.title), L(e.venue) + line(e.note)));
+    const line = (s) => s ? `<span class="cvitem__line">${E(s)}</span>` : "";
+    const edu = (typeof education !== "undefined" ? education : []).map((e) => item(e.year, E(e.title), E(e.venue) + line(e.note)));
     const exp = (typeof experience !== "undefined" ? experience : []).map((e) => e.company
-      ? item(e.year, L(e.company) + (e.about ? `<span class="cvitem__about"> · ${L(e.about)}</span>` : ""), [e.role, e.meta, e.dates].filter(Boolean).map(L).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${L(d.h)}</span>` : `<span class="cvitem__desc">${L(d)}</span>`).join(""))
-      : item(e.year, L(e.title), L(e.venue)));
+      ? item(e.year, E(e.company) + (e.about ? `<span class="cvitem__about"> · ${E(e.about)}</span>` : ""), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
+      : item(e.year, E(e.title), E(e.venue)));
     // research lines read "type · venue", like the other rows (type first)
-    const pubs = (typeof publications !== "undefined" ? publications : []).map((q) => item(q.year, `<a href="${itemHref(q)}">${L(q.title)}</a>`,
-      (q.authors ? `<span class="cvitem__authors">${authors(L(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
+    const pubs = (typeof publications !== "undefined" ? publications : []).map((q) => item(q.year, `<a href="${itemHref(q)}">${E(q.title)}</a>`,
+      (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
     const resProjects = (typeof projects !== "undefined" ? projects : []).filter((p) => p.research).map((p) => ({ year: p.year,
-      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${L(p.title)}</a>`, `<span class="cvitem__authors">${authors(L(p.research.authors))}</span>${[p.research.type, p.research.venue].filter(Boolean).map(L).join(" · ")}`) }));
+      html: item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, `<span class="cvitem__authors">${authors(E(p.research.authors))}</span>${[p.research.type, p.research.venue].filter(Boolean).map(E).join(" · ")}`) }));
     const research = [...(typeof publications !== "undefined" ? publications : []).map((q, i) => ({ year: q.year, html: pubs[i] })), ...resProjects]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     const funded = (typeof projects !== "undefined" ? projects : []).map((p) => p.grant
-      ? item(p.year, L(p.grant.title), `${L(p.grant.role)} · ${ko ? "" : "for "}<a href="project.html?id=project-${slug(p.title)}"><em>${L(p.title)}</em></a>`)
-      : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${L(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(L).join(" · ")
-        + (p.for ? ` · ${ko ? "" : "for "}<a href="project.html?id=${slug(p.for.work)}"><em>${L(p.for.work)}</em></a>${p.for.note ? ` (${L(p.for.note)})` : ""}` : "")));
-    const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${L(a.title)}</a>` : L(a.title), L(a.desc || "") + line(a.note)));
-    const clubRows = (typeof clubs !== "undefined" ? clubs : []).map((c) => item(c.year, E(c.title), [c.role, c.meta, c.dates].filter(Boolean).map(L).join(" · ") + [].concat(c.desc || []).map((d) => `<span class="cvitem__desc">${L(d)}</span>`).join("")));
+      ? item(p.year, E(p.grant.title), `${E(p.grant.role)} · for <a href="project.html?id=project-${slug(p.title)}"><em>${E(p.title)}</em></a>`)
+      : item(p.year, `<a href="project.html?id=project-${slug(p.title)}">${E(p.title)}</a>`, [p.role, p.meta].filter(Boolean).map(E).join(" · ")
+        + (p.for ? ` · for <a href="project.html?id=${slug(p.for.work)}"><em>${E(p.for.work)}</em></a>${p.for.note ? ` (${E(p.for.note)})` : ""}` : "")));
+    const acts = (typeof activities !== "undefined" ? activities : []).map((a) => item(a.year, a.link ? `<a href="${E(a.link)}" target="_blank" rel="noopener">${E(a.title)}</a>` : E(a.title), E(a.desc || "") + line(a.note)));
+    const clubRows = (typeof clubs !== "undefined" ? clubs : []).map((c) => item(c.year, E(c.title), [c.role, c.meta, c.dates].filter(Boolean).map(E).join(" · ") + [].concat(c.desc || []).map((d) => `<span class="cvitem__desc">${E(d)}</span>`).join("")));
     // honors sit with grants, newest first
-    const honorRows = (typeof honors !== "undefined" ? honors : []).map((h) => ({ year: h.year, html: item(h.year, L(h.title), [h.work && `<em>${L(h.work)}</em>`, h.meta && L(h.meta)].filter(Boolean).join(" · ")) }));
+    const honorRows = (typeof honors !== "undefined" ? honors : []).map((h) => ({ year: h.year, html: item(h.year, E(h.title), [h.work && `<em>${E(h.work)}</em>`, h.meta && E(h.meta)].filter(Boolean).join(" · ")) }));
     // `work` names the work shown; its title links to the work's page (only for works on the site)
     const onSite = new Set(catalog().filter((i) => i.group === "projects").map((i) => i.id));
     const linkWork = (x) => [].concat(x.work || []).filter((w) => onSite.has(slug(w)))
-      .reduce((html, w) => html.split(L(w)).join(`<a href="project.html?id=${slug(w)}">${L(w)}</a>`), L(x.meta || ""));
+      .reduce((html, w) => html.split(E(w)).join(`<a href="project.html?id=${slug(w)}">${E(w)}</a>`), E(x.meta || ""));
     const shows = (typeof exhibitions !== "undefined" ? exhibitions : []).map((x) => item(x.year,
-      `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${L(x.title)}</a>` : L(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">' + L("Upcoming") + '</span>' : ""}`,
-      [linkWork(x), L(x.venue || "")].filter(Boolean).join(" · ")));
-    const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, L(x.title), linkWork(x)));
+      `${x.link ? `<a href="${E(x.link)}"${/^https?:/.test(x.link) ? ' target="_blank" rel="noopener"' : ""}>${E(x.title)}</a>` : E(x.title)}${isUpcoming(x.upcoming) ? ' <span class="tag">Upcoming</span>' : ""}`,
+      [linkWork(x), E(x.venue || "")].filter(Boolean).join(" · ")));
+    const screens = (typeof screenings !== "undefined" ? screenings : []).map((x) => item(x.year, E(x.title), linkWork(x)));
     const areas = [];
-    if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.map(t).join(" · "))));
-    if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.map(t).join(" · "))));
-    const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.map(t).join(" · ") : k)));
+    if (typeof researchThemes !== "undefined") areas.push(item("Themes", E(researchThemes.join(" · "))));
+    if (typeof researchMedia !== "undefined") areas.push(item("Methods", E(researchMedia.join(" · "))));
+    const tools = (typeof skills !== "undefined" ? skills : []).map((k) => item(k.label || "", E(k.items ? k.items.join(" · ") : k)));
     // order: interests → study → research → shows and screenings → grants and honors → work history → service → clubs → skills
     // every small line reads "what · where"; study, work and service add a month range at the end, outputs show the year only
     // one key for the author marks used anywhere in the Research row
     const marks = [...(typeof publications !== "undefined" ? publications : []).map((q) => q.authors || ""), ...(typeof projects !== "undefined" ? projects : []).map((p) => (p.research && p.research.authors) || "")].join(" ");
-    const markKey = [marks.includes("*") && t("* Equal contribution"), marks.includes("†") && t("† Corresponding author")].filter(Boolean).join(" · ");
+    const markKey = [marks.includes("*") && "* Equal contribution", marks.includes("†") && "† Corresponding author"].filter(Boolean).join(" · ");
     if (research.length && markKey) research.push(`<p class="cvnote">${markKey}</p>`);
     const grantsHonors = [...(typeof projects !== "undefined" ? projects : []).map((p, i) => ({ year: p.year, html: funded[i] })), ...honorRows]
       .map((r, i) => ({ ...r, i })).sort((a, b) => (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0) || a.i - b.i).map((r) => r.html);
     root.innerHTML = row("Research Interests", areas) + row("Education", edu) + row("Research", research) + row("Exhibitions", shows) + row("Screenings", screens)
-      + row("Grants & Honors", grantsHonors) + row("Professional Experience", exp) + row("Academic Service", acts) + row("Student Club Leadership", clubRows) + row("Skills", tools);
+      + row("Grants &amp; Honors", grantsHonors) + row("Professional Experience", exp) + row("Academic Service", acts) + row("Student Club Leadership", clubRows) + row("Skills", tools);
   }
 
   /* contact: clicking the address copies it and says so; falls back to mailto if the clipboard is unavailable */
