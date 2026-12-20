@@ -336,8 +336,7 @@ const qmsFigures = {
   evaluation: { src: "assets/works/qms-thesis-fig-6-1.webp", width: 1440, height: 1173, full: "assets/works/qms-thesis-fig-6-1.jpg" },
 };
 const tapraFigures = {
-  readings: { src: "assets/works/voice-of-nobody-readings.svg", width: 820, height: 390 },
-  place: { src: "assets/works/voice-of-nobody-absent-place.jpg", width: 1920, height: 1080 },
+  synthesis: { src: "assets/works/voice-of-nobody-synthesis.png", width: 2000, height: 1060 },
   stage: { src: "assets/works/voice-of-nobody-stage.png", width: 2000, height: 1620 },
 };
 const publications = [
@@ -415,30 +414,22 @@ const publications = [
         text: "“Around four in the afternoon. The ice cream shop next to that huge crepe myrtle tree. This summer, we kept sharing vanilla ice cream together, surrounded by all those kids running around.”\n\nVoice of NObody draws on the diaries of people remembering someone who is no longer there. In Kim’s prototype, a younger voice reads the entry with sadness, an older voice with anger. Both speak as the same “I.”",
         figures: [
           {
-            ...tapraFigures.readings,
-            alt: "A diary entry and a voice sample guide the synthesis of two readings of “Around four in the afternoon.” One voice sounds young and sad, the other older and angry.",
-            caption: "Kim varied the age and emotion in the speech synthesis prompt while keeping the words of the diary unchanged.",
-            credit: "Adapted from TaPRA 2025, slides 16–17.",
+            ...tapraFigures.synthesis,
+            alt: "The model takes the text to be read, a voice recording and a written prompt for age and emotion. The example asks for a happy tone.",
+            caption: "A voice recording guides the timbre. The text prompt specifies age and emotion, with a happy tone shown here as an example.",
+            credit: "TaPRA 2025, slide 16.",
+          },
+          {
+            ...tapraFigures.stage,
+            alt: "Two speakers face separate pools of light. A third speaker between them plays ambient recordings.",
+            caption: "In the proposed staging, the voices alternate over the sound of August cicadas recorded in a place the two once shared.",
+            credit: "TaPRA 2025, slide 15.",
           },
         ],
       },
       {
         heading: "Three forms of absence",
         text: "The diary holds only fragments of that afternoon. No actor stands on stage to speak for the writer. The person the writer remembers is also absent.\n\nThe presentation revisits Brecht’s idea of distancing through the familiar yet strange sound of AI voices. How might the distance between the listener and the voice make all three absences felt in documentary theatre?",
-        figures: [
-          {
-            ...tapraFigures.place,
-            alt: "A path curves past trees and benches. The edges of the scene dissolve into scattered points.",
-            caption: "Absent Place. Field recordings bring the sounds of a place the two once shared into the theatre.",
-            credit: "TaPRA 2025, slide 14.",
-          },
-          {
-            ...tapraFigures.stage,
-            alt: "Two speakers face two pools of light. A third speaker between them plays ambient recordings.",
-            caption: "Proposed stage design. The lights fade in and out as the voices alternate. A third speaker plays a field recording of cicadas in August.",
-            credit: "TaPRA 2025, slide 15.",
-          },
-        ],
       },
     ],
     details: [
