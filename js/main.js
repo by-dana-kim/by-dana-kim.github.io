@@ -335,6 +335,7 @@ const qmsFigures = {
   modulation: { src: "assets/works/qms-thesis-fig-5-19.webp", width: 1440, height: 888, full: "assets/works/qms-thesis-fig-5-19.png" },
   evaluation: { src: "assets/works/qms-thesis-fig-6-1.webp", width: 1440, height: 1173, full: "assets/works/qms-thesis-fig-6-1.jpg" },
 };
+const tapraStage = { src: "assets/works/voice-of-nobody-stage.png", width: 2000, height: 1620 };
 const publications = [
   {
     year: "2026",
@@ -404,7 +405,24 @@ const publications = [
     desc: "TaPRA 2025 (Theatre and Performance Research Association), University of Warwick, 27–29 Aug 2025",
     tag: "Conference Presentation",
     link: "",
-    abstract: "The talk asks how documentary theatre can stage records whose subjects are absent, and proposes AI voice as a proxy without a body. Voices that sound human yet keep a trace of otherness create a familiar-strange distance, close to Brecht's alienation effect, that invites audiences to engage critically with documentary fact. The experimental piece Voice of NObody (2025) lets AI voices, rendered through a multi-speaker system, lead a performance built from the personal records of three real people, extending the proxy logic of Rimini Protokoll's Conference of the Absent (2021) into technological mediation.",
+    abstract: [
+      {
+        heading: "One diary, several voices",
+        text: "“Around four in the afternoon. The ice cream shop next to that huge crepe myrtle tree. This summer, we kept sharing vanilla ice cream together, surrounded by all those kids running around.”\n\nVoice of NObody draws on the diaries of people remembering someone who is no longer there. For the prototype, Kim varied the age and emotion specified in a speech synthesis prompt. A younger voice reads the entry with sadness, an older voice with anger. Both speak as the same “I.”",
+      },
+      {
+        heading: "Three forms of absence",
+        text: "The diary holds only fragments of that afternoon. No actor stands on stage to speak for the writer. The person the writer remembers is also absent.\n\nThe presentation revisits Brecht’s idea of distancing through the familiar yet strange sound of AI voices. How might the distance between the listener and the voice make all three absences felt in documentary theatre?",
+        figures: [
+          {
+            ...tapraStage,
+            alt: "Two speakers face two pools of light. A third speaker between them plays ambient recordings.",
+            caption: "In the proposed staging, the lights fade in and out as the voices alternate. A third speaker plays sounds recorded in places the two once shared. For this entry, we hear cicadas in August.",
+            credit: "TaPRA 2025, slide 15.",
+          },
+        ],
+      },
+    ],
     details: [
       { label: "Dates", text: "27–29 Aug 2025" },
       { label: "Panel", text: "Open Panels 2, Telling Times: Multiform Disruption and Documentary Practices" },
