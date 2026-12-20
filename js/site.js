@@ -107,20 +107,18 @@
     };
     const drop = (sl) => { const n = live.indexOf(sl); if (n < 0) return; live.splice(n, 1); if (n < k) k--; render(); };
     const step = (d) => { k += d; render(); pause(); };
-    const start = () => { stop(); if (!document.activeElement?.closest(".feedback") && !matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { k++; render(); }, 4200); };
+    const start = () => { stop(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { k++; render(); }, 4200); };
     const stop = () => { if (timer) clearInterval(timer); timer = 0; };
     let resume = 0;
     const pause = () => { stop(); clearTimeout(resume); resume = setTimeout(start, 12000); };
     document.getElementById("showPrev").addEventListener("click", () => step(-1));
     document.getElementById("showNext").addEventListener("click", () => step(1));
-    window.addEventListener("keydown", (e) => { if (e.target.closest("input, textarea")) return; if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+    window.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
     frame.addEventListener("mouseenter", stop); frame.addEventListener("mouseleave", start);
     let x0 = null;
     frame.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     frame.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    document.addEventListener("focusin", (e) => { if (e.target.closest(".feedback")) stop(); });
-    document.addEventListener("focusout", (e) => { if (e.target.closest(".feedback")) start(); });
     render(); start();
   }
 
@@ -171,7 +169,6 @@
       const g = location.hash.slice(1);
       const group = Object.hasOwn(GROUPS, g) ? g : "projects";
       render(group);
-      preview.feedback(root, GROUPS[group], "work.html#" + group);
     };
     window.addEventListener("hashchange", fromHash);
     fromHash();
@@ -289,16 +286,15 @@
     initViewer(root.querySelector("#viewer"));
 
     const route = "project.html?id=" + it.id;
-    function review(body, item, isPaper) {
+    function review(container, item, isPaper) {
+      if (typeof preview === "undefined") return;
       const desc = typeof koDescriptions !== "undefined" && koDescriptions[item.title];
-      if (desc) {
-        const text = projectText(desc, isPaper ? "h3" : "h2", item.group === "research" ? "초록" : "");
-        preview.languageSwitch(body.querySelector(".proj__text"), text);
-      }
-      preview.feedback(body, item.title, route + (isPaper ? "#research" : ""));
+      const text = projectText(desc, isPaper ? "h3" : "h2", item.group === "research" ? "초록" : "");
+      preview.languageSwitch(container, text);
+      preview.feedback(container, item.title, route + (isPaper ? "#research" : ""));
     }
-    review(root.querySelector(".proj__body"), it, false);
-    if (paper) review(root.querySelector("#research .proj__body"), paper, true);
+    review(root.querySelector(".proj__text"), it, false);
+    if (paper) review(root.querySelector("#research .proj__text"), paper, true);
 
     function updateSection() {
       const current = paper && location.hash === "#research" ? paper : it;
@@ -420,8 +416,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    preview.prepare();
     initShow(); initWork(); initProject(); initAbout(); initCV(); initCopyMail();
-    preview.finish();
+    if (typeof preview !== "undefined") preview.init();
   });
 })();

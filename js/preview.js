@@ -2,7 +2,6 @@
 const preview = (() => {
   const enabled = location.pathname.startsWith("/dev/");
   const issues = "https://github.com/by-dana-kim/by-dana-kim.github.io/issues";
-  const drafts = new Map();
 
   // Each switch owns just one body of text. Galleries and unfinished feedback stay in place.
   function languageSwitch(container, korean) {
@@ -37,10 +36,14 @@ const preview = (() => {
     });
   }
 
-  function prepare() {
+  function init() {
     if (!enabled) return;
     const vision = document.getElementById("koVision");
-    if (vision) languageSwitch(document.querySelector(".vision__text"), vision.innerHTML);
+    if (vision) {
+      languageSwitch(document.querySelector(".vision__text"), vision.innerHTML);
+      feedback(document.querySelector(".vision"), "Vision", "vision.html");
+    }
+    if (!document.querySelector(".feedback")) return;
     const tools = document.createElement("div");
     tools.className = "review-tools";
     tools.innerHTML = `
@@ -91,7 +94,6 @@ const preview = (() => {
         <button type="submit">Review on GitHub ↗</button>
         <button type="button">Copy</button>
       </div>`;
-    if (after.nextElementSibling?.classList.contains("feedback")) after.nextElementSibling.remove();
     after.after(form);
     const box = form.querySelector("textarea");
     const status = form.querySelector('[role="status"]');
@@ -108,14 +110,14 @@ const preview = (() => {
       status.textContent = "";
     }
     // A tab-local draft survives language switches. Only GitHub can confirm publication.
-    try { box.value = sessionStorage.getItem(key) || ""; } catch { box.value = drafts.get(key) || ""; }
+    try { box.value = sessionStorage.getItem(key) || ""; } catch { /* The form also works without storage. */ }
     refresh();
     box.addEventListener("input", () => {
       refresh();
       try {
         if (box.value) sessionStorage.setItem(key, box.value);
         else sessionStorage.removeItem(key);
-      } catch { drafts.set(key, box.value); }
+      } catch { /* Leave the current draft in the textarea. */ }
     });
     form.addEventListener("submit", (event) => {
       if (!box.value.trim()) return event.preventDefault();
@@ -137,14 +139,5 @@ const preview = (() => {
     });
   }
 
-  function finish() {
-    if (!enabled) return;
-    if (!document.querySelector(".feedback")) {
-      const route = location.pathname.split("/").pop() || "index.html";
-      const name = { "index.html": "Home", "vision.html": "Vision", "about.html": "About", "cv.html": "CV" }[route];
-      feedback(document.querySelector("main").lastElementChild, name, route);
-    }
-  }
-
-  return { languageSwitch, prepare, feedback, finish };
+  return { languageSwitch, feedback, init };
 })();
