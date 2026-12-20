@@ -25,13 +25,14 @@ img { max-width: 100%; }
 .side__nav a:hover { color: var(--ink); }
 .side__nav a[aria-current] { color: var(--green); font-weight: 500; }
 .side__nav a[aria-current]::before, .side__nav a:hover::before { transform: translateY(-50%) scaleX(1); }
-.side__contact { position: absolute; left: var(--pad); bottom: var(--pad); font-size: 12.5px; color: var(--dim); }
-.side__contact a { display: inline-flex; line-height: 1; }
-.side__contact a:hover { color: var(--green); }
-.side__contact { display: flex; align-items: center; gap: 12px; }
-.side__contact .icon { display: inline-flex; align-items: center; margin: 0; color: var(--ink-2); }
-.side__contact .icon svg { width: 16px; height: 16px; }
-.side__contact .icon svg { display: block; }
+
+/* The footer sits at the foot of the sidebar on wide screens. */
+.site-footer { position: fixed; left: var(--pad); bottom: var(--pad); display: flex; gap: 12px; color: var(--ink-2); }
+.site-footer .icon { display: inline-flex; align-items: center; justify-content: center; }
+.site-footer .icon:hover, .site-footer .icon:focus-visible { color: var(--green); }
+@media (min-width: 761px) and (max-height: 520px) {
+  .side { bottom: calc(var(--pad) + 32px); overflow-y: auto; }
+}
 
 /* ---- content ---- */
 .main { margin-left: var(--side); padding: calc(var(--pad) + 4px) var(--pad) 90px calc(var(--pad) * 1.2); min-height: 100vh; }
@@ -251,16 +252,19 @@ img { max-width: 100%; }
 .copy-mail.is-copied::after { opacity: 1; transform: translateX(-50%); }
 
 
-/* ---- small screens: sidebar becomes a header ---- */
+/* ---- small screens: header, content, then contact links ---- */
 @media (max-width: 760px) {
-  .side { position: static; width: auto; padding: 22px 20px 0; }
-  .side__name { margin-bottom: 16px; }
-  .side__nav { display: flex; gap: 20px; }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+  .side { position: static; width: auto; padding: 16px 20px 0; display: grid; grid-template-columns: 1fr auto; grid-template-rows: minmax(44px, auto) auto; align-items: center; row-gap: 8px; }
+  .side__name { margin: 0; justify-self: start; }
+  .side__nav { grid-column: 1 / -1; display: flex; gap: 20px; }
   .side__nav a { padding-left: 0; line-height: 1.8; }
   .side__nav a::before { top: auto; bottom: 0; width: 100%; height: 1.5px; transform: scaleX(0); }
   .side__nav a[aria-current]::before, .side__nav a:hover::before { transform: scaleX(1); }
-  .side__contact { position: static; margin-top: 12px; }
-  .main { margin-left: 0; padding: 26px 20px 60px; min-height: 0; }
+  .main { margin-left: 0; padding: 26px 20px 36px; min-height: 0; }
+  .site-footer { position: static; justify-content: center; gap: 6px; margin-top: auto; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .site-footer .icon { width: 44px; height: 44px; }
+  .site-footer .icon svg { width: 18px; height: 18px; }
   .grid { grid-template-columns: repeat(2, 1fr); gap: 22px 14px; }
   .proj__body, .about, .cvrow { grid-template-columns: 1fr; }
   .cvitem { grid-template-columns: 1fr; gap: 2px; }
@@ -336,20 +340,12 @@ img { max-width: 100%; }
 .feedback button[type="submit"] { background: var(--green); color: #fff; }
 .feedback button:hover:enabled { box-shadow: 0 0 0 3px var(--green-soft); }
 .feedback button:disabled { opacity: .5; cursor: default; }
-@media (min-width: 761px) and (max-height: 520px) {
-  .side:has(.review-tools) { overflow-y: auto; }
-  .side:has(.review-tools) .side__contact { position: static; margin-top: 24px; }
-}
 @media (max-width: 760px) {
-  .side:has(.review-tools) { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 8px; }
-  .side:has(.review-tools) .side__name { margin: 0; justify-self: start; }
-  .side:has(.review-tools) .side__nav { grid-area: 2 / 1 / 3 / -1; }
-  .side:has(.review-tools) .side__contact { grid-area: 3 / 1; margin: 0; }
-  .review-tools { display: contents; }
+  .review-tools { grid-area: 1 / 2; margin: 0; }
   .languages { margin-left: 12px; }
   .languages button { min-height: 44px; padding-inline: 12px; }
   .languages + .reading > .proj__subhead:first-child { min-height: 46px; }
-  .review-tools button { grid-area: 3 / 2; justify-self: end; padding-block: 9px; }
+  .review-tools button { min-height: 44px; }
   .feedback { margin-top: 32px; padding-top: 18px; }
   .feedback button { min-height: 44px; }
 }
