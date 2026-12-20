@@ -309,7 +309,10 @@ const works = [
     where: "DMZ Docs 2023",
     medium: "Documentary short, 12 min",
     embed: "2NYD9IhMjkU",
-    desc: "Just outside Dana Kim’s home in Seoul is a path she used to walk with her mother. Day after day, Kim returns to Gyeongui Line Forest Park with her camera. As she walks, moments they shared come back to her.\n\nOver these images of a path that so many people walk, we hear the voices of mother and daughter. Their conversations continue even after Kim’s mother falls ill.\n\nKim walks alone along the snow-covered path. We hear the birthday song she and her mother once sang together.",
+    desc: [
+      { heading: "Synopsis", text: "The path through Gyeongui Line Forest Park just outside my home holds layer upon layer of time spent with my mother. Day after day, I walk that path again, recalling those precious moments." },
+      { heading: "Review", text: "Where does true love, or mourning, begin? The Time of Walking in the Forest Path makes us realize that the answer lies in memory. The director makes a daily practice of filming the scenery along a path in the city. Over these views, seen through the director’s eyes, we hear her voice and her mother’s. Their conversations continue even after her mother falls ill. Even as the director, now on her own, walks along the snow-covered path, we hear the song mother and daughter once sang together to celebrate a birthday. As the song lingers, we sense how the director’s private recordings have made this wooded path in the city, where so many people come and go, a place that belongs to her and her mother alone. It is a deeply moving and beautiful way to mourn." },
+    ],
     details: [
       { label: "Screenings", text: [
         "Official Selection, Korean Competition (Shorts), World premiere, 15th DMZ International Documentary Film Festival (2023)",
