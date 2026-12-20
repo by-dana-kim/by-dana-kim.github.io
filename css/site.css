@@ -85,7 +85,8 @@ img { max-width: 100%; }
 .entry { display: block; padding: 20px 0; border-top: 1px solid var(--line); }
 .entry:last-child { border-bottom: 1px solid var(--line); }
 .entry--illustrated { --thumb: max(146px, 24%); position: relative; display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); column-gap: clamp(16px, 2vw, 28px); }
-.entry__thumb { grid-row: 1 / span 2; align-self: center; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 24%; outline: 1px solid rgb(31 35 33 / 10%); outline-offset: -1px; }
+.entry__thumb { grid-row: 1 / span 2; align-self: center; width: 100%; height: auto; object-fit: contain; outline: 1px solid rgb(31 35 33 / 10%); outline-offset: -1px; }
+.entry__thumb:not([width]) { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 24%; }
 .entry__heading { align-self: end; }
 /* Extend the title link to the thumbnail without adding a second tab stop. */
 .entry--illustrated .entry__title::before { content: ""; position: absolute; inset: 20px auto 20px 0; width: var(--thumb); }

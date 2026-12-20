@@ -156,9 +156,10 @@
         root.className = group === "research" ? "textlist textlist--research" : "textlist";
         root.innerHTML = items.map((it) => {
           const thumb = group === "research" && (it.thumbnail || it.image);
+          const dimensions = thumb && thumb.width && thumb.height ? ` width="${thumb.width}" height="${thumb.height}"` : "";
           return `
             <div class="entry${thumb ? " entry--illustrated" : ""}">
-              ${thumb ? `<img class="entry__thumb" src="${E(thumb)}" alt="" loading="lazy" />` : ""}
+              ${thumb ? `<img class="entry__thumb" src="${E(thumb.src || thumb)}"${dimensions} alt="" loading="lazy" />` : ""}
               <div class="entry__heading">
                 <span class="entry__year">${E(it.year)}</span>
                 <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>

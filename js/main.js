@@ -16,7 +16,7 @@
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
                    abstract (text or [{heading, text, figures}]), details, link (main record) or links [{label, url}], image,
-                   thumbnail (Research list only, defaults to image),
+                   thumbnail (Research list only, defaults to image. Use {src, width, height} for an uncropped figure.),
                    workId (optional work slug to show the paper under its artwork),
                    figures [{src, width, height, alt, caption, credit, full (optional original)}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
@@ -340,7 +340,7 @@ const publications = [
     venue: "Graduate School of Metaverse, KAIST, Daejeon",
     desc: "Master's Thesis, Graduate School of Metaverse, KAIST.",
     tag: "Master's Thesis",
-    thumbnail: "assets/works/qms-framework.svg",
+    thumbnail: qmsFigures.framework,
     link: "https://library.kaist.ac.kr/search/ctlgSearch/posesn/view.do?bibctrlno=1178931&se=t0&ty=B",
     abstract: [
       {
