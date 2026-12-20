@@ -60,7 +60,7 @@
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
       items.push({ id: "paper-" + slug(q.title), workId: q.workId, group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
-        image: q.image, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
+        image: q.image, figures: q.figures, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
       const it = { id: "project-" + slug(p.title), group: "grants", year: p.year, title: p.title, line: p.tag || "Project", venue: p.meta || "", where: p.where || p.year,
@@ -200,8 +200,17 @@
   }
 
   function projectBody(it, media, links, headingTag = "h2") {
+    const figures = it.figures?.length ? `<div class="paper-figures">
+      ${it.figures.map(({ src, width, height, alt, caption, credit }) => `
+        <figure style="--ratio: ${width / height}">
+          <a href="${E(src)}" target="_blank" rel="noopener" title="View full size">
+            <img src="${E(src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="lazy" />
+          </a>
+          <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
+        </figure>`).join("")}
+    </div>` : "";
     return `<div class="proj__body">
-      <div class="proj__content">${media}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
+      <div class="proj__content">${media}${figures}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
       ${projectMeta(it, links)}
     </div>`;
   }

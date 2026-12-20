@@ -16,7 +16,8 @@
                    A blank line (\n\n) inside desc starts a new paragraph.
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
                    abstract (page text), details, link (main record) or links [{label, url}], image,
-                   workId (optional work slug to show the paper under its artwork)
+                   workId (optional work slug to show the paper under its artwork),
+                   figures [{src, width, height, alt, caption, credit}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
@@ -353,6 +354,20 @@ const publications = [
     year: "2025",
     workId: "mourning-dew",
     title: "Mourning Dew: Storytelling of Nectar Ritual Painting through the Digital Moktak",
+    figures: [
+      {
+        src: "assets/works/mourning-dew-fig-1.png", width: 987, height: 787,
+        alt: "Buddhas and bodhisattvas appear above a ritual for hungry ghosts (Agwi). Scenes of death in contemporary life occupy the lowest tier.",
+        caption: "Fig. 1. How the figures in a Gamnodo relate to one another.",
+        credit: "© Heungcheonsa and Janggoksa. Images provided by the Research Institute of Temple Cultural Assets Federation.",
+      },
+      {
+        src: "assets/works/mourning-dew-fig-3.png", width: 1434, height: 835,
+        alt: "Two views of a digital moktak show the figures arranged from scenes of human suffering at the base to sacred figures at the top.",
+        caption: "Fig. 3. Figures from two Gamnodo paintings retain their vertical order on the curved surface of the digital moktak.",
+        credit: "© Dana Kim",
+      },
+    ],
     authors: "Dana Kim, Youngjun Choi, Jinjoon Lee†", // † corresponding author
     venue: "Proceedings of ISEA 2025 (International Symposium on Electronic Art), Seoul, pp. 554–559",
     desc: "Kim, D., Choi, Y., & Lee, J. · Proceedings of ISEA 2025 (International Symposium on Electronic Art), 554–559",
