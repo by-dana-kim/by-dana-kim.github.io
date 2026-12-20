@@ -17,7 +17,7 @@
    - publications: title, year, tag (type), authors, venue, desc (fallback line),
                    abstract (text or [{heading, text, figures}]), details, link (main record) or links [{label, url}], image,
                    workId (optional work slug to show the paper under its artwork),
-                   figures [{src, width, height, alt, caption, credit}] in publication order
+                   figures [{src, width, height, alt, caption, credit, full (optional original)}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
@@ -324,10 +324,10 @@ const works = [
 /* --- Publications & talks (Research) ------------------------ */
 // The English and Korean captions refer to the same figures in the thesis.
 const qmsFigures = {
-  superposition: { src: "assets/works/qms-thesis-fig-5-5.png", width: 397, height: 508 },
-  recall: { src: "assets/works/qms-thesis-fig-5-12.png", width: 439, height: 491 },
-  modulation: { src: "assets/works/qms-thesis-fig-5-19.png", width: 439, height: 271 },
-  evaluation: { src: "assets/works/qms-thesis-fig-6-1.jpg", width: 383, height: 312 },
+  superposition: { src: "assets/works/qms-thesis-fig-5-5.webp", width: 1440, height: 1842, full: "assets/works/qms-thesis-fig-5-5.png" },
+  recall: { src: "assets/works/qms-thesis-fig-5-12.webp", width: 1440, height: 1610, full: "assets/works/qms-thesis-fig-5-12.png" },
+  modulation: { src: "assets/works/qms-thesis-fig-5-19.webp", width: 1440, height: 888, full: "assets/works/qms-thesis-fig-5-19.png" },
+  evaluation: { src: "assets/works/qms-thesis-fig-6-1.webp", width: 1440, height: 1173, full: "assets/works/qms-thesis-fig-6-1.jpg" },
 };
 const publications = [
   {

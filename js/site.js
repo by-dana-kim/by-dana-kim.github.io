@@ -203,9 +203,9 @@
   function paperFigures(figures) {
     if (!figures?.length) return "";
     return `<div class="paper-figures">
-      ${figures.map(({ src, width, height, alt, caption, credit }) => `
+      ${figures.map(({ src, full = src, width, height, alt, caption, credit }) => `
         <figure style="--ratio: ${width / height}; --width: ${width}px">
-          <a href="${E(src)}" target="_blank" rel="noopener" title="View full size">
+          <a href="${E(full)}" target="_blank" rel="noopener" title="View full size">
             <img src="${E(src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="lazy" />
           </a>
           <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
