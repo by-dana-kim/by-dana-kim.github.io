@@ -188,7 +188,7 @@
     const sections = Array.isArray(desc) ? desc : [{ heading, text: desc }];
     return sections.map(({ heading, text, figures }) => {
       const title = heading ? `<${headingTag} class="proj__subhead">${E(heading)}</${headingTag}>` : "";
-      const paragraphs = text.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("");
+      const paragraphs = text?.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("") || "";
       return title + paragraphs + paperFigures(figures);
     }).join("");
   }

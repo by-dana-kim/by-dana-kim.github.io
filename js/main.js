@@ -21,6 +21,7 @@
                    figures [{src, width, height, alt, caption, credit, full (optional original)}] in publication order
    - projects:     title, year, tag, meta (short credit for CV/lists), credit (full
                    credit for the page), image, images, details, keywords, desc, demo,
+                   a section with only figures in desc starts a new row of images,
                    alsoProjects (true also lists it as a tile in the Projects grid), where (tile tag)
    - gallery:      images can be paths or {src, label, alt} for a named figure.
    - exhibitions:  title, year, meta (work or type), venue (place, city), work (title, or list of titles, linked to their pages), link, upcoming
@@ -467,6 +468,7 @@ const moireFigures = {
   input: { src: "assets/works/qms-moire-input.jpg", width: 2048, height: 1302 },
   particles: { src: "assets/works/qms-moire-generation.jpg?v=2048", width: 2048, height: 1288 },
   overlay: { src: "assets/works/qms-moire-overlay.jpg", width: 2048, height: 1287 },
+  nebula: { src: "assets/works/qms-moire-nebula.jpg?v=2048", width: 2048, height: 1254 },
 };
 const projects = [
   {
@@ -498,7 +500,7 @@ const projects = [
     image: "assets/works/qms-moire-5.jpg",
     images: [
       "assets/works/qms-moire-4.jpg",
-      "assets/works/qms-moire-nebula.jpg?v=2048",
+      moireFigures.nebula.src,
     ],
     role: "Co-Principal Investigator with Yang-Geun Joo (Dept. of Physics, KAIST) · Advisor: Jinjoon Lee",
     // in the CV: under Research with these two lines, and under Grants by its program name
@@ -546,6 +548,15 @@ const projects = [
             ...moireFigures.overlay,
             alt: "Two sets of colored points form overlapping square grids, one slightly rotated relative to the other.",
             caption: "A slight rotation of one square grid relative to the other (−0.033 radians) produces a moiré pattern.",
+          },
+        ],
+      },
+      {
+        figures: [
+          {
+            ...moireFigures.nebula,
+            alt: "Two grids of blue, brown and pale dots overlap against a black background. The dots nearly coincide at the center and drift apart toward the edges.",
+            caption: "In Quantum Nebula, colors from the two photographs come together in a single moiré pattern.",
           },
         ],
       },
