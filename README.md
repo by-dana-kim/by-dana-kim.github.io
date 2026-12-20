@@ -10,6 +10,14 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 - 사이트 내부 링크와 이미지 경로는 상대 경로로 작성합니다. 배포 대상은 각 브랜치의 루트 HTML 파일과 `assets/`, `css/`, `js/`입니다.
 - GitHub Actions에서 `Check dev preview`가 성공하면 `main`의 `Publish main and dev`가 두 브랜치를 함께 배포합니다. `main`에 push하면 기본 Pages 배포가 끝난 후 미리보기가 다시 추가됩니다. 필요하면 Actions에서 `Publish main and dev`를 `main` 기준으로 다시 실행합니다.
 
+### 한국어로 검토하고 의견 남기기
+
+- [Vision](https://by-dana-kim.github.io/dev/vision.html)과 [Work](https://by-dana-kim.github.io/dev/work.html) 상세 페이지에서 본문 오른쪽의 **EN / 한국어**를 눌러 해당 글만 전환합니다. 기본 언어는 영어입니다. 메뉴, 작품명, 상세 정보, 목록, About, CV는 영문으로 유지됩니다.
+- Home, Vision, About, CV와 Work 상세 페이지에서 **Feedback**을 누르면 본문 아래 입력란으로 이동합니다. 같은 탭에서 페이지별로 초안이 유지됩니다. 작품과 논문이 한 페이지에 있으면 각 본문과 의견을 따로 검토할 수 있습니다.
+- **Review on GitHub**를 누르면 페이지 주소와 의견이 담긴 이슈 작성 화면이 열립니다. 언어 전환이 가능한 페이지는 선택한 언어도 주소에 포함됩니다. 로그인 후 **Create**를 눌러야 공개 등록됩니다. 긴 의견은 안내에 따라 복사해서 붙여 넣습니다. 민감한 내용은 GitHub로 보내지 말고 **Copy**로 따로 공유하세요.
+- 등록된 의견은 [GitHub Issues](https://github.com/by-dana-kim/by-dana-kim.github.io/issues)에서 확인합니다. 제목은 `[dev]`로 시작합니다. 공개 저장소라 누구나 이슈를 만들 수 있으므로 작성자 계정을 확인합니다. 의견을 검토한 뒤 수동으로 수정합니다.
+- Work의 한국어 본문은 `js/ko.js`에서, Vision은 `vision.html`의 `koVision` 템플릿에서 수정합니다. `js/preview.js`는 `/dev/`에서만 언어 전환과 의견 입력을 활성화합니다. 로컬에서는 저장소를 `dev/` 경로로 제공하는 서버에서 확인합니다.
+
 ## 구조
 
 ```
@@ -25,17 +33,20 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 └── assets/         # profile.jpg · works/ 작품 이미지
 ```
 
-사이트 언어는 영어이고 em dash(—) 대신 하이픈(-)을 씁니다.
+기본 사이트 언어는 영어이고 em dash(—) 대신 하이픈(-)을 씁니다.
 
 ## 내용 수정하기
 
 모든 글과 목록은 `js/main.js`의 배열에 있습니다. 파일 맨 위 주석에 필드 설명이 있습니다.
 
-- **작품**(`works`): `title`, `year`, `medium`("매체 · 전시 장소"), `embed`(YouTube id), `image`(썸네일), `images`(작품 페이지 갤러리), `desc`, `details`, `links`
+- **작품**(`works`): `title`, `year`, `medium`(매체), `where`(목록용 짧은 표기), `embed`(YouTube id), `image`(썸네일), `images`(작품 페이지 갤러리), `desc`, `details`, `links`
   - `upcoming: "YYYY-MM-DD"`: 그 날짜까지 Upcoming 태그가 붙고, 이미지가 없으면 그리드에 번진 색면으로 표시
   - `gridBlur: true`: 이미지가 있어도 전시 전까지 그리드에서는 색면 유지 · `homeImage`: 홈 슬라이드에만 쓸 다른 이미지
-  - `details`에 `{ text, paper, after }`를 넣으면 `paper`(논문 제목)가 Research 항목으로 링크됨
+  - `desc`에는 본문 문자열 또는 `[{ heading, text }]` 형식의 배열을 사용합니다. 소제목이 없는 도입부에서는 `heading`을 생략하고, 문단은 `\n\n`으로 나눕니다.
+  - `details`에 `[{ label, text }]` 형식으로 전시명·장소·기간 등을 넣으면 상세 페이지 오른쪽에 표시됩니다. 상영 이력처럼 한 항목에 여러 줄이 필요하면 `text`에 문자열 배열을 넣습니다.
+  - 관련 논문은 `{ label, text, paper, after }`로 넣으면 `paper`(논문 제목)가 Research 항목으로 연결됩니다.
 - **논문·발표**(`publications`): `authors`(본인 이름은 자동 굵게), `venue`, `tag`, `link`(PDF/도서관 기록), `abstract`
+  - Research 목록에만 사용할 이미지 경로는 `thumbnail`에 넣습니다. 이 값이 없으면 `image`를 사용하고, 둘 다 없으면 글만 표시합니다.
 - **지원사업**(`projects`): `meta`(CV용 짧은 크레딧), `credit`(페이지용 전체 크레딧), `images`, `keywords`
 - **전시**(`exhibitions`), **수상·선정**(`awards`), **활동**(`activities`), **학력**(`education`), **경력**(`experience`)
 - **연구 주제**: `researchThemes`, `researchMedia`
