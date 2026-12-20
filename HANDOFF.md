@@ -7,7 +7,7 @@
 - 사이트: https://by-dana-kim.github.io · 저장소: by-dana-kim/by-dana-kim.github.io
 - 기술: 순수 HTML / CSS / JS, 빌드 없음. 폰트는 Manrope(Google Fonts) + Pretendard(jsDelivr).
 - 독자: 박사과정 지원·기업 심사가 주 대상. 소개글은 "researcher and media artist"로 시작.
-- 표기 규칙: 영어만 사용(한국어 표기 없음), em dash 금지(하이픈 사용), 아트코리아랩 크레딧은
+- 표기 규칙: 본 사이트는 영어, /dev/는 영어와 한국어로 검토 가능, em dash 금지(하이픈 사용), 아트코리아랩 크레딧은
   "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab"
   (CV에서는 "MCST · KAMS · Arts Korea Lab"으로 축약).
 
