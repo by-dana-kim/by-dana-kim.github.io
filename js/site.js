@@ -241,7 +241,10 @@
     // slides: the video first (if any), then the main image and the gallery images
     const slides = [];
     if (it.embed) slides.push({ kind: "video", id: it.embed });
-    [it.image, ...(it.images || [])].filter(Boolean).forEach((src) => { if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src }); });
+    [it.image, ...(it.images || [])].filter(Boolean).forEach((image) => {
+      const { src, label, alt } = typeof image === "string" ? { src: image } : image;
+      if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src, label, alt });
+    });
     const videoFrame = (id) => `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0" title="${E(it.title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
     let media = "";
     if (slides.length > 1) {
@@ -249,12 +252,17 @@
           <div class="viewer__stage">
             ${slides.map((s, n) => s.kind === "video"
               ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id) : ""}</div>`
-              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}"><a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size"><img src="${E(s.src)}" alt="${E(it.title)}" loading="${n === 0 ? "eager" : "lazy"}" /></a></div>`).join("")}
+              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}${s.label ? " viewer__slide--figure" : ""}">
+                  <a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size">
+                    <img src="${E(s.src)}" alt="${E(s.alt || it.title)}" loading="${n === 0 ? "eager" : "lazy"}" />
+                    ${s.label ? '<span class="viewer__caption">View full size</span>' : ""}
+                  </a>
+                </div>`).join("")}
             <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Previous image">←</button>
             <button class="viewer__btn viewer__btn--next" type="button" aria-label="Next image">→</button>
           </div>
           <div class="thumbs" role="tablist">
-            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? "Video" : "Image " + (n + 1)}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
+            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? "Video" : E(s.label || "Image " + (n + 1))}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
           </div>
         </div>`;
     } else if (it.embed) {
