@@ -200,17 +200,47 @@
     return `<dl class="meta">${rows.join("")}</dl>`;
   }
 
+  function figureImage({ src, full = src, width, height, alt, labels }, enlarged = false) {
+    const translation = labels ? document.getElementById(labels)?.innerHTML || "" : "";
+    return `<img src="${E(enlarged ? full : src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="${enlarged ? "eager" : "lazy"}" />${translation}`;
+  }
+
   function paperFigures(figures) {
     if (!figures?.length) return "";
     return `<div class="paper-figures">
-      ${figures.map(({ src, full = src, width, height, alt, caption, credit }) => `
-        <figure style="--ratio: ${width / height}; --width: ${width}px">
-          <a href="${E(full)}" target="_blank" rel="noopener" title="View full size">
-            <img src="${E(src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="lazy" />
-          </a>
-          <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
-        </figure>`).join("")}
+      ${figures.map((figure) => {
+        const { src, full = src, width, height, caption, credit, labels } = figure;
+        const href = labels ? "project.html?figure=" + encodeURIComponent(labels) : full;
+        return `
+          <figure style="--ratio: ${width / height}; --width: ${width}px">
+            <a href="${E(href)}" target="_blank" rel="noopener" title="View full size">
+              ${figureImage(figure)}
+            </a>
+            <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
+          </figure>`;
+      }).join("")}
     </div>`;
+  }
+
+  // Keep translated labels attached to the full-resolution photo when zooming.
+  function showFigure(figure) {
+    document.title = figure.caption;
+    const viewer = document.createElement("button");
+    viewer.className = "figure-zoom";
+    viewer.title = "Zoom in";
+    viewer.style.setProperty("--ratio", figure.width / figure.height);
+    viewer.setAttribute("aria-pressed", "false");
+    viewer.innerHTML = figureImage(figure, true);
+    document.body.replaceChildren(viewer);
+    viewer.addEventListener("click", (event) => {
+      const bounds = viewer.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - bounds.left) / bounds.width : 0.5;
+      const y = event.detail ? (event.clientY - bounds.top) / bounds.height : 0.5;
+      const zoom = viewer.getAttribute("aria-pressed") === "false";
+      viewer.setAttribute("aria-pressed", String(zoom));
+      viewer.title = zoom ? "Fit to screen" : "Zoom in";
+      if (zoom) window.scrollTo(x * viewer.offsetWidth - innerWidth / 2, y * viewer.offsetHeight - innerHeight / 2);
+    });
   }
 
   function projectBody(it, media, links, headingTag = "h2") {
@@ -236,8 +266,14 @@
     const root = document.getElementById("projectRoot");
     if (!root) return;
     const all = catalog();
-    // Keep previously shared CV links and bookmarks working.
     const url = new URL(location.href);
+    const labelId = url.searchParams.get("figure");
+    if (labelId) {
+      const figure = all.flatMap((item) => item.desc || [])
+        .flatMap((section) => section.figures || []).find((f) => f.labels === labelId);
+      if (figure) return showFigure(figure);
+    }
+    // Keep previously shared CV links and bookmarks working.
     if (url.searchParams.get("id") === "spheres-of-memory") {
       url.searchParams.set("id", "spheres-of-place");
       history.replaceState(history.state, "", url.href);

@@ -351,7 +351,8 @@ const publications = [
           },
           {
             ...qmsFigures.recall,
-            alt: "Two rows show the same three viewpoints. The trees on the left appear more clearly in the lower row.",
+            labels: "qms-viewpoints",
+            alt: "The past and present rows each show viewpoint A, an intermediate viewpoint and viewpoint B. The trees at viewpoint A appear more clearly in the present.",
             caption: "Fig. 5.12. The same 49 photographs, weighted by the contentment Kim felt when she took them (top) and when she revisited them in 2026 (bottom). A stronger feeling brings the scene into clearer view.",
           },
         ],
@@ -362,7 +363,8 @@ const publications = [
         figures: [
           {
             ...qmsFigures.modulation,
-            alt: "The diagram traces signals from a Muse 2 headband to three views of the same scene, showing the original rendering, changes in tone and a color overlay.",
+            labels: "qms-eeg",
+            alt: "A Muse 2 headband records EEG signals. Estimates of arousal and valence control the speed and amplitude of Gaussian motion, brightness, saturation and a color overlay. Three views compare the original, tone-adjusted and color-overlaid renderings.",
             caption: "Fig. 5.19. Viewpoint determines which scenes come into view. Arousal and valence estimated from EEG signals change the color, brightness and movement of the scene.",
           },
           {

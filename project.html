@@ -30,6 +30,64 @@
     <article class="proj" id="projectRoot"></article>
   </main>
 
+  <!-- Labels share the preview's coordinate system, including in the full-size view. -->
+  <template id="qms-viewpoints">
+    <svg class="figure-labels" viewBox="0 0 1440 1610" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="80" y="809" width="1330" height="46" fill="white"/>
+      <g fill="#242424" text-anchor="middle" font-size="34" font-weight="600">
+        <text x="284" y="844">Viewpoint A</text>
+        <text x="748" y="844">Intermediate viewpoint</text>
+        <text x="1204" y="844">Viewpoint B</text>
+      </g>
+    </svg>
+  </template>
+  <template id="qms-eeg">
+    <svg class="figure-labels" viewBox="0 0 1440 888" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="white">
+        <rect width="1440" height="36"/>
+        <rect x="662" y="36" width="510" height="33"/>
+        <rect x="663" y="69" width="222" height="66"/>
+        <rect x="680" y="390" width="746" height="68"/>
+        <rect y="503" width="600" height="45"/>
+      </g>
+      <g fill="#303431" font-size="28" font-weight="700">
+        <text y="25">(a) Visitor experiencing the work in VR</text>
+        <text x="664" y="25" font-size="26">(b) EEG-based control of Gaussian motion and appearance</text>
+        <text x="667" y="61" font-size="25" font-weight="400">EEG recording with a Muse 2 headband</text>
+        <rect x="690" y="72" width="176" height="60" fill="white" stroke="#69ae70" stroke-width="4"/>
+        <text x="778" y="97" text-anchor="middle" font-size="24">Arousal</text>
+        <text x="778" y="124" text-anchor="middle" font-size="24">Valence</text>
+        <!-- Continue the headset connector through the space between words. -->
+        <path d="M234 502 V549" stroke="#ffdf5b" stroke-width="3"/>
+        <text y="535" textLength="220" lengthAdjust="spacingAndGlyphs">(c) Original and</text>
+        <text x="248" y="535">EEG-modulated renderings</text>
+      </g>
+      <g text-anchor="middle" fill="#171917">
+        <g font-size="25" font-weight="700">
+          <text x="806" y="416">Gaussian motion</text>
+          <text x="1069" y="416">Tone adjustment</text>
+          <text x="1320" y="416">Color overlay</text>
+        </g>
+        <g font-size="21">
+          <text x="806" y="445">Speed and amplitude</text>
+          <text x="1069" y="445">Brightness and saturation</text>
+          <text x="1320" y="445">Final color</text>
+        </g>
+      </g>
+      <g fill="#202522">
+        <rect x="15" y="565" width="246" height="46" rx="5"/>
+        <rect x="501" y="565" width="320" height="70" rx="5"/>
+        <rect x="985" y="565" width="188" height="46" rx="5"/>
+      </g>
+      <g fill="white" font-size="25" font-weight="700">
+        <text x="27" y="597">Original rendering</text>
+        <text x="513" y="595">Tone-adjusted rendering</text>
+        <text x="513" y="623" font-size="22" font-weight="400">Brightness and saturation</text>
+        <text x="997" y="597">Color overlay</text>
+      </g>
+    </svg>
+  </template>
+
   <script src="js/main.js"></script>
   <script src="js/ko.js"></script>
   <script src="js/preview.js"></script>
