@@ -7,19 +7,19 @@
 - 사이트: https://by-dana-kim.github.io · 저장소: by-dana-kim/by-dana-kim.github.io
 - 기술: 순수 HTML / CSS / JS, 빌드 없음. 폰트는 Manrope(Google Fonts) + Pretendard(jsDelivr).
 - 독자: 박사과정 지원·기업 심사가 주 대상. 소개글은 "researcher and media artist"로 시작.
-- 표기 규칙: 영어만 사용(한국어 표기 없음), em dash 금지(하이픈 사용), 아트코리아랩 크레딧은
+- 표기 규칙: 기본 영어, /dev/의 Vision 및 Work 상세 본문만 한국어로 전환 가능, em dash 금지(하이픈 사용), 아트코리아랩 크레딧은
   "Hosted by the Ministry of Culture, Sports and Tourism · Organized by Korea Arts Management Service and Arts Korea Lab"
   (CV에서는 "MCST · KAMS · Arts Korea Lab"으로 축약).
 
 ## 2. 디자인
 
 - 왼쪽 고정 사이드바: 이름(초록 밑줄), Work / Vision / About / CV, 아래에 이메일(클릭하면 복사) · LinkedIn · Instagram 아이콘.
-- 포인트 컬러는 딥그린 `--green: #0e5a3a` 하나. 현재 메뉴, 링크 호버, 알약 버튼, Upcoming 태그에만 사용.
+- 포인트 컬러는 딥그린 `--green: #0e5a3a` 하나. 현재 메뉴, 링크 호버, 알약 버튼, Upcoming 태그, 작품 설명 소제목에 사용.
 - Home: 이미지가 있는 작품의 스틸을 4.2초마다 넘기는 슬라이드쇼. 캡션을 누르면 작품 페이지.
-- Work: Projects는 3열 그리드(썸네일 + 제목·연도), Research와 Grants는 글 목록. 서브탭에 개수 표시.
+- Work: Projects는 3열 그리드(썸네일 + 제목·연도), Research는 왼쪽에 썸네일이 있는 목록, Grants는 글 목록. 서브탭에 개수 표시.
   - 이미지 없는 upcoming 작품은 번진 색면 + 왼쪽 위 Upcoming 태그. 전시 마지막 날이 지나면 태그는 자동으로 사라짐.
 - 작품 페이지: 이미지가 2장 이상이면 상단 뷰어(화살표, 썸네일 줄, 키보드, 스와이프). 영상은 첫 장.
-  오른쪽 열에 Medium / Shown at / Links(알약 버튼). 영상·이미지가 없으면 텍스트만 왼쪽 정렬.
+  왼쪽에 미디어와 작품 설명 또는 초록, 오른쪽에 매체·전시·상영·크레딧·관련 연구·링크 등 해당 항목의 정보를 배치. 모바일에서는 본문 다음에 정보를 표시.
 - CV: 왼쪽 라벨 열 + 연도 + 본문. 부제 줄은 한 줄을 넘기지 않도록 짧게 유지.
 - 모바일(≤760px): 사이드바가 상단 헤더로 바뀜.
 

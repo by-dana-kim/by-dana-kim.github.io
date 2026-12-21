@@ -46,18 +46,21 @@
   const isUpcoming = (u) => u === true || (typeof u === "string" && new Date(u + "T23:59:59") >= new Date());
   const slug = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
+  const itemHref = ({ id, workId, title }) => workId
+    ? `project.html?id=${encodeURIComponent(workId)}#research`
+    : `project.html?id=${id || "paper-" + slug(title)}`;
+
   function catalog() {
     const items = [];
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
-      const parts = (w.medium || "").split(" · ");
-      items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: parts[0] || "", venue: parts.slice(1).join(" · "),
-        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, themes: w.themes || [], links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
+      items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: w.medium,
+        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
     });
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
       const venue = (q.desc || "").replace(new RegExp("^" + tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*[,·:-]?\\s*"), "");
-      items.push({ id: "paper-" + slug(q.title), group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
-        image: q.image, themes: q.themes || [], desc: q.abstract, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
+      items.push({ id: "paper-" + slug(q.title), workId: q.workId, group: "research", year: q.year, title: q.title, line: tag, venue: q.venue || venue, authors: q.authors || "",
+        image: q.image, thumbnail: q.thumbnail, figures: q.figures, desc: q.abstract, details: q.details, links: q.links || (q.link ? [{ label: "Paper", url: q.link }] : []) });
     });
     (typeof projects !== "undefined" ? projects : []).filter((p) => !p.hidden).forEach((p, i) => {
       const it = { id: "project-" + slug(p.title), group: "grants", year: p.year, title: p.title, line: p.tag || "Project", venue: p.meta || "", where: p.where || p.year,
@@ -108,13 +111,25 @@
     };
     const drop = (sl) => { const n = live.indexOf(sl); if (n < 0) return; live.splice(n, 1); if (n < k) k--; render(); };
     const step = (d) => { k += d; render(); pause(); };
-    const start = () => { stop(); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { k++; render(); }, 4200); };
+    const start = () => {
+      stop();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      timer = setInterval(() => {
+        if (document.querySelector(".feedback:focus-within")) return;
+        k++;
+        render();
+      }, 4200);
+    };
     const stop = () => { if (timer) clearInterval(timer); timer = 0; };
     let resume = 0;
     const pause = () => { stop(); clearTimeout(resume); resume = setTimeout(start, 12000); };
     document.getElementById("showPrev").addEventListener("click", () => step(-1));
     document.getElementById("showNext").addEventListener("click", () => step(1));
-    window.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1); });
+    window.addEventListener("keydown", (e) => {
+      if (e.target.closest("input, textarea")) return;
+      if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
+    });
     frame.addEventListener("mouseenter", stop); frame.addEventListener("mouseleave", start);
     let x0 = null;
     frame.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
@@ -164,34 +179,121 @@
       if (group === "projects") {
         tiles(items, true);
       } else {
-        root.className = "textlist";
-        root.innerHTML = items.map((it) => `
-          <div class="entry">
-            <span class="entry__year">${E(it.year)}</span>
-            <a class="entry__title" href="project.html?id=${it.id}">${E(it.title)}</a>
-            ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
-            <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
-                         : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
-            ${pills(it.links)}
-          </div>`).join("");
+        root.className = group === "research" ? "textlist textlist--research" : "textlist";
+        root.innerHTML = items.map((it) => {
+          const thumb = group === "research" && (it.thumbnail || it.image);
+          const dimensions = thumb && thumb.width && thumb.height ? ` width="${thumb.width}" height="${thumb.height}"` : "";
+          return `
+            <div class="entry${thumb ? " entry--illustrated" : ""}">
+              ${thumb ? `<img class="entry__thumb" src="${E(thumb.src || thumb)}"${dimensions} alt="" loading="lazy" />` : ""}
+              <div class="entry__heading">
+                <span class="entry__year">${E(it.year)}</span>
+                <a class="entry__title" href="${itemHref(it)}">${E(it.title)}</a>
+              </div>
+              <div class="entry__details">
+                ${it.authors ? `<span class="entry__authors">${authors(E(it.authors))}</span>
+                <span class="entry__line">${pubLine(it.venue, it.year, it.line)}</span>`
+                             : `<span class="entry__line">${E(it.line)}${it.venue ? " · " + authors(E(it.venue)) : ""}</span>`}
+                ${pills(it.links)}
+              </div>
+            </div>`;
+        }).join("");
       }
     };
-    const renderTag = (key) => {
-      const label = THEMES.find((t) => slug(t) === key);
-      if (!label) return render("projects");
-      tabs.forEach((a) => a.classList.remove("is-current"));
-      bar.hidden = false;
-      bar.querySelectorAll("a").forEach((a) => a.classList.toggle("is-current", a.dataset.tag === key));
-      const seen = new Set();
-      tiles(all.filter((i) => i.themes.includes(label) && !seen.has(i.id) && seen.add(i.id)), false);
-    };
     const fromHash = () => {
-      const h = (location.hash || "").slice(1);
-      if (h.startsWith("tag=")) return renderTag(h.slice(4));
-      render(GROUPS[h] ? h : "projects");
+      const g = location.hash.slice(1);
+      const group = Object.hasOwn(GROUPS, g) ? g : "projects";
+      render(group);
     };
     window.addEventListener("hashchange", fromHash);
     fromHash();
+  }
+
+  function projectText(desc, headingTag, heading) {
+    if (!desc) return "";
+    const sections = Array.isArray(desc) ? desc : [{ heading, text: desc }];
+    return sections.map(({ heading, text, figures }) => {
+      const title = heading ? `<${headingTag} class="proj__subhead">${E(heading)}</${headingTag}>` : "";
+      const paragraphs = text?.split(/\n\s*\n/).map((p) => `<p class="proj__desc">${E(p)}</p>`).join("") || "";
+      return title + paragraphs + paperFigures(figures);
+    }).join("");
+  }
+
+  function projectMeta(it, links) {
+    const row = (label, ...values) => `<div><dt>${E(label)}</dt>${values.map((v) => `<dd>${v}</dd>`).join("")}</div>`;
+    const rows = [];
+    if (it.line) rows.push(row(it.group === "projects" ? "Medium" : "Type", E(it.line)));
+    if (it.authors) rows.push(row("Authors", authors(E(it.authors)) + authorNote(it.authors)));
+    if (it.credit || it.venue) rows.push(row(it.group === "grants" ? "Supported by" : "Venue", E(it.credit || it.venue)));
+    for (const { label, text, paper, after } of it.details || []) {
+      const values = [].concat(text).map(E);
+      if (paper) values[0] += ` <a href="project.html?id=paper-${slug(paper)}">${E(paper)}</a>${after ? " " + E(after) : ""}`;
+      rows.push(row(label, ...values));
+    }
+    if (it.keywords?.length) rows.push(row("Keywords", it.keywords.map(E).join(" · ")));
+    if (links.length) rows.push(row("Links", pills(links)));
+    return `<dl class="meta">${rows.join("")}</dl>`;
+  }
+
+  function figureImage({ src, full = src, width, height, alt, labels }, enlarged = false) {
+    const translation = labels ? document.getElementById(labels)?.innerHTML || "" : "";
+    return `<img src="${E(enlarged ? full : src)}" width="${width}" height="${height}" alt="${E(alt)}" loading="${enlarged ? "eager" : "lazy"}" />${translation}`;
+  }
+
+  function paperFigures(figures) {
+    if (!figures?.length) return "";
+    return `<div class="paper-figures">
+      ${figures.map((figure) => {
+        const { src, full = src, width, height, caption, credit, labels } = figure;
+        const href = labels ? "project.html?figure=" + encodeURIComponent(labels) : full;
+        return `
+          <figure style="--ratio: ${width / height}; --width: ${width}px">
+            <a href="${E(href)}" target="_blank" rel="noopener" title="View full size">
+              ${figureImage(figure)}
+            </a>
+            <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
+          </figure>`;
+      }).join("")}
+    </div>`;
+  }
+
+  // Keep translated labels attached to the full-resolution photo when zooming.
+  function showFigure(figure) {
+    document.title = figure.caption;
+    const viewer = document.createElement("button");
+    viewer.className = "figure-zoom";
+    viewer.title = "Zoom in";
+    viewer.style.setProperty("--ratio", figure.width / figure.height);
+    viewer.setAttribute("aria-pressed", "false");
+    viewer.innerHTML = figureImage(figure, true);
+    document.body.replaceChildren(viewer);
+    viewer.addEventListener("click", (event) => {
+      const bounds = viewer.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - bounds.left) / bounds.width : 0.5;
+      const y = event.detail ? (event.clientY - bounds.top) / bounds.height : 0.5;
+      const zoom = viewer.getAttribute("aria-pressed") === "false";
+      viewer.setAttribute("aria-pressed", String(zoom));
+      viewer.title = zoom ? "Fit to screen" : "Zoom in";
+      if (zoom) window.scrollTo(x * viewer.offsetWidth - innerWidth / 2, y * viewer.offsetHeight - innerHeight / 2);
+    });
+  }
+
+  function projectBody(it, media, links, headingTag = "h2") {
+    return `<div class="proj__body">
+      <div class="proj__content">${media}${paperFigures(it.figures)}<div class="proj__text">${projectText(it.desc, headingTag, it.group === "research" ? "Abstract" : "")}</div></div>
+      ${projectMeta(it, links)}
+    </div>`;
+  }
+
+  function researchSection(paper) {
+    return `<section class="proj__research" id="research" aria-labelledby="paper-title">
+      <div class="proj__research-head">
+        <span class="proj__label">Research · ${E(paper.year)}</span>
+        <a href="#top">View artwork ↑</a>
+      </div>
+      <h2 class="proj__title" id="paper-title">${E(paper.title)}</h2>
+      ${projectBody(paper, "", paper.links, "h3")}
+    </section>`;
   }
 
   /* project: one item, read from ?id= */
@@ -199,20 +301,38 @@
     const root = document.getElementById("projectRoot");
     if (!root) return;
     const all = catalog();
-    // Keep previously shared CV links and bookmarks working.
     const url = new URL(location.href);
+    const labelId = url.searchParams.get("figure");
+    if (labelId) {
+      const figure = all.flatMap((item) => item.desc || [])
+        .flatMap((section) => section.figures || []).find((f) => f.labels === labelId);
+      if (figure) return showFigure(figure);
+    }
+    // Keep previously shared CV links and bookmarks working.
     if (url.searchParams.get("id") === "spheres-of-memory") {
       url.searchParams.set("id", "spheres-of-place");
       history.replaceState(history.state, "", url.href);
     }
     const id = url.searchParams.get("id");
-    const it = all.find((i) => i.id === id) || all[0];
+    const requested = all.find((i) => i.id === id);
+    const artwork = requested?.workId && all.find((i) => i.id === requested.workId);
+    // Old standalone paper links now open the research section of the artwork.
+    if (artwork) {
+      url.searchParams.set("id", artwork.id);
+      url.hash = "research";
+      history.replaceState(history.state, "", url.href);
+    }
+    const it = artwork || requested || all[0];
     if (!it) return;
+    const paper = all.find((i) => i.workId === it.id);
     document.title = `${it.title} - Dana Kim`;
     // slides: the video first (if any), then the main image and the gallery images
     const slides = [];
     if (it.embed) slides.push({ kind: "video", id: it.embed });
-    [it.image, ...(it.images || [])].filter(Boolean).forEach((src) => { if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src }); });
+    [it.image, ...(it.images || [])].filter(Boolean).forEach((image) => {
+      const { src, label, alt } = typeof image === "string" ? { src: image } : image;
+      if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src, label, alt });
+    });
     const videoFrame = (id) => `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0" title="${E(it.title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
     let media = "";
     if (slides.length > 1) {
@@ -220,12 +340,17 @@
           <div class="viewer__stage">
             ${slides.map((s, n) => s.kind === "video"
               ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id) : ""}</div>`
-              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}"><a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size"><img src="${E(s.src)}" alt="${E(it.title)}" loading="${n === 0 ? "eager" : "lazy"}" /></a></div>`).join("")}
+              : `<div class="viewer__slide${n === 0 ? " is-on" : ""}${s.label ? " viewer__slide--figure" : ""}">
+                  <a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size">
+                    <img src="${E(s.src)}" alt="${E(s.alt || it.title)}" loading="${n === 0 ? "eager" : "lazy"}" />
+                    ${s.label ? '<span class="viewer__caption">View full size</span>' : ""}
+                  </a>
+                </div>`).join("")}
             <button class="viewer__btn viewer__btn--prev" type="button" aria-label="Previous image">←</button>
             <button class="viewer__btn viewer__btn--next" type="button" aria-label="Next image">→</button>
           </div>
           <div class="thumbs" role="tablist">
-            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? "Video" : "Image " + (n + 1)}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
+            ${slides.map((s, n) => `<button class="thumb${n === 0 ? " is-on" : ""}${s.kind === "video" ? " thumb--video" : ""}" type="button" role="tab" aria-label="${s.kind === "video" ? "Video" : E(s.label || "Image " + (n + 1))}">${s.kind === "video" ? `<img alt="" data-yt="${E(s.id)}" />` : `<img src="${E(s.src)}" alt="" loading="lazy" />`}</button>`).join("")}
           </div>
         </div>`;
     } else if (it.embed) {
@@ -235,30 +360,41 @@
     } else if (it.demo) {
       media = `<div class="media media--demo"><iframe src="${E(it.demo)}" title="${E(it.title)} - interactive demo" allowfullscreen loading="lazy"></iframe></div>`;
     }
-    const meta = `<dl class="meta">
-        <dt>${it.group === "projects" ? "Medium" : "Type"}</dt><dd>${E(it.line)}</dd>
-        ${it.authors ? `<dt>Authors</dt><dd>${authors(E(it.authors))}${authorNote(it.authors)}</dd>` : ""}
-        ${it.venue ? `<dt>${it.group === "research" ? "Venue" : it.group === "grants" ? "Supported by" : "Shown at"}</dt><dd>${authors(E(it.credit || it.venue))}</dd>` : ""}
-        ${it.links.length ? `<dt>Links</dt><dd>${pills(it.links)}</dd>` : ""}
-      </dl>`;
-    const siblings = all.filter((i) => i.group === it.group);
-    const k = siblings.indexOf(it);
-    const prev = siblings[k - 1], next = siblings[k + 1];
+    const links = paper ? [...it.links, { label: "Paper", url: "#research" }] : it.links;
     root.innerHTML = `
       <header class="proj__head"><h1 class="proj__title">${E(it.title)}</h1><span class="proj__year">${E(it.year)}</span>${it.upcoming ? '<span class="tag">Upcoming</span>' : ""}</header>
-      ${media ? `<div class="proj__body">${media}${meta}</div>`
-              : `${it.authors ? `<p class="proj__authors">${authors(E(it.authors))}${authorNote(it.authors)}</p>` : ""}<p class="proj__line">${it.authors && it.venue ? pubLine(it.venue, it.year, it.line) : `${E(it.line)}${it.venue ? " · " + authors(E(it.credit || it.venue)) : ""}`}</p>${it.links.length ? `<p class="proj__links proj__links--top">${pills(it.links)}</p>` : ""}`}
-      ${it.desc ? String(it.desc).split(/\n\s*\n/).map((d) => `<p class="proj__desc">${E(d)}</p>`).join("") : ""}
-      ${it.details && it.details.length ? `<ul class="proj__details">${it.details.map((d) => typeof d === "string" ? `<li>${E(d)}</li>`
-          : `<li>${E(d.text)} <a href="project.html?id=paper-${slug(d.paper)}">${E(d.paper)}</a>${d.after ? " " + E(d.after) : ""}</li>`).join("")}</ul>` : ""}
-      ${it.keywords && it.keywords.length ? `<p class="proj__keywords"><span>Keywords</span>${it.keywords.map(E).join(" · ")}</p>` : ""}
-      ${it.themes.length ? `<p class="proj__keywords proj__tags"><span>Themes</span>${tagLinks(it.themes)}</p>` : ""}
-      <nav class="proj__nav" aria-label="More">
-        <span>${prev ? `<a href="project.html?id=${prev.id}">← ${E(prev.title)}</a>` : ""}</span>
-        <a href="work.html#${it.group}">All ${GROUPS[it.group].toLowerCase()}</a>
-        <span>${next ? `<a href="project.html?id=${next.id}">${E(next.title)} →</a>` : ""}</span>
-      </nav>`;
+      ${projectBody(it, media, links)}
+      <div class="proj__end">
+        ${paper ? researchSection(paper) : ""}
+        <nav class="proj__nav" aria-label="More"></nav>
+      </div>`;
     initViewer(root.querySelector("#viewer"));
+
+    const route = "project.html?id=" + it.id;
+    function review(container, item, isPaper) {
+      if (typeof preview === "undefined") return;
+      const desc = typeof koDescriptions !== "undefined" && koDescriptions[item.title];
+      const text = projectText(desc, isPaper ? "h3" : "h2", item.group === "research" ? "초록" : "");
+      preview.languageSwitch(container, text);
+      preview.feedback(container, item.title, route + (isPaper ? "#research" : ""));
+    }
+    review(root.querySelector(".proj__text"), it, false);
+    if (paper) review(root.querySelector("#research .proj__text"), paper, true);
+
+    function updateSection() {
+      const current = paper && location.hash === "#research" ? paper : it;
+      const siblings = all.filter((i) => i.group === current.group);
+      const k = siblings.indexOf(current);
+      const prev = siblings[k - 1], next = siblings[k + 1];
+      root.querySelector(".proj__end").classList.toggle("is-research", current === paper);
+      root.querySelector(".proj__nav").innerHTML = `
+        <span>${prev ? `<a href="${itemHref(prev)}">← ${E(prev.title)}</a>` : ""}</span>
+        <a href="work.html#${current.group}">All ${GROUPS[current.group].toLowerCase()}</a>
+        <span>${next ? `<a href="${itemHref(next)}">${E(next.title)} →</a>` : ""}</span>`;
+      if (current === paper) root.querySelector("#research").scrollIntoView();
+    }
+    updateSection();
+    if (paper) window.addEventListener("hashchange", updateSection);
   }
 
   /* image viewer on project pages: arrows, thumbnails, keys, swipe */
@@ -311,7 +447,7 @@
       ? item(e.year, E(e.company) + (e.about ? `<span class="cvitem__about"> · ${E(e.about)}</span>` : ""), [e.role, e.meta, e.dates].filter(Boolean).map(E).join(" · ") + [].concat(e.desc || []).map((d) => d.h ? `<span class="cvitem__desc cvitem__desc--h">${E(d.h)}</span>` : `<span class="cvitem__desc">${E(d)}</span>`).join(""))
       : item(e.year, E(e.title), E(e.venue)));
     // research lines read "type · venue", like the other rows (type first)
-    const pubs = (typeof publications !== "undefined" ? publications : []).map((q, i) => item(q.year, `<a href="project.html?id=paper-${slug(q.title)}">${E(q.title)}</a>`,
+    const pubs = (typeof publications !== "undefined" ? publications : []).map((q) => item(q.year, `<a href="${itemHref(q)}">${E(q.title)}</a>`,
       (q.authors ? `<span class="cvitem__authors">${authors(E(q.authors))}</span>${pubLine(q.venue || "", q.year, q.tag || "")}`
                  : authors(E(q.desc && q.desc.startsWith(q.tag || "\u0000") ? q.desc : `${q.tag || ""}${q.desc ? " · " + q.desc : ""}`)))));
     // a funded project with `research` also sits in the Research row; one with `grant` is listed under Grants by its program
@@ -366,5 +502,8 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => { initShow(); initWork(); initProject(); initAbout(); initCV(); initCopyMail(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    initShow(); initWork(); initProject(); initAbout(); initCV(); initCopyMail();
+    if (typeof preview !== "undefined") preview.init();
+  });
 })();
