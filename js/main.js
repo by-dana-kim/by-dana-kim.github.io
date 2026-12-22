@@ -7,7 +7,7 @@
    - works:        title, year, where (short venue tag under the thumbnail), medium, embed (YouTube id),
                    image (cover/thumbnail), homeImage (home slideshow only), homeOrder (1 = first home slide),
                    homeFocus (CSS object-position for the crop on the home slide and grid tile, e.g. "center 64%"),
-                   images [gallery], desc (text or [{heading, text}]),
+                   images [gallery], figures (before the text), desc (text or [{heading, text, figures}]),
                    details [{label, text}] for the side column. Use a list of strings
                    for several entries, or add paper and after for a thesis link.
                    keywords [], links [{label, url}], upcoming ("YYYY-MM-DD" shows an
@@ -129,6 +129,11 @@ const exhibitions = [
   },
 ];
 /* --- Works (Projects) --------------------------------------- */
+const faceToFaceStills = {
+  distant: { src: "assets/works/face-to-face-distant.jpg", width: 968, height: 540 },
+  near: { src: "assets/works/face-to-face-near.jpg", width: 675, height: 527 },
+};
+
 const works = [
   {
     title: "Walking Through Superposed Memories",
@@ -260,9 +265,22 @@ const works = [
     embed: "ziaP3HuxB0M",
     image: "assets/works/face-to-face-1.jpg",
     images: ["assets/works/face-to-face-1.jpg", "assets/works/face-to-face-2.jpg"],
+    figures: [
+      { src: "assets/works/face-to-face-eye.jpg", width: 1210, height: 443, alt: "A close-up of an eye with lines extending from either side of the iris." },
+    ],
     desc: [
-      { heading: "A village seen from afar", text: "Face to Face looks at Daeseong-dong, the South Korean village inside the DMZ that faces Kijong-dong across the border. Seen from a distance, the village exists mostly as an image made by others. It appears in news reports and political discourse as a symbol of division, a point on the map where binary ideas meet: individual and society, citizen and nation, peace and war, private and public, South and North. Seen up close, it is a place where people simply live their everyday lives." },
-      { heading: "Crossing the fences", text: "The projection follows that change of distance in stages. From afar, the outline of the village reads as the pupil of an eye; the lines that divide the region radiate from it, military and political facilities sit along those lines, and news footage about the village plays on either side. Each time the viewer steps over another fence, the view moves one step closer, and what was an outline on a map becomes a place with people in it. At the end the eye opens onto everyday life inside the village, a little different from what the distant gaze expected: a laser-cut architectural model of its buildings, roads and waterways, animated with projection-mapped video, photographs and sound." },
+      {
+        heading: "Between black and white",
+        text: "In the Korean Demilitarized Zone, Daeseong-dong in the South and Kijong-dong in the North face each other across the Military Demarcation Line. From a distance, it is easy to think of this place in terms of North and South, war and peace. Would those distinctions seem as clear if we were sitting in Daeseong-dong’s octagonal pavilion?",
+      },
+      {
+        heading: "The village in the eye",
+        text: "At first, the outline of Daeseong-dong on a map forms the pupil of an eye. Lines radiate from the pupil across the map, passing through military and political sites. News footage plays on either side.\n\nAs the view draws closer, the village that formed the pupil appears reflected in the eye. Kim and Han use sound and projection mapping to bring scenes of daily life to a laser-cut model of the village’s buildings, roads and waterways.",
+        figures: [
+          { ...faceToFaceStills.distant, alt: "A circular map of Daeseong-dong surrounded by fragments of TV news broadcasts.", caption: "Distant view · Political and military news from around Daeseong-dong" },
+          { ...faceToFaceStills.near, alt: "A figure appears in the dark pupil of a large eye.", caption: "Near view · Everyday life in the village" },
+        ],
+      },
     ],
     details: [
       { label: "Collaborator", text: "Yerim Han" },

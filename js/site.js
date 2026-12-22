@@ -54,7 +54,7 @@
     const items = [];
     (typeof works !== "undefined" ? works : []).filter((w) => !w.hidden).forEach((w, i) => {
       items.push({ id: slug(w.title), group: "projects", year: w.year, title: w.title, line: w.medium,
-        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
+        where: w.where || w.year, embed: w.embed, image: w.image, homeImage: w.homeImage, homeOrder: w.homeOrder, homeFocus: w.homeFocus, images: w.images || [], figures: w.figures, desc: w.desc, details: w.details, keywords: w.keywords, links: w.links || [], upcoming: isUpcoming(w.upcoming), gridBlur: !!w.gridBlur && isUpcoming(w.upcoming) });
     });
     (typeof publications !== "undefined" ? publications : []).filter((q) => !q.hidden).forEach((q, i) => {
       const tag = q.tag || "Publication";
@@ -237,7 +237,7 @@
             <a href="${E(href)}" target="_blank" rel="noopener" title="View full size">
               ${figureImage(figure)}
             </a>
-            <figcaption>${E(caption)}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>
+            ${caption || credit ? `<figcaption>${E(caption || "")}${credit ? `<small>${E(credit)}</small>` : ""}</figcaption>` : ""}
           </figure>`;
       }).join("")}
     </div>`;
