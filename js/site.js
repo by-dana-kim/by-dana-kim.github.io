@@ -11,6 +11,19 @@
     img.onerror = () => { if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = YT(id, "hqdefault"); } else if (onFail) onFail(); };
   }
 
+  // Public GA4 web stream ID. Empty keeps analytics off, including the consent UI.
+  const ga4MeasurementId = "";
+  const analyticsEnabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
+    && location.origin === "https://by-dana-kim.github.io"
+    && !location.pathname.startsWith("/dev/")
+    && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1" && window.doNotTrack !== "1";
+
+  // GA4 enhanced video measurement uses the YouTube IFrame API, including after changing slides.
+  function videoFrame(id, title = "Video") {
+    const api = analyticsEnabled ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "";
+    return `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0${api}" title="${E(title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
+  }
+
   // Put an item's still into <img>: local image first, else the YouTube thumbnail.
   function stillInto(img, it, onFail) {
     if (it.image) { img.src = it.image; img.onerror = () => { if (it.embed) ytImage(img, it.embed, onFail); else if (onFail) onFail(); }; }
@@ -319,13 +332,12 @@
       const { src, label, alt } = typeof image === "string" ? { src: image } : image;
       if (!slides.some((s) => s.src === src)) slides.push({ kind: "image", src, label, alt });
     });
-    const videoFrame = (id) => `<iframe src="https://www.youtube.com/embed/${E(id)}?rel=0" title="${E(it.title)}" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
     let media = "";
     if (slides.length > 1) {
       media = `<div class="viewer" id="viewer">
           <div class="viewer__stage">
             ${slides.map((s, n) => s.kind === "video"
-              ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id) : ""}</div>`
+              ? `<div class="viewer__slide${n === 0 ? " is-on" : ""}" data-video="${E(s.id)}">${n === 0 ? videoFrame(s.id, it.title) : ""}</div>`
               : `<div class="viewer__slide${n === 0 ? " is-on" : ""}${s.label ? " viewer__slide--figure" : ""}">
                   <a class="viewer__full" href="${E(s.src)}" target="_blank" rel="noopener" title="Open full size">
                     <img src="${E(s.src)}" alt="${E(s.alt || it.title)}" loading="${n === 0 ? "eager" : "lazy"}" />
@@ -340,7 +352,7 @@
           </div>
         </div>`;
     } else if (it.embed) {
-      media = `<div class="media">${videoFrame(it.embed)}</div>`;
+      media = `<div class="media">${videoFrame(it.embed, it.title)}</div>`;
     } else if (it.image) {
       media = `<figure class="media media--image"><img src="${E(it.image)}" alt="${E(it.title)}" onload="if (this.naturalHeight > this.naturalWidth) this.parentNode.classList.add('media--tall')" /></figure>`;
     } else if (it.demo) {
@@ -381,6 +393,7 @@
     }
     updateSection();
     if (paper) window.addEventListener("hashchange", updateSection);
+    return it;
   }
 
   /* image viewer on project pages: arrows, thumbnails, keys, swipe */
@@ -395,7 +408,7 @@
         const on = i === k;
         s.classList.toggle("is-on", on);
         if (on && s.dataset.video && !s.querySelector("iframe")) {
-          s.innerHTML = `<iframe src="https://www.youtube.com/embed/${s.dataset.video}?rel=0" title="Video" allow="${ALLOW}" allowfullscreen loading="lazy"></iframe>`;
+          s.innerHTML = videoFrame(s.dataset.video);
         }
         if (!on && s.dataset.video && s.querySelector("iframe")) s.innerHTML = ""; // stop playback when leaving the video
       });
@@ -487,7 +500,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initShow(); initWork(); initProject(); initAbout(); initCV(); initCopyMail();
+    initShow(); initWork();
+    const project = initProject();
+    initAbout(); initCV(); initCopyMail();
     if (typeof preview !== "undefined") preview.init();
+    if (analyticsEnabled && (project || location.pathname !== "/project.html")) {
+      import("./analytics.js").then(({ initAnalytics }) => initAnalytics(ga4MeasurementId, project?.id));
+    }
   });
 })();
