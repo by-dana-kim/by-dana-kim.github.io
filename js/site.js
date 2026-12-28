@@ -381,6 +381,7 @@
     }
     updateSection();
     if (paper) window.addEventListener("hashchange", updateSection);
+    return it;
   }
 
   /* image viewer on project pages: arrows, thumbnails, keys, swipe */
@@ -486,8 +487,82 @@
     });
   }
 
+  // Keep the link builder in sync with the visible Work lists and their deep links.
+  function addWorkDestinations(select) {
+    const all = catalog();
+    for (const [group, label] of Object.entries(GROUPS)) {
+      const options = document.createElement("optgroup");
+      options.label = label;
+      for (const item of all.filter(it => it.group === group)) {
+        options.appendChild(new Option(item.title, "/" + itemHref(item)));
+      }
+      select.appendChild(options);
+    }
+  }
+
+  // Public Umami Cloud website ID. Leave blank to disable even the script request.
+  const umamiWebsiteId = "";
+
+  function initAnalytics(project) {
+    if (!umamiWebsiteId || location.origin !== "https://by-dana-kim.github.io" ||
+        location.pathname.startsWith("/dev/") || navigator.globalPrivacyControl ||
+        navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    // Standalone figure previews are not visits to the project.
+    if (location.pathname === "/project.html" && !project) return;
+
+    const tracker = document.createElement("script");
+    tracker.src = "https://cloud.umami.is/script.js";
+    tracker.dataset.websiteId = umamiWebsiteId;
+    tracker.dataset.autoTrack = "false";
+    tracker.dataset.doNotTrack = "true";
+    tracker.referrerPolicy = "no-referrer";
+    tracker.async = true;
+
+    // Only the reporting paths change. Never forward the full query or referrer.
+    let previous = "";
+    function pageview() {
+      const tab = document.querySelector(".subnav .is-current")?.dataset.group;
+      const paper = location.hash === "#research" && document.getElementById("paper-title");
+      let path = location.pathname === "/index.html" ? "/" : location.pathname;
+      let title = document.title;
+      if (tab) {
+        path = "/work/" + tab;
+        title = GROUPS[tab] + " - Dana Kim";
+      } else if (project) {
+        path = "/project/" + project.id + (paper ? "/research" : "");
+        if (paper) title = paper.textContent + " - Dana Kim";
+      }
+      if (previous === path) return;
+
+      const url = new URL(path, location.origin);
+      let referrer = previous;
+      if (!previous) {
+        if (document.referrer) referrer = new URL(document.referrer).origin;
+        const query = new URLSearchParams(location.search);
+        for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"]) {
+          const value = query.get(key);
+          if (value && /^[\p{L}\p{N} _.-]{1,100}$/u.test(value)) url.searchParams.set(key, value);
+        }
+      }
+      window.umami.track(props => ({ ...props, url: url.href, title, referrer }));
+      previous = path;
+    }
+
+    tracker.onload = () => {
+      if (!window.umami?.track) return;
+      pageview();
+      window.addEventListener("hashchange", pageview);
+    };
+    document.head.appendChild(tracker);
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    initShow(); initWork(); initProject(); initAbout(); initCV(); initCopyMail();
+    const destination = document.getElementById("utmDestination");
+    if (destination) return addWorkDestinations(destination);
+    initShow(); initWork();
+    const project = initProject();
+    initAbout(); initCV(); initCopyMail();
     if (typeof preview !== "undefined") preview.init();
+    initAnalytics(project);
   });
 })();

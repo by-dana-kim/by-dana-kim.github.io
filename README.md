@@ -18,6 +18,14 @@ Dana Kim의 개인 사이트. 빌드 도구 없는 순수 HTML / CSS / JavaScrip
 - 등록된 의견은 [GitHub Issues](https://github.com/by-dana-kim/by-dana-kim.github.io/issues)에서 확인합니다. 제목은 `[dev]`로 시작합니다. 공개 저장소라 누구나 이슈를 만들 수 있으므로 작성자 계정을 확인합니다. 의견을 검토한 뒤 수동으로 수정합니다.
 - Work의 한국어 본문은 `js/ko.js`에서, Vision은 `vision.html`의 `koVision` 템플릿에서 수정합니다. `js/preview.js`는 `/dev/`에서만 언어 전환과 의견 입력을 활성화합니다. 로컬에서는 저장소를 `dev/` 경로로 제공하는 서버에서 확인합니다.
 
+### 방문 통계와 공유 링크
+
+[UTM 링크 만들기](https://by-dana-kim.github.io/dev/utm.html)에서 목적지와 공유할 곳을 선택한 뒤 주소를 복사합니다. 생성한 링크는 공개 사이트로 연결됩니다. 같은 캠페인 이름을 쓰면 Instagram, LinkedIn, 지원서 등 출처별 방문을 비교할 수 있습니다. UTM은 외부에 공유할 때만 사용하고 이름이나 이메일을 넣지 않습니다.
+
+- Umami Cloud에서 `by-dana-kim.github.io`를 등록하고 발급받은 공개 Website ID를 `js/site.js`의 `umamiWebsiteId`에 설정합니다. API 키나 로그인 정보는 입력하지 않습니다. 값이 비어 있으면 분석 스크립트를 불러오지 않습니다.
+- 통계는 설정이 main에 배포된 뒤부터 수집됩니다. dev, 로컬, 피규어 확대 화면, GPC나 Do Not Track을 켠 브라우저는 제외합니다.
+- 통계에서 `/work/research`와 `/project/face-to-face`처럼 표시되는 경로는 탭과 작품을 구분하는 용도입니다. 실제 주소는 링크 생성기에서 복사합니다. 방문 시 URL의 UTM 값만 선별하고 참조 주소는 출처 도메인까지만 사용합니다.
+
 ## 구조
 
 ```
