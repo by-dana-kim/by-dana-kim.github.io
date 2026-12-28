@@ -12,7 +12,7 @@
   }
 
   // Public GA4 web stream ID. Empty keeps analytics off, including the consent UI.
-  const ga4MeasurementId = "";
+  const ga4MeasurementId = "G-TCPQEBC72R";
   const analyticsEnabled = /^G-[A-Z0-9]+$/.test(ga4MeasurementId)
     && location.origin === "https://by-dana-kim.github.io"
     && !location.pathname.startsWith("/dev/")
